@@ -6,8 +6,17 @@
 
 (function() {
   var PATH_STRINGS = {
+    'path.name': 'My path',
     'path.finish.title': 'Here’s where we’ll start together',
+    'path.finish.steps': 'Your first steps',
+    'path.finish.lesson': 'A lesson to go with them',
+    'path.finish.go': 'Go to Home',
     'path.review': 'These steps are awaiting review by a qualified scholar.',
+    'path.check.title': 'Find your next step',
+    'path.check.intro': 'A few quick questions about your daily practice. There are no wrong answers, and your answers stay on this phone.',
+    'path.check.start': 'Start',
+    'path.check.count': '{n} of {total}',
+    'path.check.prev': 'Back',
 
     // ── Prayer ──
     'path.step.p-five': 'Pray all five daily prayers',

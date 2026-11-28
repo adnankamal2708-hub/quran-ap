@@ -113,6 +113,7 @@ var TESTS = [
   "salah-ui.test.js",
   "my-path-data.test.js",
   "my-path-rules.test.js",
+  "my-path-ui.test.js",
   "tajweed-data.test.js",
   "verse-word-counts.test.js",
   "word-meanings.test.js",
