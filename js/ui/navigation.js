@@ -97,6 +97,10 @@ function _switchViewCore(viewName, options) {
     if (typeof renderMyPathCheck === 'function') renderMyPathCheck();
     else if (window.__diag) window.__diag.warn('App', 'switchView', 'renderMyPathCheck() not found');
   }
+  if (viewName === 'my-path') {
+    if (typeof renderMyPath === 'function') renderMyPath();
+    else if (window.__diag) window.__diag.warn('App', 'switchView', 'renderMyPath() not found');
+  }
   if (viewName === 'tajweed-lesson') {
     if (typeof renderTajweedLesson === 'function') renderTajweedLesson();
     else if (window.__diag) window.__diag.warn('App', 'switchView', 'renderTajweedLesson() not found');
@@ -199,6 +203,7 @@ function _updateActiveTab(viewName, navContext) {
     'qaida-lesson': 'tab-learn',
     'salah-lesson': 'tab-learn',
     'my-path-check': 'tab-home',
+    'my-path': 'tab-home',
     'tajweed-lesson': 'tab-learn',
     learn: 'tab-learn',
     quiz: 'tab-learn',

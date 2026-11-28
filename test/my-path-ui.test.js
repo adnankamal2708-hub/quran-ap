@@ -20,11 +20,23 @@ global.localStorage = {
   removeItem: function (k) { delete _store[k]; }
 };
 var _view = { innerHTML: '', onclick: null };
-global.document = { getElementById: function (id) { return id === 'view-my-path-check' ? _view : null; } };
+var _pathView = { innerHTML: '', onclick: null };
+global.document = { getElementById: function (id) {
+  return id === 'view-my-path-check' ? _view : id === 'view-my-path' ? _pathView : null;
+} };
 global.escapeHtml = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
-global.uiIcon = function () { return ''; };
+global.uiIcon = function (name) { return '<i data-icon="' + name + '"></i>'; };
 var _views = [];
-global.switchView = function (name) { _views.push(name); if (name === 'my-path-check') renderMyPathCheck(); };
+var _calls = [];
+global.switchView = function (name) {
+  _views.push(name);
+  if (name === 'my-path-check') renderMyPathCheck();
+  if (name === 'my-path') renderMyPath();
+};
+global.startSalahLesson = function (id) { _calls.push('salah:' + id); };
+global.startQaidaLesson = function (id) { _calls.push('qaida:' + id); };
+global.startTajweedLesson = function (id) { _calls.push('tajweed:' + id); };
+global._openTrackPath = function (track) { _calls.push('track:' + track); };
 
 function load(rel) { (0, eval)(fs.readFileSync(path.join(__dirname, '..', rel), 'utf8')); }
 load('js/i18n/strings-en.js');
@@ -38,22 +50,33 @@ load('js/path/path-steps.js');
 load('js/path/path-rules.js');
 load('js/path/path-store.js');
 load('js/ui/my-path-check-ui.js');
+load('js/ui/my-path-ui.js');
 
 var passed = 0;
 var failed = 0;
 function test(name, fn) {
   _store = {};
   _views = [];
+  _calls = [];
   _view.innerHTML = '';
+  _pathView.innerHTML = '';
   try { fn(); passed++; console.log('  ✓ ' + name); }
   catch (e) { failed++; console.log('  ✗ ' + name + '\n    ' + e.message); }
 }
 function esc(s) { return escapeHtml(s); }
-function click(action, attrs) {
+function click(action, attrs, view) {
   attrs = attrs || {};
   var el = { getAttribute: function (k) { return k === 'data-action' ? action : attrs[k] || null; } };
-  _view.onclick({ target: { closest: function () { return el; } } });
+  (view || _view).onclick({ target: { closest: function () { return el; } } });
 }
+/** Save a path from these answers (Ramadan answered, so the season never matters) and open it. */
+function openPathWith(answers) {
+  answers.ramadan = 'all';
+  saveMyPath(myPathBuild(answers, '2026-11-28'));
+  openMyPath();
+  return _pathView.innerHTML;
+}
+var WITR_NEXT = { five: 'all', ontime: 'usually', fajrSunnah: 'usually', rawatib: 'usually', witr: 'no' };
 function answer(option) { click('answer', { 'data-option': option }); }
 var TOTAL = MY_PATH_QUESTIONS.length;
 
@@ -113,6 +136,65 @@ test('leaving midway saves nothing', function () {
   answer('all'); answer('usually'); answer('usually');
   switchView('dashboard');
   assert.strictEqual(loadMyPath(), null);
+});
+
+test('current step shows why, sources and lesson buttons', function () {
+  var html = openPathWith({ five: 'few' });
+  assert.deepStrictEqual(_views, ['my-path']);
+  assert.ok(html.indexOf(esc(t('path.step.p-five-one'))) >= 0);
+  assert.ok(html.indexOf(esc(t('path.step.p-five-one.why'))) >= 0);
+  assert.ok(html.indexOf(esc(t('path.step.p-five-one.src'))) >= 0);
+  assert.ok(/data-action="lesson" data-track="salah" data-lesson="s1-1"/.test(html));
+  assert.ok(html.indexOf(esc(t('path.area.prayer'))) >= 0, 'area heading');
+});
+
+test('witr shows its madhab note', function () {
+  var html = openPathWith(WITR_NEXT);
+  assert.ok(html.indexOf(esc(t('path.step.p-witr.madhab'))) >= 0);
+  assert.ok(html.indexOf(esc(t('path.step.p-five'))) >= 0, 'done steps are listed');
+});
+
+test('review note shows until reviewed', function () {
+  assert.ok(openPathWith({ five: 'few' }).indexOf(esc(t('path.review'))) >= 0);
+  MY_PATH_SCHOLAR_REVIEWED = true;
+  try { assert.ok(openPathWith({ five: 'few' }).indexOf(esc(t('path.review'))) < 0); }
+  finally { MY_PATH_SCHOLAR_REVIEWED = false; }
+});
+
+test('lesson button opens the salah lesson', function () {
+  openPathWith({ five: 'few' });
+  click('lesson', { 'data-track': 'salah', 'data-lesson': 's1-1' }, _pathView);
+  assert.deepStrictEqual(_calls, ['salah:s1-1']);
+});
+
+test('track-only link opens the track path', function () {
+  openMyPathLink({ track: 'words' });
+  openMyPathLink({ track: 'qaida', lesson: 'q1' });
+  assert.deepStrictEqual(_calls, ['track:words', 'qaida:q1']);
+});
+
+test('no padlocks', function () {
+  var html = openPathWith({ five: 'few' });
+  assert.ok(html.indexOf('data-icon="lock"') < 0);
+  assert.ok(!/level|score/i.test(html.replace(/<[^>]*>/g, ' ')), 'no level in the visible text');
+});
+
+test('retake starts the self-check', function () {
+  openPathWith({ five: 'few' });
+  click('retake', {}, _pathView);
+  assert.strictEqual(_views[_views.length - 1], 'my-path-check');
+});
+
+test('all done says keep going', function () {
+  var all = {};
+  MY_PATH_QUESTIONS.forEach(function (q) { all[q.id] = q.options[0].id; });
+  var html = openPathWith(all);
+  assert.ok(html.indexOf(esc(t('path.allDone'))) >= 0);
+});
+
+test('only finished salah lessons count as done', function () {
+  assert.strictEqual(myPathLessonDone({ track: 'words' }), false);
+  assert.strictEqual(myPathLessonDone({ track: 'salah', lesson: 's1-1' }), false);
 });
 
 console.log('\nResults: ' + passed + ' passed, ' + failed + ' failed');

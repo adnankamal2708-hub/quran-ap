@@ -17,6 +17,15 @@
     'path.check.start': 'Start',
     'path.check.count': '{n} of {total}',
     'path.check.prev': 'Back',
+    'path.area.prayer': 'Prayer',
+    'path.area.quran': 'Quran',
+    'path.area.dhikr': 'Remembrance',
+    'path.area.fasting': 'Fasting',
+    'path.done': 'Done',
+    'path.back': 'Home',
+    'path.src': 'Source: {src}',
+    'path.retake': 'Retake the check',
+    'path.allDone': 'You’re keeping all of these. Keep going, and retake the check whenever you like.',
 
     // ── Prayer ──
     'path.step.p-five': 'Pray all five daily prayers',
