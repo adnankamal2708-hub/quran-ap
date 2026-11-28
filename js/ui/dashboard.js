@@ -511,6 +511,8 @@ function renderDashboard() {
 
   // Today's ayah: filled by daily-ayah-ui.js once its index loads
   $h += '<div id="db-daily-ayah" hidden></div>';
+  // My path: filled by my-path-card.js
+  $h += '<div id="db-my-path" hidden></div>';
 
   // ═══ 3. QURAN COMPREHENSION HEADLINE ═══
   // Only once real comprehension exists: at 0% the card had nothing to show
@@ -958,6 +960,7 @@ function renderDashboard() {
   // ── Inject HTML ──
   $d.innerHTML = $h;
   if (typeof renderDailyAyahCard === 'function') renderDailyAyahCard(document.getElementById('db-daily-ayah'));
+  if (typeof renderMyPathCard === 'function') renderMyPathCard(document.getElementById('db-my-path'));
 
   // ═══════════════════════════════════════════════════════════
   // EVENT WIRING — All handlers use direct onclick assignments

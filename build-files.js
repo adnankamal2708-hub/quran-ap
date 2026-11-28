@@ -95,6 +95,7 @@ const UI_FILES = [
   'js/ui/salah-ui.js',
   'js/ui/my-path-check-ui.js',
   'js/ui/my-path-ui.js',
+  'js/ui/my-path-card.js',
   'js/ui/tajweed-ui.js',
   'js/ui/drill-ui.js',
   'js/ui/explorer.js',
