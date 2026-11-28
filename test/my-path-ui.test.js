@@ -197,5 +197,17 @@ test('only finished salah lessons count as done', function () {
   assert.strictEqual(myPathLessonDone({ track: 'salah', lesson: 's1-1' }), false);
 });
 
+test('both views are registered so they can show', function () {
+  function src(rel) { return fs.readFileSync(path.join(__dirname, '..', rel), 'utf8'); }
+  var setViewList = /var views = \[([^\]]*)\]/.exec(src('js/ui/dom-helpers.js'))[1];
+  var validation = src('js/validation.js');
+  var routes = /VALID_ROUTES = \[([^\]]*)\]/.exec(validation)[1];
+  ['my-path-check', 'my-path'].forEach(function (name) {
+    assert.ok(setViewList.indexOf("'" + name + "'") >= 0, 'setView shows ' + name);
+    assert.ok(routes.indexOf("'" + name + "'") >= 0, 'valid route ' + name);
+    assert.ok(validation.indexOf("'" + name + "': 'view-" + name + "'") >= 0, 'route view ' + name);
+  });
+});
+
 console.log('\nResults: ' + passed + ' passed, ' + failed + ' failed');
 if (failed > 0) process.exit(1);
