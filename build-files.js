@@ -51,6 +51,8 @@ const DATA_CORE_FILES = [
   'js/salah/salah-figure-poses.js',
   'js/salah/salah-figure-motion.js',
   'js/salah/salah-walk.js',
+  // My path: habit steps and self-check questions (text in strings-en-path.js)
+  'js/path/path-steps.js',
   // Tajweed makharij and lesson data (letter ids are the Qaida ones)
   'js/tajweed/tajweed-makharij.js',
   'js/tajweed/tajweed-lessons.js',
@@ -115,6 +117,7 @@ const UI_FILES = [
 // module (<script type="module">) so its CDN imports work.
 const APP_FILES = [
   'js/i18n/strings-en.js',
+  'js/i18n/strings-en-path.js',
   'js/services/config.js',
   'js/services/auth-service.js',
   'js/services/sync-service.js',
