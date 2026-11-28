@@ -53,6 +53,8 @@ const DATA_CORE_FILES = [
   'js/salah/salah-walk.js',
   // My path: habit steps and self-check questions (text in strings-en-path.js)
   'js/path/path-steps.js',
+  'js/path/path-rules.js',
+  'js/path/path-store.js',
   // Tajweed makharij and lesson data (letter ids are the Qaida ones)
   'js/tajweed/tajweed-makharij.js',
   'js/tajweed/tajweed-lessons.js',

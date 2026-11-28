@@ -112,6 +112,7 @@ var TESTS = [
   "salah-walk.test.js",
   "salah-ui.test.js",
   "my-path-data.test.js",
+  "my-path-rules.test.js",
   "tajweed-data.test.js",
   "verse-word-counts.test.js",
   "word-meanings.test.js",
