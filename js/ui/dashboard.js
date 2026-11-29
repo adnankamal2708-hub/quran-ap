@@ -140,14 +140,14 @@ function renderDashboard() {
   var $masteredCount = $srsStats.mature || 0;
   var $totalWords = $srsStats.total || (typeof getCanonicalWordCount === 'function' && getCanonicalWordCount() > 0 ? getCanonicalWordCount() : (typeof ALL_WORDS !== 'undefined' ? ALL_WORDS.length : 0));
 
-  // Surah data
-  var $surahProgress = typeof getSurahLessonProgress === 'function' ? getSurahLessonProgress() : null;
-  var $surahCompleted = $surahProgress ? $surahProgress.completedSurahs : 0;
-  var $surahTotal = $surahProgress ? $surahProgress.totalSurahs : (typeof getSurahsWithVocabulary === 'function' ? getSurahsWithVocabulary().length : 90);
+  // Surah data — the same figure Profile shows under Surah Learning › Studied
+  var $surahCompleted = typeof getCompletedSurahCount === 'function' ? getCompletedSurahCount() : 0;
+  var $surahTotal = typeof getSurahsWithVocabulary === 'function' ? getSurahsWithVocabulary().length : 114;
 
-  // Root family data
-  var $rfTotal = typeof getTotalRootFamilyCount === 'function' ? getTotalRootFamilyCount() : 0;
-  var $rfCompleted = typeof getCompletedRootFamilyCount === 'function' ? getCompletedRootFamilyCount() : 0;
+  // Root family data — mastered families, as Profile and the achievements count them
+  var $rootMastery = typeof getRootFamilyMastery === 'function' ? getRootFamilyMastery() : null;
+  var $rfTotal = $rootMastery ? $rootMastery.totalRoots : 0;
+  var $rfCompleted = $rootMastery ? $rootMastery.fullyMasteredRoots : 0;
   var $rfPct = $rfTotal > 0 ? Math.round(($rfCompleted / $rfTotal) * 100) : 0;
 
   // Difficulty data
@@ -576,7 +576,8 @@ function renderDashboard() {
   } else {
   var $dailyGoalTarget = 25;
   var $dailyGoalProgress = $reviewsToday;
-  if ($goalProgress && $goalProgress.targetMinutes) {
+  var $goalInMinutes = !!($goalProgress && $goalProgress.targetMinutes);
+  if ($goalInMinutes) {
     $dailyGoalTarget = $goalProgress.targetMinutes;
     $dailyGoalProgress = $goalProgress.progressMinutes || 0;
   } else if ($dueCount > 0) {
@@ -591,7 +592,7 @@ function renderDashboard() {
   $h += '<div class="db-goal-bar-track">';
   $h += '<div class="db-goal-bar-fill" style="width:' + $goalPct + '%"></div>';
   $h += '</div>';
-  $h += '<span class="db-goal-bar-text">' + $dailyGoalProgress + ' / ' + $dailyGoalTarget + '</span>';
+  $h += '<span class="db-goal-bar-text">' + $dailyGoalProgress + ' / ' + $dailyGoalTarget + ($goalInMinutes ? ' min' : '') + '</span>';
   $h += '</div>';
   $h += '</div>';
   
@@ -600,11 +601,15 @@ function renderDashboard() {
   if ($remaining > 0) {
     $h += '<div class="db-goal-remaining">';
     $h += '<span class="db-goal-remaining-icon" aria-hidden="true">' + $icon('clock', 14) + '</span>';
-    $h += '<span>' + $remaining + ' item' + ($remaining !== 1 ? 's' : '') + ' remaining</span>';
-    // Estimate: ~30 seconds per review item
-    var $estMinutes = Math.ceil($remaining * 0.5);
-    if ($estMinutes < 1) $estMinutes = 1;
-    $h += '<span class="db-goal-estimate">~' + $estMinutes + ' min</span>';
+    if ($goalInMinutes) {
+      $h += '<span>' + $remaining + ' min left</span>';
+    } else {
+      $h += '<span>' + $remaining + ' item' + ($remaining !== 1 ? 's' : '') + ' remaining</span>';
+      // Estimate: ~30 seconds per review item
+      var $estMinutes = Math.ceil($remaining * 0.5);
+      if ($estMinutes < 1) $estMinutes = 1;
+      $h += '<span class="db-goal-estimate">~' + $estMinutes + ' min</span>';
+    }
     $h += '</div>';
   } else if ($dailyGoalProgress > 0) {
     $h += '<div class="db-goal-complete">';
@@ -811,7 +816,7 @@ function renderDashboard() {
   if ($rfTotal > 0) {
     var $rfPctVal = Math.round(($rfCompleted / $rfTotal) * 100);
     $h += '<div class="db-progress-row">';
-    $h += '<div class="db-progress-row-header"><span>Root Families</span><span class="db-progress-row-value">' + $rfCompleted + ' / ' + $rfTotal + '</span></div>';
+    $h += '<div class="db-progress-row-header"><span>Root families mastered</span><span class="db-progress-row-value">' + $rfCompleted + ' / ' + $rfTotal + '</span></div>';
     $h += '<div class="db-progress-track"><div class="db-progress-fill" style="width:' + $rfPctVal + '%;"></div></div>';
     $h += '</div>';
   }
@@ -824,7 +829,7 @@ function renderDashboard() {
   if ($surahTotal > 0) {
     var $surahPctVal = Math.round(($surahCompleted / $surahTotal) * 100);
     $h += '<div class="db-progress-row">';
-    $h += '<div class="db-progress-row-header"><span>Surahs Completed</span><span class="db-progress-row-value">' + $surahCompleted + ' / ' + $surahTotal + '</span></div>';
+    $h += '<div class="db-progress-row-header"><span>Surahs studied</span><span class="db-progress-row-value">' + $surahCompleted + ' / ' + $surahTotal + '</span></div>';
     $h += '<div class="db-progress-track"><div class="db-progress-fill" style="width:' + $surahPctVal + '%;"></div></div>';
     $h += '</div>';
   }
@@ -950,7 +955,7 @@ function renderDashboard() {
     $h += '<div class="db-hero-stat-label">Comprehension</div></div>';
     $h += '<div class="db-hero-stat db-hero-stat-click" data-db-action="review" tabindex="0" role="button" aria-label="Reviews today: ' + $reviewsToday + '">';
     $h += '<div class="db-hero-stat-value">' + $reviewsToday + '</div>';
-    $h += '<div class="db-hero-stat-label">Reviews</div></div>';
+    $h += '<div class="db-hero-stat-label">Reviews today</div></div>';
   $h += '</div>';
   }
 

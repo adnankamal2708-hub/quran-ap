@@ -1756,6 +1756,53 @@ suite('Comprehensive State', function() {
   });
 });
 
+suite('Home numbers match Profile', function() {
+  function render() {
+    resetState();
+    setupGlobals();
+    _mockFoundationCompleted = 1;
+    _mockFoundationTotal = 10;
+    _rfTotal = 627;
+    _rfCompleted = 0; // families with a finished root lesson — Profile shows mastered
+    global.getRootFamilyMastery = function() { return { fullyMasteredRoots: 3, totalRoots: 627 }; };
+    global.getCompletedSurahCount = function() { return 1; };
+    global.getSurahsWithVocabulary = function() { var a = []; for (var i = 1; i <= 114; i++) a.push(i); return a; };
+    setupDashboardGrid();
+    renderDashboard();
+    return getInnerHTML();
+  }
+
+  test('root families row shows mastered families, as Profile does', function() {
+    var html = render();
+    assert.ok(/Root families mastered<\/span><span class="db-progress-row-value">3 \/ 627/.test(html), 'mastered 3 / 627');
+  });
+
+  test('surahs row shows surahs studied, as Profile does', function() {
+    var html = render();
+    assert.ok(/Surahs studied<\/span><span class="db-progress-row-value">1 \/ 114/.test(html), 'studied 1 / 114');
+  });
+
+  test('the stats strip says its review count is for today', function() {
+    var html = render();
+    assert.ok(html.indexOf('db-hero-stat-label">Reviews today<') >= 0);
+  });
+
+  test('a goal in minutes is shown in minutes, not items', function() {
+    resetState();
+    setupGlobals();
+    _mockFoundationCompleted = 1;
+    _mockDueReviews = ['r1'];
+    global.window.__adaptive = { getDashboardData: function() {
+      return { weaknesses: [], goalProgress: { targetMinutes: 15, progressMinutes: 0 } };
+    } };
+    setupDashboardGrid();
+    renderDashboard();
+    var html = getInnerHTML();
+    assert.ok(html.indexOf('0 / 15 min') >= 0, 'bar reads in minutes');
+    assert.ok(html.indexOf('items remaining') < 0 && html.indexOf('15 min left') >= 0, 'remaining reads in minutes');
+  });
+});
+
 // ═══════════════════════════════════════════════════════════════
 // SUMMARY
 // ═══════════════════════════════════════════════════════════════

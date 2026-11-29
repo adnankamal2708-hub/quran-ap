@@ -557,6 +557,16 @@ suite('renderReviewCenter — Stats Bar', function() {
     assert.ok(grid._innerHTML.indexOf('7') >= 0, 'should show 7-day streak');
   });
 
+  test('says how many more wait beyond today, like Home (10 today + 37 = 47 on Profile)', function() {
+    var grid = makeEl('div');
+    grid.id = 'review-center-grid';
+    _elementsById['review-center-grid'] = grid;
+    _mockDueReviews = [{ id: 'w1' }, { id: 'w2' }, { id: 'w3' }];
+    _mockSRSStats = { total: 150, mature: 42, dueToday: 10, totalReviews: 1200, reviewsToday: 5, newCount: 40, learning: 25, young: 10, overdue: 10, avgRetention: 82 };
+    renderReviewCenter();
+    assert.ok(grid._innerHTML.indexOf('7 more waiting') >= 0, 'shows the 7 due beyond today');
+  });
+
   test('hides Retention stat below 5 lifetime reviews (no misleading 100%)', function() {
     var grid = makeEl('div');
     grid.id = 'review-center-grid';

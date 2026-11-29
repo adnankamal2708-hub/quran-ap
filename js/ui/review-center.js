@@ -372,6 +372,9 @@ function renderReviewCenter() {
   $h += '<div class="rc-stat" id="rc-stat-due" tabindex="0" role="button" aria-label="' + $data.dueCount + ' reviews due">';
   $h += '<div class="rc-stat-value rc-stat-value-warn">' + $data.dueCount + '</div>';
   $h += '<div class="rc-stat-label">To review' + ($data.overdueCount > 0 ? ' <span class="rc-overdue-badge">' + $data.overdueCount + ' overdue</span>' : '') + '</div>';
+  // More due than today's limit: say how many wait for later days, as Home does
+  var $waiting = ($data.srsStats.dueToday || 0) - $data.dueCount;
+  if ($waiting > 0) $h += '<div class="rc-stat-label">' + $waiting + ' more waiting</div>';
   $h += '</div>';
 
   $h += '<div class="rc-stat" id="rc-stat-mastered" tabindex="0" role="button" aria-label="' + $data.masteredCount + ' words mastered">';
