@@ -10568,6 +10568,8 @@ button, [role="button"], [role="tab"], .nav-tab { -webkit-user-select: none; use
   .explorer-back-btn, .explorer-surah-chip, .rc-text-btn, .advanced-filter-toggle,
   .auth-checkbox-label { min-height: 44px; display: inline-flex; align-items: center; }
   .advanced-filter-toggle { display: flex; }
+  .lesson-nav-btn { width: 44px; height: 44px; min-height: 44px; }
+  .lesson-header-actions .auth-input, .continue-lesson-btn { min-height: 44px; }
   /* Sign-in text links keep their look; an invisible ::after takes the tap. */
   .auth-link { position: relative; }
   .auth-link::after { content: ''; position: absolute; inset: -14px -4px; }

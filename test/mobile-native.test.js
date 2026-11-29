@@ -93,9 +93,10 @@ test('small controls found at 375px get a finger-sized target on touch screens',
   var re = /@media \(pointer: coarse\)\s*\{([\s\S]*?)\n\}/g;
   var m;
   while ((m = re.exec(css))) coarse += m[1];
-  ['.explorer-back-btn', '.explorer-surah-chip', '.rc-text-btn', '.advanced-filter-toggle', '.auth-checkbox-label']
+  ['.explorer-back-btn', '.explorer-surah-chip', '.rc-text-btn', '.advanced-filter-toggle', '.auth-checkbox-label',
+    '.lesson-nav-btn', '.lesson-header-actions .auth-input', '.continue-lesson-btn']
     .forEach(function (sel) {
-      assert.ok(new RegExp(sel.replace('.', '\\.') + '[^{]*\\{[^}]*min-height:\\s*44px').test(coarse), sel);
+      assert.ok(new RegExp(sel.replace(/\./g, '\\.') + '[^{]*\\{[^}]*min-height:\\s*44px').test(coarse), sel);
     });
   assert.ok(/\.auth-link::after\s*\{[^}]*inset:/.test(coarse), 'auth links grow an invisible tap area');
 });
