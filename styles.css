@@ -10564,4 +10564,11 @@ button, [role="button"], [role="tab"], .nav-tab { -webkit-user-select: none; use
   .reader-option-select { font-size: max(16px, 1rem); }
   /* The feedback form sizes its fields inline (js/services/feedback.js). */
   #fb-text, #fb-email { font-size: max(16px, 1rem) !important; }
+  /* Controls that measured under 40px at 375px wide. */
+  .explorer-back-btn, .explorer-surah-chip, .rc-text-btn, .advanced-filter-toggle,
+  .auth-checkbox-label { min-height: 44px; display: inline-flex; align-items: center; }
+  .advanced-filter-toggle { display: flex; }
+  /* Sign-in text links keep their look; an invisible ::after takes the tap. */
+  .auth-link { position: relative; }
+  .auth-link::after { content: ''; position: absolute; inset: -14px -4px; }
 }

@@ -88,5 +88,17 @@ test('hover styles only apply to a mouse, so a tap leaves nothing stuck', functi
   assert.ok(css.indexOf('@media (hover: hover) and (pointer: fine)') >= 0);
 });
 
+test('small controls found at 375px get a finger-sized target on touch screens', function () {
+  var coarse = '';
+  var re = /@media \(pointer: coarse\)\s*\{([\s\S]*?)\n\}/g;
+  var m;
+  while ((m = re.exec(css))) coarse += m[1];
+  ['.explorer-back-btn', '.explorer-surah-chip', '.rc-text-btn', '.advanced-filter-toggle', '.auth-checkbox-label']
+    .forEach(function (sel) {
+      assert.ok(new RegExp(sel.replace('.', '\\.') + '[^{]*\\{[^}]*min-height:\\s*44px').test(coarse), sel);
+    });
+  assert.ok(/\.auth-link::after\s*\{[^}]*inset:/.test(coarse), 'auth links grow an invisible tap area');
+});
+
 console.log('\nResults: ' + passed + ' passed, ' + failed + ' failed');
 if (failed > 0) process.exit(1);
