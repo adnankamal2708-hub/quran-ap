@@ -318,6 +318,8 @@ test('with every recording present there are listen-choose items, valid and poin
       var right = letterOfOption(e.item.options[e.item.answer]);
       assert.strictEqual(e.item.prompt.audio, qaidaAudioUrl(right));
       assert.strictEqual(e.item.skill, 'tj-letter:' + right);
+      assert.deepStrictEqual(e.item.prompt.fallback,
+        { ask: t('qaida.ex.whichLetter', { name: t(getTajweedLetter(right).nameKey) }) }, 'named if the sound fails');
     });
     var confused = buildTajweedLessonItems(getTajweedLesson('tj0-11'), 4).filter(function (it) { return it.type === 'listen-choose'; });
     assert.ok(confused.length > 0, 'the confused-pair lesson listens too');

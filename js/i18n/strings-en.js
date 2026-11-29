@@ -477,6 +477,8 @@ var STRINGS = {
     // ── Audio ──
     'audio.credit.husary': 'Recitation: Al-Husary',
     'audio.play': 'Play',
+    'audio.fallback': "The sound didn't play, so this question is written instead.",
+    'audio.retry': "The sound didn't play. Check your connection and press Play again.",
     'reader.listen': 'Listen',
     'reader.stop': 'Stop',
     'reader.playVerse': 'Play verse {n}',

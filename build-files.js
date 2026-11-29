@@ -79,6 +79,7 @@ const UI_FILES = [
   'js/ui/quiz-ui.js',
   'js/ui/quiz-length-ui.js',
   'js/ui/quiz-tiles-ui.js',
+  'js/ui/exercise-listen-ui.js',
   'js/ui/exercise-ui.js',
   'js/ui/placement-ui.js',
   'js/ui/root-lesson-ui.js',

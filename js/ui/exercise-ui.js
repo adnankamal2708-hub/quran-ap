@@ -194,14 +194,8 @@ var EXERCISE_VIEW_BUILDERS = {
   'spot': buildSpotView,
 };
 
-function buildPromptBody(item) {
-  if (item.type === 'listen-choose') {
-    var play = exerciseEl('button', 'btn btn-outline ex-play');
-    play.type = 'button';
-    play.innerHTML = uiIcon('play') + escapeHtml(t('audio.play'));
-    play.addEventListener('click', function() { playAudio(item.prompt.audio); });
-    return play;
-  }
+function buildPromptBody(item, ask) {
+  if (item.type === 'listen-choose') return buildListenPrompt(item, ask);
   if (item.type !== 'read-choose' || !item.prompt.arabic) return exerciseEl('p', 'ex-prompt', item.prompt.text);
   var prompt = exerciseEl('div', 'quiz-arabic ex-prompt-arabic', item.prompt.arabic);
   prompt.setAttribute('lang', 'ar');
@@ -211,10 +205,11 @@ function buildPromptBody(item) {
 
 // The prompt, under its question when the item has one.
 function buildExercisePrompt(item) {
-  var body = buildPromptBody(item);
-  if (!item.prompt.ask) return body;
+  var ask = item.prompt.ask ? exerciseEl('p', 'ex-ask', item.prompt.ask) : null;
+  var body = buildPromptBody(item, ask);
+  if (!ask) return body;
   var wrap = exerciseEl('div', 'ex-prompt-wrap');
-  wrap.appendChild(exerciseEl('p', 'ex-ask', item.prompt.ask));
+  wrap.appendChild(ask);
   wrap.appendChild(body);
   return wrap;
 }

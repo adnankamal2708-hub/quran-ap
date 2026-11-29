@@ -126,6 +126,7 @@ function _tajweedListenItem(id, rnd, tag) {
   var item = _qaidaChoice({ ask: t('tajweed.ex.whichHeard'), audio: url }, _tajweedChar(id),
     _tajweedNeighbours(id, rnd).map(_tajweedChar), rnd, { skill: _tajweedSkill(id), tag: tag });
   item.type = 'listen-choose';
+  item.prompt.fallback = { ask: t('qaida.ex.whichLetter', { name: _tajweedLetterName(id) }) };
   return item;
 }
 

@@ -10370,6 +10370,11 @@ body::before {
 .ex-prompt-wrap .ex-prompt, .ex-prompt-wrap .ex-prompt-arabic { margin: 0; }
 .ex-ask { margin: 0; font-size: var(--text-base); color: var(--text-muted); text-align: center; }
 .ex-play { display: inline-flex; align-items: center; gap: var(--spacing-sm); }
+.ex-play[hidden] { display: none; }
+/* When the sound can't play, the written stand-in and a note take Play's place */
+.ex-listen { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-sm); }
+.ex-listen .ex-prompt, .ex-listen .ex-prompt-arabic { margin: 0; }
+.ex-audio-note { margin: 0; font-size: var(--text-sm); color: var(--text-muted); text-align: center; }
 
 /* ── Learn: track path note and Join ── */
 .track-path-note { margin: 0; font-size: var(--text-sm); color: var(--text-muted); }

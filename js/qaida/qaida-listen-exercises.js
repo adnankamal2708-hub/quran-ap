@@ -34,10 +34,12 @@ function _qaidaOneClip(word) {
   return qaidaWordAudioUrls(word).length === 1;
 }
 
-function _qaidaListenItem(ask, word, answer, others, rnd, skill, tag) {
+// fallback: what to show if the sound can't play; none when the word is an option.
+function _qaidaListenItem(ask, word, answer, others, rnd, skill, tag, fallback) {
   var options = qaidaShuffle([answer].concat(others), rnd);
-  return { type: 'listen-choose', prompt: { audio: qaidaWordAudioUrls(word)[0], ask: ask },
-    options: options, answer: options.indexOf(answer), skill: skill, tag: tag };
+  var prompt = { audio: qaidaWordAudioUrls(word)[0], ask: ask };
+  if (fallback) prompt.fallback = fallback;
+  return { type: 'listen-choose', prompt: prompt, options: options, answer: options.indexOf(answer), skill: skill, tag: tag };
 }
 
 function _qaidaListenLetterItems(lesson, rnd) {
@@ -49,7 +51,7 @@ function _qaidaListenLetterItems(lesson, rnd) {
     var others = qaidaShuffle(letters.filter(function (l) { return l !== letter; }), rnd).slice(0, 3)
       .map(function (l) { return l.char; });
     return _qaidaListenItem(t('qaida.ex.listenLetter'), QAIDA_LETTER_WORDS[letter.id], letter.char, others, rnd,
-      letter.id, 'letters');
+      letter.id, 'letters', { arabic: QAIDA_LETTER_WORDS[letter.id] });
   });
 }
 

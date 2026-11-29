@@ -61,6 +61,7 @@ function load(rel) {
 }
 load('js/i18n/strings-en.js');
 load('js/exercises/exercise-engine.js');
+load('js/ui/exercise-listen-ui.js');
 load('js/ui/exercise-ui.js');
 
 // ═══════════════════════════════════════════════════════════════
@@ -187,8 +188,74 @@ test('a disconnected exercise removes its listener', function() {
   assert.deepStrictEqual(s.answers, []);
 });
 
-console.log('\n' + '='.repeat(50));
-console.log('Results: ' + passed + ' passed, ' + failed + ' failed, ' + (passed + failed) + ' total');
-console.log('='.repeat(50));
+// ── A listening question whose sound can't play stays answerable ──
 
-process.exit(failed > 0 ? 1 : 0);
+var _played = false;
+global.playAudio = function() { return Promise.resolve(_played); };
+if (typeof uiIcon === 'undefined') global.uiIcon = function() { return ''; };
+if (typeof escapeHtml === 'undefined') global.escapeHtml = function(x) { return String(x); };
+
+function allEls(el, out) { out = out || []; out.push(el); el.children.forEach(function(c) { allEls(c, out); }); return out; }
+function byClass(root, c) { return allEls(root).filter(function(e) { return (' ' + e.className + ' ').indexOf(' ' + c + ' ') >= 0; }); }
+
+/** Render a listen-choose item, press Play with the sound playing or not, return the pieces. */
+function pressPlay(fallback, played) {
+  _played = played;
+  var container = makeEl('div');
+  renderExercise(container, { type: 'listen-choose', options: ['ب', 'ت'], answer: 0,
+    prompt: { audio: 'a.mp3', ask: 'Which letter do you hear?', fallback: fallback } });
+  var root = container.children[0];
+  var play = byClass(root, 'ex-play')[0];
+  function click() { play.listeners.click.forEach(function(fn) { fn(); }); return new Promise(function(r) { setTimeout(r, 0); }); }
+  return click().then(function() { return { root: root, play: play, click: click }; });
+}
+
+console.log('\nListening when the sound fails');
+
+var asyncTests = [
+  ['no sound: the written word replaces Play, with a note', function() {
+    return pressPlay({ arabic: 'بَاب' }, false).then(function(s) {
+      assert.strictEqual(s.play.hidden, true, 'Play is hidden');
+      var word = byClass(s.root, 'ex-prompt-arabic')[0];
+      assert.ok(word, 'the word is shown');
+      assert.strictEqual(word.textContent, 'بَاب');
+      assert.strictEqual(word.attrs.lang, 'ar');
+      assert.strictEqual(byClass(s.root, 'ex-audio-note')[0].textContent, t('audio.fallback'));
+    });
+  }],
+  ['no sound: a fallback question replaces the listening one', function() {
+    return pressPlay({ ask: 'Which letter is Ba?' }, false).then(function(s) {
+      assert.strictEqual(byClass(s.root, 'ex-ask')[0].textContent, 'Which letter is Ba?');
+    });
+  }],
+  ['no sound and nothing to show: Play stays, with one note to try again', function() {
+    return pressPlay(undefined, false).then(function(s) {
+      assert.notStrictEqual(s.play.hidden, true);
+      assert.strictEqual(byClass(s.root, 'ex-prompt-arabic').length, 0);
+      return s.click().then(function() {
+        var notes = byClass(s.root, 'ex-audio-note');
+        assert.strictEqual(notes.length, 1, 'one note');
+        assert.strictEqual(notes[0].textContent, t('audio.retry'));
+      });
+    });
+  }],
+  ['the sound plays: nothing changes', function() {
+    return pressPlay({ arabic: 'بَاب' }, true).then(function(s) {
+      assert.notStrictEqual(s.play.hidden, true);
+      assert.strictEqual(byClass(s.root, 'ex-audio-note').length, 0);
+      assert.strictEqual(byClass(s.root, 'ex-prompt-arabic').length, 0);
+    });
+  }],
+];
+
+asyncTests.reduce(function(chain, pair) {
+  return chain.then(function() { return pair[1](); }).then(
+    function() { passed++; console.log('  ✓ ' + pair[0]); },
+    function(e) { failed++; console.log('  ✗ ' + pair[0]); console.log('    ' + (e && e.message || e)); });
+}, Promise.resolve()).then(function() {
+  console.log('\n' + '='.repeat(50));
+  console.log('Results: ' + passed + ' passed, ' + failed + ' failed, ' + (passed + failed) + ' total');
+  console.log('='.repeat(50));
+
+  process.exit(failed > 0 ? 1 : 0);
+});

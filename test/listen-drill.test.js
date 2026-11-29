@@ -119,6 +119,7 @@ test('plays a learned word and asks its meaning among four', function() {
     assert.strictEqual(item.options.length, 4);
     assert.strictEqual(item.options[item.answer], meaning);
     assert.strictEqual(item.prompt.ask, 'What does this word mean?');
+    assert.deepStrictEqual(item.prompt.fallback, { arabic: 'رَبِّ' }, 'shown written if the sound fails');
     assert.ok(/^https:\/\/audio\.qurancdn\.com\/wbw\/\d{3}_\d{3}_\d{3}\.mp3$/.test(item.prompt.audio), item.prompt.audio);
   });
 });

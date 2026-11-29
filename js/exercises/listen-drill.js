@@ -103,7 +103,7 @@ function buildListenDrill(random) {
   var options = wrong.slice(0, at).concat([word.english], wrong.slice(at));
   var item = {
     type: 'listen-choose',
-    prompt: { audio: drillPick(clips[key], rand), ask: t('drill.listen.prompt') },
+    prompt: { audio: drillPick(clips[key], rand), ask: t('drill.listen.prompt'), fallback: { arabic: word.arabic } },
     options: options,
     answer: at,
     tag: DRILL_TAG,

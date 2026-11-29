@@ -117,6 +117,20 @@ test('"which word do you hear?" plays the answer', function () {
   });
 });
 
+test('if the sound fails, letters questions show the word; marks questions never show the answer', function () {
+  QAIDA_LESSONS.forEach(function (lesson) {
+    buildQaidaListenItems(lesson, 3).forEach(function (item) {
+      var fallback = item.prompt.fallback;
+      if (lesson.kind === 'letters') {
+        var letter = QAIDA_LETTERS.filter(function (l) { return l.char === item.options[item.answer]; })[0];
+        assert.deepStrictEqual(fallback, { arabic: QAIDA_LETTER_WORDS[letter.id] });
+      } else {
+        assert.ok(!fallback || item.options.indexOf(fallback.arabic) < 0, lesson.id + ' gives the answer away');
+      }
+    });
+  });
+});
+
 test('the same seed gives the same questions', function () {
   var lesson = getQaidaLesson('q0-1');
   assert.deepStrictEqual(buildQaidaListenItems(lesson, 5), buildQaidaListenItems(lesson, 5));
