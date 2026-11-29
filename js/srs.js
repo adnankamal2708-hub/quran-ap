@@ -726,6 +726,7 @@ function getSRSStats() {
     learning: 0,
     young: 0,
     mature: 0,
+    mastered: 0, // young + mature (stage 2+), the count coverage and achievements use
     leechCount: 0,
     dueToday: 0,
     overdue: 0,
@@ -757,6 +758,7 @@ function getSRSStats() {
     if (entry.stage === 1) stats.learning++;
     else if (entry.stage === 2) stats.young++;
     else if (entry.stage >= 3) stats.mature++;
+    if (entry.stage >= 2) stats.mastered++;
 
     if (entry.isLeech) stats.leechCount++;
     if (now >= entry.dueDate) {

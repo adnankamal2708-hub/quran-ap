@@ -821,7 +821,7 @@ function renderProfileProgress() {
   var $totalReviews = srsStats.totalReviews || 0;
   var $streakDays = (typeof loadStreakData === 'function') ? (loadStreakData().streak || 0) : 0;
   h += '<div class="profile-progress-grid">';
-  h += '<div class="profile-pstat"><div class="profile-pstat-value">' + (srsStats.mature || 0) + '</div><div class="profile-pstat-label">Words Mastered</div></div>';
+  h += '<div class="profile-pstat"><div class="profile-pstat-value">' + (srsStats.mastered || 0) + '</div><div class="profile-pstat-label">Words Mastered</div></div>';
   h += '<div class="profile-pstat"><div class="profile-pstat-value">' + $totalReviews.toLocaleString() + '</div><div class="profile-pstat-label">Total Reviews</div></div>';
   if ($totalReviews >= $rcMinReviews) {
     h += '<div class="profile-pstat"><div class="profile-pstat-value">' + compPct + '%</div><div class="profile-pstat-label">Quran Comprehension</div></div>';

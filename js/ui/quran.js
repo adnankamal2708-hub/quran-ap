@@ -697,7 +697,7 @@ function renderQuran() {
     }
 
     var $vocabStats = typeof getSRSStats === 'function' ? getSRSStats() : {};
-    var $masteredCount2 = $vocabStats.mature || 0;
+    var $masteredCount2 = $vocabStats.mastered || 0;
     var $coverageQuran = typeof calculateCoverage === 'function' ? calculateCoverage() : null;
     var $compPctQuran = $coverageQuran ? $coverageQuran.estimatedComprehension : 0;
     var $encouragementCard = '';

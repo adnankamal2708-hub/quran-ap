@@ -55,7 +55,7 @@ function getGraduationData() {
   var compPct = coverage ? coverage.estimatedComprehension || 0 : 0;
   var masteredCount = 0;
   if (window.__srs && window.__srs.getStats) {
-    masteredCount = window.__srs.getStats().mature || 0;
+    masteredCount = window.__srs.getStats().mastered || 0;
   }
   var nextStep = _isPhase2Gated()
     ? 'Unlock Guided Reading with Premium to continue your structured learning path.'
@@ -385,7 +385,7 @@ function getPhase2DashboardAction() {
     var expansionWords = getExpansionVocabulary(5);
     var masteredCount = 0;
     if (window.__srs && window.__srs.getStats) {
-      masteredCount = window.__srs.getStats().mature || 0;
+      masteredCount = window.__srs.getStats().mastered || 0;
     }
     return {
       type: 'phase2',

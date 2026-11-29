@@ -40,7 +40,7 @@ function getLearningEvidence() {
     ? window.__srs.getStats() : {};
 
   var totalReviews = srsStats.totalReviews || 0;
-  var mastered = srsStats.mature || 0;
+  var mastered = srsStats.mastered || 0;
   var fCompleted = typeof getCompletedFoundationLessonCount === 'function'
     ? getCompletedFoundationLessonCount() : 0;
 

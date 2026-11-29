@@ -37,7 +37,7 @@ var _RC_RETENTION_MIN_REVIEWS = 5;
 function _rcCacheKeyFn() {
   try {
     var $st = typeof getSRSStats === 'function' ? getSRSStats() : {};
-    return ($st.dueToday || 0) + '|' + ($st.reviewsToday || 0) + '|' + ($st.mature || 0) + '|' + ($st.overdue || 0);
+    return ($st.dueToday || 0) + '|' + ($st.reviewsToday || 0) + '|' + ($st.mastered || 0) + '|' + ($st.overdue || 0);
   } catch(e) {
     return '';
   }
@@ -159,7 +159,7 @@ function gatherReviewCenterData() {
     smartRec: $smartRec,
     forecast: $forecast,
     streak: $streak,
-    masteredCount: $srsStats.mature || 0,
+    masteredCount: $srsStats.mastered || 0,
     reviewsToday: $srsStats.reviewsToday || 0,
     retention: $srsStats.avgRetention || 0,
     totalReviews: $srsStats.totalReviews || 0,

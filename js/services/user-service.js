@@ -183,7 +183,7 @@ function computeLearningSummary() {
 
   return {
     totalWords: srsStats.total || 0,
-    wordsMastered: srsStats.mature || 0,
+    wordsMastered: srsStats.mastered || 0,
     totalReviews: srsStats.totalReviews || 0,
     streak: streakData.streak || 0,
     averageRetention: srsStats.avgRetention || 0,

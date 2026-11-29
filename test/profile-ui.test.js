@@ -676,6 +676,13 @@ ts('Profile — Progress: zero-data gating (new user)', function() {
     assert.ok(document.getElementById('profile-progress').innerHTML.indexOf('3.8%</div><div class="profile-pstat-label">Quran Comprehension') >= 0);
   });
 
+  t('Words Mastered counts every word at stage 2 or above', function() {
+    global.getSRSStats = function() { return { total: 47, mature: 0, young: 16, learning: 31, mastered: 16, newCount: 0, totalReviews: 154, avgRetention: 58, avgEaseFactor: 2.5, overdue: 1, leechCount: 0, reviewsToday: 3 }; };
+    createEl('profile-progress');
+    renderProfileProgress();
+    assert.ok(document.getElementById('profile-progress').innerHTML.indexOf('16</div><div class="profile-pstat-label">Words Mastered') >= 0);
+  });
+
   t('Foundation coverage reads as a share of what the course can cover', function() {
     var _origF = global.getFoundationCoverage;
     global.getFoundationCoverage = function() { return { foundationCoveragePercent: 3.7, foundationProgressPercent: 10 }; };

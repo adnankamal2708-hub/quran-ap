@@ -342,7 +342,7 @@ function getSmartRecommendation() {
   }
 
   // ── Priority 5: Dashboard insights ──
-  var masteredCount = srsStats.mature || 0;
+  var masteredCount = srsStats.mastered || 0;
   if (masteredCount > 0) {
     return {
       icon: '📊',

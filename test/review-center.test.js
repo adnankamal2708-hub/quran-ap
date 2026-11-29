@@ -179,11 +179,14 @@ function resetState() {
 function setupGlobals() {
   global.window.__srs = {
     getStats: function() {
-      return _mockSRSStats || {
+      var st = _mockSRSStats || {
         total: 0, mature: 0, dueToday: 0, totalReviews: 0,
         reviewsToday: 0, newCount: 0, learning: 0, young: 0,
         overdue: 0, avgRetention: 85,
       };
+      // Like srs.getStats: mastered = young + mature (stage 2+)
+      if (st.mastered === undefined) st.mastered = (st.young || 0) + (st.mature || 0);
+      return st;
     },
   };
 
@@ -419,9 +422,9 @@ suite('gatherReviewCenterData — Data Accuracy', function() {
   });
 
   test('returns SRS stats correctly', function() {
-    _mockSRSStats = { total: 150, mature: 42, dueToday: 8, totalReviews: 1200, reviewsToday: 15, newCount: 40, learning: 25, young: 10, overdue: 2, avgRetention: 82 };
+    _mockSRSStats = { total: 150, mature: 42, mastered: 52, dueToday: 8, totalReviews: 1200, reviewsToday: 15, newCount: 40, learning: 25, young: 10, overdue: 2, avgRetention: 82 };
     var data = gatherReviewCenterData();
-    assert.strictEqual(data.masteredCount, 42);
+    assert.strictEqual(data.masteredCount, 52, 'young + mature, as Profile and coverage count it');
     assert.strictEqual(data.reviewsToday, 15);
     assert.strictEqual(data.retention, 82);
     assert.strictEqual(data.totalReviews, 1200);
@@ -1338,7 +1341,7 @@ suite('Edge Cases — Large Numbers', function() {
     renderReviewCenter();
     var html = grid._innerHTML;
     assert.ok(html.indexOf('500') >= 0, 'should show 500 due');
-    assert.ok(html.indexOf('200') >= 0, 'should show 200 mastered');
+    assert.ok(html.indexOf('220') >= 0, 'should show 220 mastered (young + mature)');
   });
 
   test('handles large streak value', function() {

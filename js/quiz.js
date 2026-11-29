@@ -204,7 +204,7 @@ function renderQuizCompletion(score, total) {
   var $masteredCount = 0;
   if (window.__srs && window.__srs.getStats) {
     var $st = window.__srs.getStats();
-    $masteredCount = $st.mature || 0;
+    $masteredCount = $st.mastered || 0;
   }
   
   // Build specific celebration message

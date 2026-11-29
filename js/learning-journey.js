@@ -170,7 +170,7 @@ function getLearningJourneyState() {
   // ── Gather SRS stats ──
   var $srsStats = (window.__srs && window.__srs.getStats)
     ? window.__srs.getStats() : {};
-  var $mastered = $srsStats.mature || 0;
+  var $mastered = $srsStats.mastered || 0;
   var $dueToday = $srsStats.dueToday || 0;
   var $reviewsToday = $srsStats.reviewsToday || 0;
   var $totalReviews = $srsStats.totalReviews || 0;

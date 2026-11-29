@@ -502,6 +502,7 @@ suite('SRS Stats Canonical-ID Regression', function() {
       assert.strictEqual(stats.mature, 1, 'mature counted (cw_0)');
       assert.strictEqual(stats.young, 1, 'young counted (cw_1)');
       assert.strictEqual(stats.learning, 1, 'learning counted (cw_2)');
+      assert.strictEqual(stats.mastered, 2, 'mastered = young + mature (stage 2+), as coverage counts it');
       assert.strictEqual(stats.totalReviews, 17, 'review counts accumulated');
       assert.ok(stats.dueToday >= 1, 'overdue cw_2 counted as due today');
     } finally {

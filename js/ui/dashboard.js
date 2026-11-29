@@ -137,7 +137,7 @@ function renderDashboard() {
     : ($coverage ? $coverage.coveragePercent : 0);
   // Home shows one Quran percentage: the headline ring uses the same figure.
   var $comprehensionPct = $coveragePct;
-  var $masteredCount = $srsStats.mature || 0;
+  var $masteredCount = $srsStats.mastered || 0;
   var $totalWords = $srsStats.total || (typeof getCanonicalWordCount === 'function' && getCanonicalWordCount() > 0 ? getCanonicalWordCount() : (typeof ALL_WORDS !== 'undefined' ? ALL_WORDS.length : 0));
 
   // Surah data — the same figure Profile shows under Surah Learning › Studied

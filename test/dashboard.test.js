@@ -233,10 +233,13 @@ function setupGlobals() {
   global.window = global.window || {};
   global.window.__srs = {
     getStats: function() {
-      return _mockSRSStats || {
+      var st = _mockSRSStats || {
         total: 100, mature: 10, dueToday: 5, totalReviews: 200,
         reviewsToday: 3, newCount: 30, learning: 20, young: 5, overdue: 2,
       };
+      // Like srs.getStats: mastered = young + mature (stage 2+)
+      if (st.mastered === undefined) st.mastered = (st.young || 0) + (st.mature || 0);
+      return st;
     },
     getDailyReviewLimit: function() { return 25; },
   };
@@ -1652,7 +1655,7 @@ suite('Edge Cases', function() {
     setupDashboardGrid();
     renderDashboard();
     var html = getInnerHTML();
-    assert.ok(html.indexOf('5000') >= 0, 'should show large mastered count');
+    assert.ok(html.indexOf('5500') >= 0, 'should show large mastered count (young + mature)');
     assert.ok(html.indexOf('365') >= 0, 'should show large streak');
   });
 
@@ -1785,6 +1788,17 @@ suite('Home numbers match Profile', function() {
   test('the stats strip says its review count is for today', function() {
     var html = render();
     assert.ok(html.indexOf('db-hero-stat-label">Reviews today<') >= 0);
+  });
+
+  test('Mastered counts every word at stage 2 or above, as Profile does', function() {
+    resetState();
+    setupGlobals();
+    _mockFoundationCompleted = 1;
+    _mockSRSStats = { total: 47, mature: 0, young: 16, learning: 31, mastered: 16, dueToday: 0, totalReviews: 154, reviewsToday: 0, newCount: 0, overdue: 0 };
+    setupDashboardGrid();
+    renderDashboard();
+    var html = getInnerHTML();
+    assert.ok(html.indexOf('aria-label="Words mastered: 16"') >= 0, 'strip shows 16 mastered');
   });
 
   test('a goal in minutes is shown in minutes, not items', function() {
