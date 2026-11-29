@@ -70,5 +70,23 @@ test('inputs are 16px on touch screens', function () {
   assert.ok(found, 'a coarse-pointer rule sets input, textarea, select to 16px');
 });
 
+test('hover styles only apply to a mouse, so a tap leaves nothing stuck', function () {
+  // Every rule naming :hover must sit inside an @media block (the hover gate,
+  // or prefers-reduced-motion resets that only take effects away).
+  var depth = [];
+  var loose = [];
+  var re = /([^{}]*)\{|\}/g;
+  var m;
+  while ((m = re.exec(css))) {
+    if (m[0] === '}') { depth.pop(); continue; }
+    var sel = m[1].replace(/\/\*[\s\S]*?\*\//g, '').trim();
+    depth.push(sel.charAt(0) === '@' ? sel : '');
+    if (/:hover/.test(sel) && sel.charAt(0) !== '@' &&
+        !depth.some(function (d) { return /^@media/.test(d); })) loose.push(sel.split('\n').pop());
+  }
+  assert.deepStrictEqual(loose, [], 'ungated :hover rules');
+  assert.ok(css.indexOf('@media (hover: hover) and (pointer: fine)') >= 0);
+});
+
 console.log('\nResults: ' + passed + ' passed, ' + failed + ' failed');
 if (failed > 0) process.exit(1);
