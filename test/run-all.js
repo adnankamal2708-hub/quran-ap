@@ -115,6 +115,7 @@ var TESTS = [
   "my-path-rules.test.js",
   "my-path-ui.test.js",
   "my-path-card.test.js",
+  "mobile-native.test.js",
   "tajweed-data.test.js",
   "verse-word-counts.test.js",
   "word-meanings.test.js",

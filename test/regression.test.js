@@ -903,14 +903,21 @@ suite('View Switch Scroll Protection', function() {
     assert.ok(script, 'theme script present in <head>');
     var attrs = {};
     var sandbox = {
-      document: { documentElement: { setAttribute: function (k, v) { attrs[k] = v; } } },
+      document: {
+        documentElement: { setAttribute: function (k, v) { attrs[k] = v; } },
+        getElementById: function (id) {
+          return id === 'theme-color' ? { setAttribute: function (k, v) { attrs['status-bar-' + k] = v; } } : null;
+        },
+      },
       localStorage: { getItem: function () { return stored; } },
     };
     sandbox.window = sandbox;
     sandbox.window.matchMedia = function () { return { matches: deviceLight, addEventListener: function () {} }; };
     require('vm').runInNewContext(script, sandbox);
+    lastStatusBar = attrs['status-bar-content'];
     return attrs['data-theme'];
   }
+  var lastStatusBar;
 
   test('theme script sets data-theme from the device, or the saved choice', function() {
     assert.strictEqual(runThemeScript(null, true), 'light', 'device in light mode');
@@ -918,6 +925,9 @@ suite('View Switch Scroll Protection', function() {
     assert.strictEqual(runThemeScript('dark', true), 'dark', 'saved Dark beats the device');
     assert.strictEqual(runThemeScript('light', false), 'light', 'saved Light beats the device');
     assert.strictEqual(runThemeScript('bogus', true), 'light', 'unknown value follows the device');
+    assert.strictEqual(lastStatusBar, '#f6f1e6', 'the phone status bar takes the light header colour');
+    runThemeScript('dark', true);
+    assert.strictEqual(lastStatusBar, '#0f0e0c', 'and the dark one');
   });
 
   test('theme button cycles System → Light → Dark and forgets the choice on System', function() {

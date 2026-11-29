@@ -192,7 +192,8 @@ body::before {
 
 .top-bar {
   flex-shrink: 0;
-  padding: 12px 16px 8px;
+  /* Under the notch (viewport-fit=cover): pad the brand row back out. */
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 8px;
   border-bottom: 1px solid var(--border);
   background: var(--bg);
 }
@@ -10526,3 +10527,21 @@ body::before {
    phone, so "Excused" never wraps onto a line of its own. */
 .my-path-checkin-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: var(--spacing-sm); }
 .my-path-checkin-actions .btn { min-height: 48px; white-space: normal; }
+
+/* ── Phone baseline ──
+   Taps fire at once (no double-tap wait) and show no gray flash; the
+   buttons' own :active styles are the feedback. Long-press doesn't select a
+   button's label, but text stays selectable everywhere else. Inputs are 16px
+   on touch screens, or iOS zooms the page into the field and stays there. */
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, a, label, select, [role="button"], [role="tab"] { touch-action: manipulation; }
+button, [role="button"], [role="tab"], .nav-tab { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+@media (pointer: coarse) {
+  input, textarea, select { font-size: max(16px, 1rem); }
+  /* The app's own fields set smaller sizes with class rules; lift them too. */
+  .search-input, .notes-input, .auth-input, .lesson-header-actions .auth-input,
+  .filter-input, .filter-input-sm, .filter-select, .explorer-notes-input,
+  .reader-option-select { font-size: max(16px, 1rem); }
+  /* The feedback form sizes its fields inline (js/services/feedback.js). */
+  #fb-text, #fb-email { font-size: max(16px, 1rem) !important; }
+}

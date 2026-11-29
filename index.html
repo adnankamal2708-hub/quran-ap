@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Bayan" />
-  <meta name="theme-color" content="#c9a84c" />
+  <meta name="theme-color" id="theme-color" content="#0f0e0c" />
   <script>
     /* Theme before first paint: the reader's choice (bayan_theme = light or
        dark) or else the device setting, followed live. js/ui/theme.js
@@ -21,6 +21,9 @@
         try { pref = localStorage.getItem('bayan_theme') || 'system'; } catch (e) {}
         var theme = pref === 'light' || pref === 'dark' ? pref : (mq && mq.matches ? 'light' : 'dark');
         root.setAttribute('data-theme', theme);
+        /* The phone's status bar takes the header's colour (--bg). */
+        var bar = document.getElementById('theme-color');
+        if (bar) bar.setAttribute('content', theme === 'light' ? '#f6f1e6' : '#0f0e0c');
       }
       apply();
       if (mq && mq.addEventListener) mq.addEventListener('change', apply);
