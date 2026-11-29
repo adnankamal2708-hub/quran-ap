@@ -35,7 +35,7 @@ function _mpInviteMarkup() {
 function _mpCheckInMarkup(active) {
   var body = _mpSub(t('path.checkin.q'));
   active.forEach(function(id) {
-    body += '<div class="db-card-sub"><strong>' + _mpEsc(t('path.step.' + id)) + '</strong></div><div class="qaida-finish-actions">';
+    body += '<div class="db-card-sub"><strong>' + _mpEsc(t('path.step.' + id)) + '</strong></div><div class="my-path-checkin-actions">';
     MY_PATH_CHECK_IN_RESULTS.forEach(function(result) {
       var on = _myPathCardPending[id] === result;
       body += '<button type="button" class="btn btn-sm' + (on ? '' : ' btn-outline') + '" data-action="checkin" data-step="' + id +

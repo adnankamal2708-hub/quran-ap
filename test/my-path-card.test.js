@@ -120,6 +120,14 @@ test('check-in appears after 7 days and saves once every step is answered', func
   assert.ok(host.innerHTML.indexOf('data-action="checkin"') < 0, 'back to this week');
 });
 
+test('check-in answers sit in an even grid, so none wraps alone at phone width', function () {
+  savePath(TWO_ACTIVE, 7);
+  var rows = render().match(/<div class="my-path-checkin-actions">/g) || [];
+  assert.strictEqual(rows.length, 2, 'one grid row per active step');
+  var css = fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8');
+  assert.ok(/\.my-path-checkin-actions\s*\{[^}]*display:\s*grid[^}]*minmax\(/.test(css), 'the grid fills columns evenly');
+});
+
 test('excused keeps the step', function () {
   savePath(TWO_ACTIVE, 7);
   render();

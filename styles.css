@@ -10520,3 +10520,9 @@ body::before {
   border-radius: 4px;
   transition: none;
 }
+
+/* ── My path check-in (js/ui/my-path-card.js) ──
+   Four answers in an even grid: one row on wide screens, two by two on a
+   phone, so "Excused" never wraps onto a line of its own. */
+.my-path-checkin-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: var(--spacing-sm); }
+.my-path-checkin-actions .btn { min-height: 48px; white-space: normal; }
