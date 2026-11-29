@@ -101,5 +101,14 @@ test('small controls found at 375px get a finger-sized target on touch screens',
   assert.ok(/\.auth-link::after\s*\{[^}]*inset:/.test(coarse), 'auth links grow an invisible tap area');
 });
 
+test('the smallest text is 12px on touch screens, not 11px', function () {
+  var coarse = '';
+  var re = /@media \(pointer: coarse\)\s*\{([\s\S]*?)\n\}/g;
+  var m;
+  while ((m = re.exec(css))) coarse += m[1];
+  assert.ok(/:root\s*\{[^}]*--text-xs:\s*0\.75rem/.test(coarse), '--text-xs is 0.75rem on phones');
+  assert.ok(/--text-xs:\s*0\.6875rem/.test(css), 'laptops keep 11px');
+});
+
 console.log('\nResults: ' + passed + ' passed, ' + failed + ' failed');
 if (failed > 0) process.exit(1);

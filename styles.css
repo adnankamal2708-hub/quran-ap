@@ -10557,6 +10557,8 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 button, a, label, select, [role="button"], [role="tab"] { touch-action: manipulation; }
 button, [role="button"], [role="tab"], .nav-tab { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 @media (pointer: coarse) {
+  /* 11px is hard to read on a phone held at arm's length; the smallest text becomes 12px. */
+  :root { --text-xs: 0.75rem; }
   input, textarea, select { font-size: max(16px, 1rem); }
   /* The app's own fields set smaller sizes with class rules; lift them too. */
   .search-input, .notes-input, .auth-input, .lesson-header-actions .auth-input,
