@@ -1106,12 +1106,13 @@ function renderProfileAbout(container) {
   h += '<div class="pf-about-name">Bayan</div>';
   h += '<div class="pf-about-version">v2.0 · Understand the Quran, one word at a time</div>';
   h += '</div></div>';
-  h += '<div class="pf-about-desc">Bayan is a free, open-source Quranic Arabic learning app. It uses spaced repetition, root analysis, and context-based learning to help you understand the Quran in its original language.</div>';
-  h += '<div class="pf-about-mission"><span class="pf-about-mission-icon">' + uiIcon('target', true) + '</span> Our mission is to make Quranic Arabic accessible to everyone, anywhere, for free.</div>';
+  h += '<div class="pf-about-desc">Bayan is an open-source app for learning Quranic Arabic. It uses spaced repetition, root analysis, and context-based learning to help you understand the Quran in its original language.</div>';
+  h += '<div class="pf-about-desc">Free to learn: the Foundation Course, daily reviews and the Quran reader cost nothing. Premium adds every word, cloud sync, import from a backup and detailed insights.</div>';
+  h += '<div class="pf-about-mission"><span class="pf-about-mission-icon">' + uiIcon('target', true) + '</span> Our mission is to make Quranic Arabic accessible to everyone, anywhere.</div>';
 
   // Quran Data Attribution
   h += '<div class="pf-about-attribution">';
-  h += '<div class="pf-about-attrib-icon">📜</div>';
+  h += '<div class="pf-about-attrib-icon">' + uiIcon('book', true) + '</div>';
   h += '<div class="pf-about-attrib-text">';
   h += '<div class="pf-about-attrib-title">Quran Data Attribution</div>';
   // URLs split to avoid build.js comment stripper which strips // as line comments
@@ -1121,15 +1122,15 @@ function renderProfileAbout(container) {
   h += '<div class="pf-about-attrib-line">English translation by <strong>Saheeh International</strong> (from Tanzil.net).</div>';
   var $ccByUrl = 'https:' + '/' + '/creativecommons.org/licenses/by/3.0/';
   h += '<div class="pf-about-attrib-line">Page index: <a href="' + $tanzilUrl + '" target="_blank" rel="noopener noreferrer">Tanzil Quran Metadata</a>, <a href="' + $ccByUrl + '" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>.</div>';
-  h += '<div class="pf-about-attrib-line" style="font-size:11px;color:var(--text-muted);margin-top:4px">Licensed under <a href="' + $ccUrl + '" target="_blank" rel="noopener noreferrer" style="color:var(--text-muted);text-decoration:underline">CC-BY-SA 4.0</a>.</div>';
+  var $quranJsonUrl = 'https:' + '/' + '/github.com/risan/quran-json';
+  h += '<div class="pf-about-attrib-line">Quran text and translation compiled by <a href="' + $quranJsonUrl + '" target="_blank" rel="noopener noreferrer">quran-json</a>, shared under <a href="' + $ccUrl + '" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</div>';
   // Recitation and the Arabic font (Read Arabic from zero)
   var $everyayahUrl = 'https:' + '/' + '/everyayah.com';
   var $sheherazadeUrl = 'https:' + '/' + '/software.sil.org/scheherazade/';
-  h += '<div class="pf-about-attrib-line">Recitation by <strong>Mahmoud Khalil Al-Husary</strong>, from <a href="' + $everyayahUrl + '" target="_blank" rel="noopener noreferrer">everyayah.com</a>.</div>';
+  h += '<div class="pf-about-attrib-line">Recitation by <strong>Mahmoud Khalil Al-Husary</strong> (regular and muʿallim teaching recitations), from <a href="' + $everyayahUrl + '" target="_blank" rel="noopener noreferrer">everyayah.com</a>.</div>';
   var $qalignUrl = 'https:' + '/' + '/github.com/cpfair/quran-align';
   var $ccBy4Url = 'https:' + '/' + '/creativecommons.org/licenses/by/4.0/';
   h += '<div class="pf-about-attrib-line">Word timings for the recitation from <a href="' + $qalignUrl + '" target="_blank" rel="noopener noreferrer">quran-align</a> by Collin Fair, <a href="' + $ccBy4Url + '" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</div>';
-  h += '<div class="pf-about-attrib-line">Al-Husary, muʿallim (teaching) recitation · <a href="' + $everyayahUrl + '" target="_blank" rel="noopener noreferrer">everyayah.com</a></div>';
   var $quranComUrl = 'https:' + '/' + '/quran.com';
   h += '<div class="pf-about-attrib-line">Word-by-word audio (Quran reader and Read Arabic from zero) from <a href="' + $quranComUrl + '" target="_blank" rel="noopener noreferrer">quran.com</a>.</div>';
   h += '<div class="pf-about-attrib-line">Arabic set in Scheherazade New by <a href="' + $sheherazadeUrl + '" target="_blank" rel="noopener noreferrer">SIL International</a>, under the SIL Open Font License.</div>';
@@ -1140,11 +1141,11 @@ function renderProfileAbout(container) {
   h += '<button class="pf-about-link" id="btn-help" type="button">' + uiIcon('help-circle') + 'How to use Bayan</button>';
   // URLs are split to avoid damage from build.js comment stripper which strips // as line comments
   var $ghUrl = 'https:' + '/' + '/github.com/adnankamal2708-hub/quran-ap';
-  h += '<a class="pf-about-link pf-about-link-ext" href="' + $ghUrl + '" target="_blank" rel="noopener noreferrer">🌐 GitHub</a>';
+  h += '<a class="pf-about-link pf-about-link-ext" href="' + $ghUrl + '" target="_blank" rel="noopener noreferrer">' + uiIcon('external-link') + 'GitHub</a>';
   h += '<button class="pf-about-link" id="btn-send-feedback" type="button">' + uiIcon('message-circle') + 'Send Feedback</button>';
-  h += '<span class="pf-about-link pf-about-link-static">📜 Open Source (MIT)</span>';
+  h += '<span class="pf-about-link pf-about-link-static">' + uiIcon('tag') + 'App code: MIT licence</span>';
   h += '<a class="pf-about-link pf-about-link-ext" href="privacy-policy.html" target="_blank" rel="noopener noreferrer" id="profile-privacy-link">' + uiIcon('lock') + 'Privacy Policy</a>';
-  h += '<a class="pf-about-link pf-about-link-ext" href="terms-of-service.html" target="_blank" rel="noopener noreferrer" id="profile-terms-link">📜 Terms of Service</a>';
+  h += '<a class="pf-about-link pf-about-link-ext" href="terms-of-service.html" target="_blank" rel="noopener noreferrer" id="profile-terms-link">' + uiIcon('scroll') + 'Terms of Service</a>';
   h += '</div>';
 
   h += '<div class="pf-about-footer">Made with ' + uiIcon('heart') + 'for the love of the Quran</div>';

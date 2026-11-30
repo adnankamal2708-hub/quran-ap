@@ -341,6 +341,34 @@ ts('Profile — About Section', function() {
   });
 });
 
+ts('Profile — About copy is honest and clear', function() {
+  function aboutHtml() {
+    createEl('profile-about');
+    renderProfileAbout();
+    return document.getElementById('profile-about').innerHTML;
+  }
+  t('About says what is free and what Premium adds, no blanket "for free"', function() {
+    var h = aboutHtml();
+    assert.ok(h.indexOf('for free.') < 0, 'mission drops "for free"');
+    assert.ok(h.indexOf('free, open-source') < 0, 'no blanket free claim');
+    assert.ok(h.indexOf('Premium adds') >= 0, 'says what Premium adds');
+  });
+  t('About uses the app icons, not emoji', function() {
+    var h = aboutHtml();
+    assert.ok(h.indexOf('📜') < 0, 'no scroll emoji');
+    assert.ok(h.indexOf('🌐') < 0, 'no globe emoji');
+  });
+  t('Al-Husary recitation is credited once', function() {
+    var h = aboutHtml();
+    assert.strictEqual(h.split('Al-Husary').length - 1, 1);
+  });
+  t('licences say what they cover: Quran data CC BY-SA, app code MIT', function() {
+    var h = aboutHtml();
+    assert.ok(/quran-json<\/a>[^<]*<a[^>]*>CC BY-SA 4\.0/.test(h), 'CC BY-SA tied to the Quran data source');
+    assert.ok(h.indexOf('App code: MIT') >= 0, 'MIT tied to the app code');
+  });
+});
+
 ts('Profile — Blank Page Prevention', function() {
   t('_showProfileFallback populates skeleton HTML', function() {
     createEl('profile-skeleton');
