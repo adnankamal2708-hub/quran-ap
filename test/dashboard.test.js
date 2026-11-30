@@ -471,10 +471,11 @@ suite('Comprehension Ring', function() {
     resetState();
     setupGlobals();
     _mockCoverage = { coveragePercent: 30, estimatedComprehension: 50, masteredWords: 1, totalWords: 153, masteredOccurrences: 5, totalOccurrences: 18 };
+    _mockSRSStats = { total: 47, mature: 0, young: 12, learning: 35, mastered: 12, dueToday: 0, totalReviews: 80, reviewsToday: 0, newCount: 0, overdue: 0 };
     setupDashboardGrid();
     renderDashboard();
     var html = getInnerHTML();
-    assert.ok(html.indexOf('mastered') >= 0, 'should show mastered count');
+    assert.ok(html.indexOf('db-comp-metric-value">12<') >= 0, 'should show mastered count');
   });
 
   test('ring works with null coverage', function() {
@@ -585,26 +586,7 @@ suite('Continue Reading Section', function() {
   });
 });
 
-suite('Progress overview Section', function() {
-  test('shows Mastered stat', function() {
-    resetState();
-    setupGlobals();
-    setupDashboardGrid();
-    renderDashboard();
-    var html = getInnerHTML();
-    assert.ok(html.indexOf('Mastered') >= 0, 'should show Mastered stat');
-  });
-
-  test('shows Streak stat', function() {
-    resetState();
-    setupGlobals();
-    _mockStreakData = { streak: 7, lastDate: '2026-07-06' };
-    setupDashboardGrid();
-    renderDashboard();
-    var html = getInnerHTML();
-    assert.ok(html.indexOf('Streak') >= 0, 'should show Streak stat');
-  });
-
+suite('Due reviews', function() {
   test('shows Due stat', function() {
     resetState();
     setupGlobals();
@@ -613,48 +595,6 @@ suite('Progress overview Section', function() {
     renderDashboard();
     var html = getInnerHTML();
     assert.ok(html.indexOf('due') >= 0, 'should show due review text in Review Center prompt');
-  });
-
-  test('has db-progress-overview id', function() {
-    resetState();
-    setupGlobals();
-    setupDashboardGrid();
-    renderDashboard();
-    var el = document.getElementById('db-progress-overview');
-    assert.ok(el !== null, 'db-progress-overview should exist');
-  });
-});
-
-suite('Daily Motivation Section', function() {
-  test('shows encouragement when reviews done today', function() {
-    resetState();
-    setupGlobals();
-    _mockSRSStats = { total: 100, mature: 10, dueToday: 5, totalReviews: 200, reviewsToday: 15, newCount: 30, learning: 20, young: 5, overdue: 2 };
-    setupDashboardGrid();
-    renderDashboard();
-    var html = getInnerHTML();
-    assert.ok(html.indexOf('reinforced') >= 0, 'should mention words reinforced');
-    assert.ok(html.indexOf('15') >= 0, 'should show 15 reviews');
-  });
-
-  test('shows streak message when no reviews today', function() {
-    resetState();
-    setupGlobals();
-    _mockStreakData = { streak: 7, lastDate: '2026-07-06' };
-    _mockSRSStats = { total: 100, mature: 10, dueToday: 5, totalReviews: 200, reviewsToday: 0, newCount: 30, learning: 20, young: 5, overdue: 2 };
-    setupDashboardGrid();
-    renderDashboard();
-    var html = getInnerHTML();
-    assert.ok(html.indexOf('streak') >= 0, 'should mention streak');
-  });
-
-  test('has db-motivation-card id', function() {
-    resetState();
-    setupGlobals();
-    setupDashboardGrid();
-    renderDashboard();
-    var el = document.getElementById('db-motivation-card');
-    assert.ok(el !== null, 'db-motivation-card should exist');
   });
 });
 
@@ -687,51 +627,6 @@ suite('Secondary Sections Render Inline (no toggle)', function() {
     assert.ok(html.indexOf('db-greeting') < reviewCenterIdx, 'review center appears after greeting');
   });
 
-  test('Progress overview renders inline after greeting', function() {
-    resetState();
-    setupGlobals();
-    setupDashboardGrid();
-    renderDashboard();
-    var html = getInnerHTML();
-    var progressIdx = html.indexOf('db-progress-overview');
-    assert.ok(progressIdx >= 0, 'progress overview should exist');
-    assert.ok(html.indexOf('db-greeting') < progressIdx, 'progress overview appears after greeting');
-  });
-
-  test('Daily Motivation renders inline after greeting', function() {
-    resetState();
-    setupGlobals();
-    setupDashboardGrid();
-    renderDashboard();
-    var html = getInnerHTML();
-    var motivationIdx = html.indexOf('db-motivation-card');
-    assert.ok(motivationIdx >= 0, 'motivation card should exist');
-    assert.ok(html.indexOf('db-greeting') < motivationIdx, 'motivation appears after greeting');
-  });
-
-  test('Surah Progress renders inline when its gate passes', function() {
-    resetState();
-    setupGlobals();
-    // Surah progress only renders once >= LOWEST_COMP_HIDE_THRESHOLD (5) surahs
-    // have real (non-zero) progress — provide enough for the gate to pass.
-    global.getAllSurahComprehension = function() {
-      return [
-        { surahId: 1, estimatedComprehension: 30 },
-        { surahId: 2, estimatedComprehension: 50 },
-        { surahId: 3, estimatedComprehension: 20 },
-        { surahId: 4, estimatedComprehension: 45 },
-        { surahId: 5, estimatedComprehension: 12 },
-        { surahId: 6, estimatedComprehension: 60 },
-      ];
-    };
-    setupDashboardGrid();
-    renderDashboard();
-    var html = getInnerHTML();
-    assert.ok(html.indexOf('db-surah-progress') >= 0, 'surah progress should exist');
-    assert.ok(html.indexOf('db-surah-progress') > html.indexOf('db-greeting'),
-      'surah progress appears after greeting');
-  });
-
   test('Recommendation section renders inline after greeting', function() {
     resetState();
     setupGlobals();
@@ -743,27 +638,13 @@ suite('Secondary Sections Render Inline (no toggle)', function() {
     assert.ok(recIdx > html.indexOf('db-greeting'), 'recommendation appears after greeting');
   });
 
-  test('Hero Stats Bar renders inline for users with progress', function() {
-    resetState();
-    setupGlobals();
-    setupDashboardGrid();
-    renderDashboard();
-    var html = getInnerHTML();
-    var heroIdx = html.indexOf('db-hero-bar');
-    assert.ok(heroIdx >= 0, 'hero bar should exist for users with progress');
-    assert.ok(heroIdx > html.indexOf('db-greeting'), 'hero bar appears after greeting');
-    var statCount = html.split('db-hero-stat-click').length - 1;
-    assert.strictEqual(statCount, 4, 'four hero stats for users with progress');
-  });
-
   test('secondary sections appear in document order', function() {
     resetState();
     setupGlobals();
     setupDashboardGrid();
     renderDashboard();
     var html = getInnerHTML();
-    var order = ['db-greeting', 'db-review-center-prompt', 'db-progress-overview',
-      'db-motivation-card', 'db-hero-bar'];
+    var order = ['db-greeting', 'db-review-center-prompt', 'db-help'];
     var lastIdx = -1;
     for (var i = 0; i < order.length; i++) {
       var idx = html.indexOf(order[i]);
@@ -780,8 +661,6 @@ suite('Secondary Sections Render Inline (no toggle)', function() {
     renderDashboard();
     var html = getInnerHTML();
     assert.ok(html.indexOf('db-card-title">Review<') >= 0, 'Review card still rendered');
-    assert.ok(html.indexOf('Progress overview') >= 0, 'Progress overview still rendered');
-    assert.ok(html.indexOf('Streak') >= 0, 'Streak stat still rendered');
   });
 });
 
@@ -1086,37 +965,6 @@ suite('Dashboard Clutter — Brand-New User (zero progress)', function() {
     assert.ok(getInnerHTML().indexOf('2 reviews due · 1 overdue') >= 0);
   });
 
-  test('Fix 4: Surah Comprehension card hidden while all surahs are 0%', function() {
-    setupBrandNewUser();
-    global.getAllSurahComprehension = function() {
-      var arr = [];
-      for (var i = 1; i <= 10; i++) arr.push({ surahId: i, estimatedComprehension: 0, masteredWords: 0 });
-      return arr;
-    };
-    setupDashboardGrid();
-    renderDashboard();
-    var html = getInnerHTML();
-    assert.ok(html.indexOf('db-surah-progress') === -1, 'surah card hidden when no surah has real progress');
-  });
-
-  test('Fix 4: Surah Comprehension card hidden below LOWEST_COMP_HIDE_THRESHOLD', function() {
-    setupBrandNewUser();
-    // Only 3 surahs with real progress — below the established threshold of 5.
-    global.getAllSurahComprehension = function() {
-      return [
-        { surahId: 1, estimatedComprehension: 30, masteredWords: 2 },
-        { surahId: 2, estimatedComprehension: 50, masteredWords: 4 },
-        { surahId: 3, estimatedComprehension: 20, masteredWords: 1 },
-        { surahId: 4, estimatedComprehension: 0, masteredWords: 0 },
-        { surahId: 5, estimatedComprehension: 0, masteredWords: 0 },
-      ];
-    };
-    setupDashboardGrid();
-    renderDashboard();
-    var html = getInnerHTML();
-    assert.ok(html.indexOf('db-surah-progress') === -1, 'surah card hidden below threshold');
-  });
-
   test('Fix 5: recommendation slot suppressed (no duplicate start-lesson CTA)', function() {
     setupBrandNewUser();
     setupDashboardGrid();
@@ -1130,21 +978,6 @@ suite('Dashboard Clutter — Brand-New User (zero progress)', function() {
     assert.ok(document.getElementById('db-continue-learning-start') === null, 'no duplicate start card');
   });
 
-  test('Fix 6: Progress Overview hidden until real progress exists', function() {
-    setupBrandNewUser();
-    setupDashboardGrid();
-    renderDashboard();
-    assert.ok(document.getElementById('db-progress-overview') === null, 'progress overview hidden for new user');
-  });
-
-  test('Fix 6: Progress Overview shows once any real progress exists', function() {
-    setupBrandNewUser();
-    _mockSRSStats = { total: 5, mature: 0, dueToday: 0, totalReviews: 6, reviewsToday: 0, newCount: 5, learning: 0, young: 0, overdue: 0 };
-    setupDashboardGrid();
-    renderDashboard();
-    assert.ok(document.getElementById('db-progress-overview') !== null, 'progress overview shown with reviews history');
-  });
-
   test('Fix 7: no motivation card before the learner starts', function() {
     setupBrandNewUser();
     setupDashboardGrid();
@@ -1152,26 +985,6 @@ suite('Dashboard Clutter — Brand-New User (zero progress)', function() {
     var html = getInnerHTML();
     assert.ok(html.indexOf('db-motivation-card') === -1, 'no card repeating the greeting');
     assert.ok(html.indexOf('Start the Foundation Course to master') === -1, 'no duplicated Foundation CTA in motivation');
-  });
-
-  test('Fix 7: motivation keeps real progress messages when they exist', function() {
-    setupBrandNewUser();
-    _mockSRSStats = { total: 10, mature: 2, dueToday: 0, totalReviews: 15, reviewsToday: 3, newCount: 8, learning: 0, young: 0, overdue: 0 };
-    setupDashboardGrid();
-    renderDashboard();
-    var html = getInnerHTML();
-    assert.ok(html.indexOf('reinforced') >= 0, 'reviews-today message preserved for new user with activity');
-  });
-
-  test('Fix 8: hero stats bar hidden entirely for brand-new user (no zero wall, no duplicate CTA)', function() {
-    setupBrandNewUser();
-    setupDashboardGrid();
-    renderDashboard();
-    var html = getInnerHTML();
-    var statCount = html.split('db-hero-stat-click').length - 1;
-    assert.strictEqual(statCount, 0, 'no hero stats for brand-new user');
-    assert.ok(html.indexOf('db-hero-bar') === -1, 'hero bar hidden for new user');
-    assert.ok(html.indexOf('Start Today') === -1, 'no Start Today stand-in card (duplicate CTA removed)');
   });
 });
 
@@ -1224,39 +1037,13 @@ suite('Dashboard Clutter — Returning User (real progress)', function() {
     assert.ok(document.getElementById('db-review-center-prompt') !== null, 'review center prompt shown');
   });
 
-  test('Fix 4: Surah Comprehension card renders with real surah progress', function() {
-    setupReturningUser();
-    setupDashboardGrid();
-    renderDashboard();
-    assert.ok(document.getElementById('db-surah-progress') !== null, 'surah card shown');
-  });
-
   test('Fix 5: recommendation slot renders for returning user', function() {
     setupReturningUser();
+    _mockDueReviews = []; // with reviews due the Review row covers it instead
     setupDashboardGrid();
     renderDashboard();
     var html = getInnerHTML();
     assert.ok(html.indexOf('Recommendation') >= 0, 'recommendation section shown');
-  });
-
-  test('Fix 6: Progress Overview renders', function() {
-    setupReturningUser();
-    setupDashboardGrid();
-    renderDashboard();
-    assert.ok(document.getElementById('db-progress-overview') !== null, 'progress overview shown');
-    var html = getInnerHTML();
-    assert.ok(html.indexOf('4 / 10') >= 0, 'foundation progress shown');
-  });
-
-  test('Fix 8: full 4-stat hero bar renders', function() {
-    setupReturningUser();
-    setupDashboardGrid();
-    renderDashboard();
-    var html = getInnerHTML();
-    var statCount = html.split('db-hero-stat-click').length - 1;
-    assert.strictEqual(statCount, 4, 'four hero stats for returning user');
-    assert.ok(html.indexOf('db-hero-stat-label">Comprehension') >= 0, 'Comprehension stat shown');
-    assert.ok(html.indexOf('db-hero-stat-label">Reviews') >= 0, 'Reviews stat shown');
   });
 });
 
@@ -1652,11 +1439,11 @@ suite('Edge Cases', function() {
     setupGlobals();
     _mockStreakData = { streak: 365, lastDate: '2026-07-06' };
     _mockSRSStats = { total: 10000, mature: 5000, dueToday: 100, totalReviews: 50000, reviewsToday: 50, newCount: 2000, learning: 1500, young: 500, overdue: 10 };
+    _mockCoverage = { coveragePercent: 60, estimatedComprehension: 60, masteredWords: 5500, totalWords: 10000, masteredOccurrences: 40000, totalOccurrences: 77800 };
     setupDashboardGrid();
     renderDashboard();
     var html = getInnerHTML();
     assert.ok(html.indexOf('5500') >= 0, 'should show large mastered count (young + mature)');
-    assert.ok(html.indexOf('365') >= 0, 'should show large streak');
   });
 
   test('handles zero totals gracefully', function() {
@@ -1679,8 +1466,6 @@ suite('Edge Cases', function() {
     assert.ok(document.getElementById('db-comp-headline') !== null, 'Comprehension headline should exist');
     assert.ok(document.getElementById('db-continue-reading-start') !== null, 'Continue reading start should exist');
     assert.ok(document.getElementById('db-continue-learning') !== null, 'Continue learning should exist');
-    assert.ok(document.getElementById('db-progress-overview') !== null, 'Progress overview should exist');
-    assert.ok(document.getElementById('db-motivation-card') !== null, 'Motivation card should exist');
   });
 
   test('produces valid HTML structure', function() {
@@ -1751,11 +1536,8 @@ suite('Comprehensive State', function() {
     assert.ok(html.indexOf('Assalamu Alaikum') >= 0, 'greeting');
     assert.ok(html.indexOf('db-comp-headline-value">45% of the Quran') >= 0, 'one Quran percentage');
     assert.ok(html.indexOf('Foundation Course') >= 0, 'Foundation card');
-    assert.ok(html.indexOf('Progress overview') >= 0, 'progress overview');
     assert.ok(html.indexOf('Mastered') >= 0, 'words mastered stat');
     assert.ok(html.indexOf('due') >= 0, 'review due text should appear in Review Center prompt');
-    assert.ok(html.indexOf('Daily Motivation') >= 0 || html.indexOf('reinforced') >= 0, 'motivation message');
-    assert.ok(html.indexOf('Recommendation') >= 0, 'smart recommendations section');
   });
 });
 
@@ -1775,30 +1557,16 @@ suite('Home numbers match Profile', function() {
     return getInnerHTML();
   }
 
-  test('root families row shows mastered families, as Profile does', function() {
-    var html = render();
-    assert.ok(/Root families mastered<\/span><span class="db-progress-row-value">3 \/ 627/.test(html), 'mastered 3 / 627');
-  });
-
-  test('surahs row shows surahs studied, as Profile does', function() {
-    var html = render();
-    assert.ok(/Surahs studied<\/span><span class="db-progress-row-value">1 \/ 114/.test(html), 'studied 1 / 114');
-  });
-
-  test('the stats strip says its review count is for today', function() {
-    var html = render();
-    assert.ok(html.indexOf('db-hero-stat-label">Reviews today<') >= 0);
-  });
-
   test('Mastered counts every word at stage 2 or above, as Profile does', function() {
     resetState();
     setupGlobals();
     _mockFoundationCompleted = 1;
     _mockSRSStats = { total: 47, mature: 0, young: 16, learning: 31, mastered: 16, dueToday: 0, totalReviews: 154, reviewsToday: 0, newCount: 0, overdue: 0 };
+    _mockCoverage = { coveragePercent: 4, estimatedComprehension: 4, masteredWords: 16, totalWords: 153, masteredOccurrences: 3000, totalOccurrences: 77800 };
     setupDashboardGrid();
     renderDashboard();
     var html = getInnerHTML();
-    assert.ok(html.indexOf('aria-label="Words mastered: 16"') >= 0, 'strip shows 16 mastered');
+    assert.ok(html.indexOf('db-comp-metric-value">16<') >= 0, 'card shows 16 mastered');
   });
 
   test('a goal in minutes is shown in minutes, not items', function() {
@@ -1814,6 +1582,48 @@ suite('Home numbers match Profile', function() {
     var html = getInnerHTML();
     assert.ok(html.indexOf('0 / 15 min') >= 0, 'bar reads in minutes');
     assert.ok(html.indexOf('items remaining') < 0 && html.indexOf('15 min left') >= 0, 'remaining reads in minutes');
+  });
+});
+
+suite('Home keeps one way into review and no repeated stats', function() {
+  function render(dueReviews) {
+    resetState();
+    setupGlobals();
+    _mockFoundationCompleted = 1;
+    _mockFoundationTotal = 10;
+    _mockDueReviews = dueReviews;
+    _mockCoverage = { coveragePercent: 4, estimatedComprehension: 4, masteredWords: 16, totalWords: 153, masteredOccurrences: 3000, totalOccurrences: 77800 };
+    global.getAllSurahComprehension = function() {
+      var a = []; for (var i = 1; i <= 6; i++) a.push({ surahId: i, estimatedComprehension: 10 * i, masteredWords: i });
+      return a;
+    };
+    setupDashboardGrid();
+    renderDashboard();
+    return getInnerHTML();
+  }
+
+  test('no surah list, progress overview, motivation line or stats strip', function() {
+    var html = render(['r1', 'r2']);
+    ['db-surah-progress', 'db-progress-overview', 'db-motivation-card', 'db-hero-bar'].forEach(function(cls) {
+      assert.ok(html.indexOf(cls) < 0, cls + ' should be gone');
+    });
+  });
+
+  test('no filler line under the Quran percentage', function() {
+    var html = render([]);
+    assert.ok(html.indexOf('db-comp-headline-value') >= 0, 'percentage card shown');
+    assert.ok(html.indexOf('Every word counts') < 0 && html.indexOf('db-comp-headline-msg') < 0);
+  });
+
+  test('reviews due: the Review row stays and no Recommendation card repeats it', function() {
+    var html = render(['r1', 'r2']);
+    assert.ok(html.indexOf('db-review-center-prompt') >= 0, 'review row');
+    assert.ok(html.indexOf('id="rec-reviews"') < 0 && html.indexOf('Recommendation<') < 0, 'no review recommendation');
+  });
+
+  test('a recommendation other than reviewing still shows', function() {
+    var html = render([]);
+    assert.ok(html.indexOf('Recommendation') >= 0, 'recommendation card');
   });
 });
 

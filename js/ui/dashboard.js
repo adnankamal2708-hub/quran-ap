@@ -105,12 +105,6 @@ function renderDashboard() {
   var $weaknesses = $adaptive ? $adaptive.weaknesses : [];
   var $goalProgress = $adaptive ? $adaptive.goalProgress : null;
 
-  // ── Learning journey state (for contextual messages) ──
-  var $journeyState = window.__learningJourney && window.__learningJourney.getCurrentState
-    ? window.__learningJourney.getCurrentState() : null;
-  var $momentum = $journeyState ? $journeyState.momentum : null;
-  var $hasMomentum = $momentum && ($momentum.lessonsCompleted > 0 || $momentum.wordsReviewed > 0 || $momentum.wordsLearned > 0);
-
   // ── Gather ALL data once ──
   var $srsObj = window.__srs;
   var $srsStats = ($srsObj && $srsObj.getStats) ? $srsObj.getStats() : (typeof getSRSStats === 'function' ? getSRSStats() : { total: 0, mature: 0, dueToday: 0, totalReviews: 0, reviewsToday: 0, newCount: 0, learning: 0, young: 0, overdue: 0 });
@@ -140,20 +134,7 @@ function renderDashboard() {
   var $masteredCount = $srsStats.mastered || 0;
   var $totalWords = $srsStats.total || (typeof getCanonicalWordCount === 'function' && getCanonicalWordCount() > 0 ? getCanonicalWordCount() : (typeof ALL_WORDS !== 'undefined' ? ALL_WORDS.length : 0));
 
-  // Surah data — the same figure Profile shows under Surah Learning › Studied
-  var $surahCompleted = typeof getCompletedSurahCount === 'function' ? getCompletedSurahCount() : 0;
-  var $surahTotal = typeof getSurahsWithVocabulary === 'function' ? getSurahsWithVocabulary().length : 114;
-
-  // Root family data — mastered families, as Profile and the achievements count them
-  var $rootMastery = typeof getRootFamilyMastery === 'function' ? getRootFamilyMastery() : null;
-  var $rfTotal = $rootMastery ? $rootMastery.totalRoots : 0;
-  var $rfCompleted = $rootMastery ? $rootMastery.fullyMasteredRoots : 0;
-  var $rfPct = $rfTotal > 0 ? Math.round(($rfCompleted / $rfTotal) * 100) : 0;
-
   // Difficulty data
-  var $diffCompleted = typeof getCompletedDifficultyLevelCount === 'function' ? getCompletedDifficultyLevelCount() : 0;
-  var $diffTotal = 5;
-  var $diffPct = Math.round(($diffCompleted / $diffTotal) * 100);
   var $dp = typeof loadDifficultyProgress === 'function' ? loadDifficultyProgress() : null;
   var $diffCurrent = $dp ? $dp.currentDifficulty || 1 : 1;
 
@@ -164,14 +145,6 @@ function renderDashboard() {
   // Reviews
   var $dueCount = $dueReviews.length;
   var $reviewsToday = $srsStats.reviewsToday || 0;
-
-  // Surah comprehension
-  var $allSurahComp = typeof getAllSurahComprehension === 'function' ? getAllSurahComprehension() : [];
-  var $surahsWith50Plus = 0;
-  for (var $si = 0; $si < $allSurahComp.length; $si++) {
-    if ($allSurahComp[$si].estimatedComprehension >= 50) $surahsWith50Plus++;
-  }
-  var $surahsTotalC = $allSurahComp.length;
 
   // Milestone (coverage-based — milestones are calibrated to real token coverage,
   // not the comprehension estimate)
@@ -279,7 +252,6 @@ function renderDashboard() {
 
   // ── Comprehension insight (for motivation & headline) ──
   var $compInsight = (typeof getComprehensionInsight === 'function') ? getComprehensionInsight() : null;
-  var $compDeltas = $compInsight || {};
   var $compMilestone = $compInsight ? ($compInsight.milestoneCurrent ? $compInsight.milestoneCurrent.label : '') : '';
 
   // ═══ 1. GREETING — Contextual greeting based on learner stage (Part 1) ═══
@@ -541,10 +513,8 @@ function renderDashboard() {
     $encouragementMsg = 'You can follow the flow of longer passages.';
   } else if ($comprehensionPct >= 20) {
     $encouragementMsg = 'Short verses are becoming recognizable.';
-  } else {
-    $encouragementMsg = 'Every word counts — you are building real understanding.';
   }
-  $h += '<div class="db-comp-headline-msg">' + $encouragementMsg + '</div>';
+  if ($encouragementMsg) $h += '<div class="db-comp-headline-msg">' + $encouragementMsg + '</div>';
   if ($compMilestone) {
     $h += '<div class="db-comp-headline-milestone">' + uiIcon('target') + $compMilestone + '</div>';
   }
@@ -706,52 +676,6 @@ function renderDashboard() {
     $h += '</div></div>';
   }
 
-  // Secondary sections (Review Center, Surah Comprehension, Recommendation,
-  // Progress Overview, Daily Motivation, Hero Stats Bar) render inline below in
-  // document order. Each is individually gated on real data — no manual
-  // show/hide toggle (the removed "Show more stats" button promised stats that
-  // don't exist for brand-new users and reset on every dashboard re-render).
-
-  // ═══ SURAH PROGRESS — Lowest Comprehension Surahs ═══
-  // Same gate as renderProfileProgress(): the ranking is zero-noise until several
-  // surahs have real (non-zero) progress (LOWEST_COMP_HIDE_THRESHOLD).
-  var $lowestCompHideThreshold = (typeof LOWEST_COMP_HIDE_THRESHOLD !== 'undefined') ? LOWEST_COMP_HIDE_THRESHOLD : 5;
-  var $compSurahs = [];
-  for (var $csi = 0; $csi < $allSurahComp.length; $csi++) {
-    var $cs = $allSurahComp[$csi];
-    if ($cs.estimatedComprehension > 0 || $cs.masteredWords > 0) $compSurahs.push($cs);
-  }
-  if ($compSurahs.length >= $lowestCompHideThreshold) {
-    $h += '<div class="db-card db-surah-progress" id="db-surah-progress">';
-    $h += '<div class="db-section-label db-section-label-spacious"><span class="db-section-icon" aria-hidden="true">' + $icon('book', 14) + '</span> Surah comprehension</div>';
-    // Sort by comprehension ascending and take bottom 5
-    var $sortedSurahs = $compSurahs.slice().sort(function($a, $b) { return $a.estimatedComprehension - $b.estimatedComprehension; });
-    var $bottomSurahs = $sortedSurahs.slice(0, Math.min(5, $sortedSurahs.length));
-    for (var $sii = 0; $sii < $bottomSurahs.length; $sii++) {
-      var $surah = $bottomSurahs[$sii];
-      var $surahInfo = typeof getSurahInfo === 'function' ? getSurahInfo($surah.surahId) : null;
-      var $surahName = $surahInfo ? $surahInfo.name : 'Surah ' + $surah.surahId;
-      var $surahEnglish = $surahInfo ? $surahInfo.english : '';
-      var $surahCompPct = $surah.estimatedComprehension || 0;
-      var $surahCompClass = $surahCompPct >= 50 ? 'db-sc-gold' : 'db-sc-muted';
-      $h += '<div class="db-surah-row" data-surah-id="' + $surah.surahId + '" tabindex="0" role="button" aria-label="' + $surahName + ': ' + $surahCompPct + '% comprehension">';
-      $h += '<div class="db-surah-row-info">';
-      $h += '<span class="db-surah-row-name">' + $surahName + '</span>';
-      $h += '<span class="db-surah-row-english">' + $surahEnglish + '</span>';
-      $h += '</div>';
-      $h += '<div class="db-surah-row-bar-wrap">';
-      $h += '<div class="db-surah-row-track"><div class="db-surah-row-fill ' + $surahCompClass + '" style="width:' + Math.max(1, $surahCompPct) + '%"></div></div>';
-      $h += '</div>';
-      $h += '<span class="db-surah-row-pct ' + $surahCompClass + '">' + $surahCompPct + '%</span>';
-      $h += '</div>';
-    }
-    // Click handler for surah rows — navigate to that surah in learn mode
-    $h += '<div class="db-surah-footer" id="db-surah-footer">';
-    $h += '<span>' + $surahsWith50Plus + '/' + $surahsTotalC + ' surahs above 50% comprehension</span>';
-    $h += '</div>';
-    $h += '</div>';
-  }
-
   // ═══ 6. PRIMARY RECOMMENDATION (single slot) ═══
   // Use the priority-based recommendation slot to get exactly one recommendation.
   // Suppress the slot entirely for brand-new users ($noProgress): its
@@ -784,7 +708,8 @@ function renderDashboard() {
       : null,
   }) : null;
 
-    if ($recSlot) {
+  // Reviews due already have the Review row above; don't repeat them here.
+  if ($recSlot && $recSlot.id !== 'rec-reviews') {
     $h += '<div class="db-section-label"><span class="db-section-icon" aria-hidden="true">' + $icon('lightbulb', 14) + '</span> Recommendation</div>';
     $h += '<div class="db-card db-card-smart-rec db-action-card" id="' + $recSlot.id + '" tabindex="0" role="button" aria-label="' + $recSlot.title + '">';
     $h += '<div class="db-card-row">';
@@ -795,168 +720,6 @@ function renderDashboard() {
     $h += '</div>';
     $h += '<span class="db-arrow db-arrow-dim">→</span>';
     $h += '</div></div>';
-  }
-
-  // ═══ 7. PROGRESS OVERVIEW ═══
-  // Hidden until real progress exists — same "hide meaningless 0/N rows" pattern
-  // applied on Profile (a wall of zero-stats is noise, not information).
-  var $hasAnyProgress = ($fCompleted || 0) + ($masteredCount || 0) + ($srsStats.totalReviews || 0) > 0;
-  if ($hasAnyProgress) {
-  $h += '<div class="db-card db-progress-overview" id="db-progress-overview">';
-  $h += '<div class="db-section-label db-section-label-spacious"><span class="db-section-icon" aria-hidden="true">' + $icon('chart', 14) + '</span> Progress overview</div>';
-  // Foundation course
-  if ($fTotal > 0) {
-    var $fPctVal = Math.round(($fCompleted / $fTotal) * 100);
-    $h += '<div class="db-progress-row">';
-    $h += '<div class="db-progress-row-header"><span>Foundation Course</span><span class="db-progress-row-value">' + $fCompleted + ' / ' + $fTotal + '</span></div>';
-    $h += '<div class="db-progress-track"><div class="db-progress-fill" style="width:' + $fPctVal + '%;"></div></div>';
-    $h += '</div>';
-  }
-  // Root families
-  if ($rfTotal > 0) {
-    var $rfPctVal = Math.round(($rfCompleted / $rfTotal) * 100);
-    $h += '<div class="db-progress-row">';
-    $h += '<div class="db-progress-row-header"><span>Root families mastered</span><span class="db-progress-row-value">' + $rfCompleted + ' / ' + $rfTotal + '</span></div>';
-    $h += '<div class="db-progress-track"><div class="db-progress-fill" style="width:' + $rfPctVal + '%;"></div></div>';
-    $h += '</div>';
-  }
-  // Difficulty levels
-  $h += '<div class="db-progress-row">';
-  $h += '<div class="db-progress-row-header"><span>Difficulty Levels</span><span class="db-progress-row-value">' + $diffCompleted + ' / ' + $diffTotal + '</span></div>';
-  $h += '<div class="db-progress-track"><div class="db-progress-fill" style="width:' + $diffPct + '%;"></div></div>';
-  $h += '</div>';
-  // Surahs completed
-  if ($surahTotal > 0) {
-    var $surahPctVal = Math.round(($surahCompleted / $surahTotal) * 100);
-    $h += '<div class="db-progress-row">';
-    $h += '<div class="db-progress-row-header"><span>Surahs studied</span><span class="db-progress-row-value">' + $surahCompleted + ' / ' + $surahTotal + '</span></div>';
-    $h += '<div class="db-progress-track"><div class="db-progress-fill" style="width:' + $surahPctVal + '%;"></div></div>';
-    $h += '</div>';
-  }
-  $h += '</div>';
-  } // end progress overview gate
-
-  // ═══ 8. DAILY MOTIVATION ═══
-  // Generate a dynamic, progress-based motivational message
-  var $motivationMsg = '';
-  var $motivationIcon = 'fire';
-  
-  // Priority 1: Reviews done today
-  if ($reviewsToday > 0) {
-    $motivationMsg = 'You reinforced <strong>' + $reviewsToday + '</strong> word' + ($reviewsToday !== 1 ? 's' : '') + ' today. Every review builds lasting retention.';
-    $motivationIcon = 'fire';
-  }
-  // Priority 1b: Momentum — today's activity from current session
-  else if ($hasMomentum && $reviewsToday === 0) {
-    var $momentumParts = [];
-    if ($momentum.lessonsCompleted > 0) $momentumParts.push($momentum.lessonsCompleted + ' lesson' + ($momentum.lessonsCompleted > 1 ? 's' : '') + ' completed');
-    if ($momentum.wordsLearned > 0) $momentumParts.push($momentum.wordsLearned + ' word' + ($momentum.wordsLearned > 1 ? 's' : '') + ' learned');
-    if ($momentum.ayahsRead > 0) $momentumParts.push($momentum.ayahsRead + ' ayahs read');
-    $motivationMsg = 'Today: <strong>' + $momentumParts.join(', ') + '</strong>.';
-    $motivationIcon = 'chart';
-  }
-  // Priority 2: Comprehension growth (from analytics deltas)
-  else if ($compDeltas && $compDeltas.weekChange && $compDeltas.weekChange > 0) {
-    $motivationMsg = 'Your Quran comprehension increased by <strong>+' + $compDeltas.weekChange.toFixed(1) + '%</strong> this week.';
-    $motivationIcon = 'trend';
-  }
-  // Priority 3: Streak encouragement
-  else if ($streak > 0) {
-    var $streakMsg = '';
-    if ($streak >= 7) {
-      $streakMsg = 'Steady, consistent study.';
-    } else if ($streak <= 3) {
-      $streakMsg = 'You\'re building a habit. ' + ($streak === 1 ? 'Day 1 done — the most important step.' : $streak + ' days in a row.') + '';
-    } else {
-      $streakMsg = 'Keep it going — ' + (7 - ($streak % 7)) + ' more days to your next milestone.';
-    }
-    $motivationMsg = 'You\'re on a <strong>' + $streak + '-day streak</strong>. ' + $streakMsg;
-    $motivationIcon = 'fire';
-  }
-  // Priority 5b: Reviews due with urgency (returning user with completed lessons)
-  else if ($dueCount > 0 && $fCompleted > 0 && $reviewsToday === 0) {
-    $motivationMsg = '<strong>' + $dueCount + ' word' + ($dueCount !== 1 ? 's' : '') + '</strong> due. Returning now protects yesterday\'s learning and strengthens retention.';
-    $motivationIcon = 'shield';
-  }
-  // Priority 5c: Low reviews due — almost done (non-returning, just few left)
-  else if ($dueCount > 0 && $dueCount <= 5) {
-    $motivationMsg = 'Only <strong>' + $dueCount + '</strong> review' + ($dueCount !== 1 ? 's' : '') + ' remaining. A short session clears them.';
-    $motivationIcon = 'target';
-  }
-  // Priority 5d: Reviews due, general case
-  else if ($dueCount > 0) {
-    $motivationMsg = '<strong>' + $dueCount + ' word' + ($dueCount !== 1 ? 's' : '') + '</strong> due for review. Each review strengthens your Quran comprehension.';
-    $motivationIcon = 'layers';
-  }
-  // Priority 6: Foundation milestone
-  else if ($fTotal > 0 && $fCompleted > 0 && !$foundationComplete) {
-    $motivationMsg = 'You\'ve completed <strong>' + $fCompleted + ' of ' + $fTotal + '</strong> foundation lessons. ' + ($fPct >= 50 ? 'More than halfway there.' : 'Keep going — each lesson unlocks more of the Quran.') + '';
-    $motivationIcon = 'star';
-  }
-  // Priority 7: Comprehension milestone
-  else if ($comprehensionPct >= 50) {
-    $motivationMsg = 'You understand <strong>' + $comprehensionPct + '%</strong> of Quranic vocabulary.';
-    $motivationIcon = 'award';
-  }
-  // Priority 8: Words mastered
-  else if ($masteredCount > 0) {
-    $motivationMsg = '<strong>' + $masteredCount + ' words mastered</strong> — ' + $coveragePct + '% of Quran occurrences.';
-    $motivationIcon = 'fire';
-  }
-  // Priority 9: Foundation course milestone
-  else if ($fTotal > 0) {
-    if ($noProgress) {
-      // Brand-new user — gentle welcome copy instead of a CTA that duplicates
-      // the action cards above (Continue Learning is the single primary CTA).
-      $motivationMsg = 'Your journey to understand the Quran begins here. Take it one word at a time.';
-      $motivationIcon = 'star';
-    } else {
-    var $foundationTotalCoverage = typeof getFoundationTotalCoveragePercent === 'function'
-      ? getFoundationTotalCoveragePercent()
-      : 0;
-    if ($foundationTotalCoverage > 0) {
-      $motivationMsg = 'Start the Foundation Course to unlock <strong>~' + $foundationTotalCoverage + '%</strong> of Quranic word occurrences in just ' + $fTotal + ' lessons.';
-    } else {
-      $motivationMsg = 'Start the Foundation Course to master the 100 most frequent Quranic words and unlock most of the Quran.';
-    }
-    $motivationIcon = 'leaf';
-    }
-  }
-  // Fallback: Generic encouragement
-  else {
-    $motivationMsg = 'Your journey to understand the Quran begins here. Start with one word today.';
-    $motivationIcon = 'star';
-  }
-  
-  // Not before the learner starts: the welcome line only repeated the greeting
-  if (!$startHere) {
-  $h += '<div class="db-card db-motivation-card" id="db-motivation-card">';
-  $h += '<div class="db-motivation-row">';
-  $h += '<span class="db-motivation-icon" aria-hidden="true">' + $icon($motivationIcon, 20) + '</span>';
-  $h += '<p class="db-motivation-text">' + $motivationMsg + '</p>';
-  $h += '</div></div>';
-  }
-
-  // ═══ COMPACT HERO STATS BAR (after all sections) ═══
-  // Hidden until real progress exists — the all-zero 4-stat wall (0 Mastered ·
-  // 0% · 0 Reviews) is meaningless noise, and the previous single "Start Today"
-  // stand-in card merely duplicated the Continue Learning CTA above it.
-  if ($hasAnyProgress) {
-  $h += '<div class="db-hero-bar">';
-    $h += '<div class="db-hero-stat db-hero-stat-click" data-db-action="streak" tabindex="0" role="button" aria-label="Streak: ' + $streak + ' days">';
-    $h += '<div class="db-hero-stat-icon" aria-hidden="true">' + $icon('fire', 18) + '</div>';
-    $h += '<div class="db-hero-stat-value">' + $streak + '</div>';
-    $h += '<div class="db-hero-stat-label">Streak</div></div>';
-    $h += '<div class="db-hero-stat db-hero-stat-click" data-db-action="mastered" tabindex="0" role="button" aria-label="Words mastered: ' + $masteredCount + '">';
-    $h += '<div class="db-hero-stat-value">' + $masteredCount + '</div>';
-    $h += '<div class="db-hero-stat-label">Mastered</div></div>';
-    $h += '<div class="db-hero-stat db-hero-stat-click" data-db-action="comprehension" tabindex="0" role="button" aria-label="Quran comprehension: ' + $comprehensionPct + '%">';
-    $h += '<div class="db-hero-stat-value">' + $comprehensionPct + '%</div>';
-    $h += '<div class="db-hero-stat-label">Comprehension</div></div>';
-    $h += '<div class="db-hero-stat db-hero-stat-click" data-db-action="review" tabindex="0" role="button" aria-label="Reviews today: ' + $reviewsToday + '">';
-    $h += '<div class="db-hero-stat-value">' + $reviewsToday + '</div>';
-    $h += '<div class="db-hero-stat-label">Reviews today</div></div>';
-  $h += '</div>';
   }
 
   // How to use Bayan, always at the end
@@ -981,43 +744,12 @@ function renderDashboard() {
     };
   }
 
-  // Hero stats bar (delegated via data attributes)
-  var $heroStats = $d.querySelectorAll('.db-hero-stat-click');
-  for (var $hsi = 0; $hsi < $heroStats.length; $hsi++) {
-    (function($el) {
-      var $action = $el.getAttribute('data-db-action');
-      $el.onclick = function() {
-        if ($action === 'streak' || $action === 'comprehension' || $action === 'mastered') switchView(dashboardStatsView());
-        else if ($action === 'list') switchView('list');
-        else if ($action === 'review') { if (typeof startReview === 'function') startReview(); else switchView('learn'); }
-      };
-      $el.onkeydown = function(e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $el.onclick(); }
-      };
-    })($heroStats[$hsi]);
-  }
-
   // Comprehension headline click → profile (ring variant only — the welcome
   // variant is informational, not a navigation affordance)
   if ($comprehensionPct > 0) {
     $wire('db-comp-headline', function() {
       if (typeof switchView === 'function') switchView(dashboardStatsView());
     });
-  }
-
-  // Surah rows click → navigate to that surah in learn mode
-  var $surahRows = $d.querySelectorAll('.db-surah-row');
-  for (var $suri = 0; $suri < $surahRows.length; $suri++) {
-    (function($surahEl) {
-      var $sid = parseInt($surahEl.getAttribute('data-surah-id'), 10);
-      $surahEl.onclick = function() {
-        if (typeof goToSurah === 'function') goToSurah($sid);
-        else if (typeof switchView === 'function') switchView('learn');
-      };
-      $surahEl.onkeydown = function(e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $surahEl.onclick(); }
-      };
-    })($surahRows[$suri]);
   }
 
   // Track rows — open that track's path

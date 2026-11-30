@@ -458,7 +458,8 @@ suite('Responsive & Accessibility', function() {
               'Mobile media query should exist');
     assert.ok(cssContains('@media (min-width: 481px)'),
               'Tablet/desktop media query should exist');
-  });  test('skip-link exists for accessibility', function() {
+  });
+  test('skip-link exists for accessibility', function() {
     assert.ok(cssContains('.skip-link'), 'Skip-link class should exist');
   });
 });
@@ -502,13 +503,6 @@ suite('Dashboard Components', function() {
     assert.ok(cssContains('.db-greeting'), 'db-greeting should exist');
     assert.ok(cssContains('.db-greeting-title'), 'db-greeting-title should exist');
     assert.ok(cssContains('.db-greeting-sub'), 'db-greeting-sub should exist');
-  });
-
-  test('dashboard hero/stat classes exist', function() {
-    assert.ok(cssContains('.db-hero-bar'), 'db-hero-bar should exist');
-    assert.ok(cssContains('.db-hero-stat'), 'db-hero-stat should exist');
-    assert.ok(cssContains('.db-hero-stat-value'), 'db-hero-stat-value should exist');
-    assert.ok(cssContains('.db-hero-stat-label'), 'db-hero-stat-label should exist');
   });
 
   test('dashboard card classes exist', function() {

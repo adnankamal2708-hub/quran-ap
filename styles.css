@@ -3324,47 +3324,6 @@ body::before {
   fill: currentColor;
 }
 
-/* Hero stat bar icons */
-.db-hero-stat-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  margin: 0 auto 6px;
-  color: var(--gold-muted);
-  opacity: 0.8;
-}
-.db-hero-stat-icon svg {
-  width: 18px;
-  height: 18px;
-}
-@media (hover: hover) and (pointer: fine) { .db-hero-stat:hover .db-hero-stat-icon {
-  color: var(--gold);
-  opacity: 1;
-} }
-
-/* ── Streak card: icon beside the value ──
- * Only the Streak card has an icon. Above the value it would push the
- * value and label lower than the other three cards (and pinned on top
- * instead, it overlapped the number), so it sits on the value's row:
- * icon and value side by side, the label spanning underneath. */
-.db-hero-stat[data-db-action="streak"] {
-  display: grid;
-  grid-template-columns: auto auto;
-  justify-content: center;
-  align-items: center;
-  column-gap: 4px;
-}
-.db-hero-stat[data-db-action="streak"] .db-hero-stat-icon {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-}
-.db-hero-stat[data-db-action="streak"] .db-hero-stat-label {
-  grid-column: 1 / -1;
-}
-
 /* Section label with icon */
 .db-section-label {
   display: flex;
@@ -4967,44 +4926,6 @@ body::before {
   line-height: 1.4;
 }
 
-/* ── Hero Stats Bar ──
-   (The dashboard "Show more stats" toggle + .db-collapsible wrapper were
-   removed — secondary dashboard sections now render inline, each gated on
-   real data. See renderDashboard() in js/ui/dashboard.js.) */
-.db-hero-bar {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-bottom: 20px;
-}
-.db-hero-stat {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px 6px;
-  text-align: center;
-  transition: 0.2s ease;
-  transition-property: background-color, border-color, color, opacity, transform, box-shadow;
-}
-@media (hover: hover) and (pointer: fine) { .db-hero-stat:hover {
-  border-color: rgba(201,168,76,0.2);
-  transform: translateY(-1px);
-} }
-.db-hero-stat-value {
-  font-size: 1.375rem;
-  font-family: var(--serif);
-  color: var(--gold-light);
-  font-weight: 600;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-.db-hero-stat-label {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  margin-top: 3px;
-  white-space: nowrap;
-}
-
 /* ── Premium Dashboard Card ── */
 .db-card {
   background: var(--surface);
@@ -5193,41 +5114,6 @@ body::before {
   background: var(--gold);
 }
 
-/* ── Progress Overview Rows ── */
-.db-progress-row {
-  margin-bottom: 14px;
-}
-.db-progress-row:last-child {
-  margin-bottom: 0;
-}
-.db-progress-row-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: var(--text-xs);
-  color: var(--text);
-  margin-bottom: 5px;
-  line-height: 1.3;
-}
-.db-progress-row-value {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  font-family: var(--serif);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Thinner gold-only bars inside progress overview card */
-.db-progress-overview .db-progress-track {
-  height: 3px;
-  background: var(--border);
-  border-radius: 3px;
-}
-.db-progress-overview .db-progress-fill {
-  height: 3px;
-  background: var(--gold);
-  border-radius: 3px;
-}
 .db-progress-text {
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
@@ -5442,20 +5328,6 @@ body::before {
   font-weight: 500;
 }
 
-/* ── Progress Overview (compact stat cards) ── */
-.db-progress-overview {
-  background: var(--surface);
-}
-
-/* ── Daily Motivation Card ── */
-.db-motivation-text {
-  font-family: var(--serif);
-}
-.db-motivation-text strong {
-  color: var(--gold-light);
-  font-style: normal;
-}
-
 /* ── Smart Recommendation Cards ── */
 .db-card-smart-rec {
   cursor: pointer;
@@ -5486,12 +5358,6 @@ body::before {
     text-align: center;
     gap: 12px;
   }
-  .db-motivation-icon {
-    font-size: var(--text-xl);
-  }
-  .db-motivation-text {
-    font-size: var(--text-sm);
-  }
 }
 
 @media (min-width: 481px) {
@@ -5508,9 +5374,6 @@ body::before {
 
 /* ── Responsive ── */
 @media (max-width: 380px) {
-  .db-hero-bar {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .db-greeting {
     margin-bottom: 18px;
   }
@@ -6080,52 +5943,6 @@ body::before {
   font-variant-numeric: tabular-nums;
 }
 
-/* ── Surah Comprehension Colors ── */
-.db-sc-gold { background: var(--gold); }
-.db-sc-muted { background: var(--text-muted); }
-
-/* ── Surah Progress Row ── */
-.db-surah-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 4px;
-  cursor: pointer;
-  border-bottom: 1px solid var(--hairline);
-  transition: 0.2s ease;
-  transition-property: background-color, border-color, color, opacity, transform, box-shadow;
-  border-radius: 8px;
-  margin: 0 -4px;
-}
-.db-surah-row:last-child { border-bottom: none; }
-@media (hover: hover) and (pointer: fine) { .db-surah-row:hover { background: rgba(201,168,76,0.04); transform: translateX(2px); } }
-.db-surah-row:focus-visible { outline: 2px solid var(--gold-dim); outline-offset: 2px; }
-.db-surah-row:active { transform: scale(0.99); }
-.db-surah-row-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.db-surah-row-name { font-size: 0.8125rem; font-weight: 500; color: var(--text); font-family: var(--serif); line-height: 1.3; }
-.db-surah-row-english { font-size: var(--text-xs); color: var(--text-muted); line-height: 1.3; }
-.db-surah-row-bar-wrap { width: 60px; flex-shrink: 0; }
-.db-surah-row-track { width: 100%; height: 4px; background: var(--track); border-radius: 2px; overflow: hidden; }
-.db-surah-row-fill { height: 100%; border-radius: 2px; transition: width 0.6s ease; }.db-surah-row-pct {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-  min-width: 36px;
-  padding: 2px 8px;
-  flex-shrink: 0;
-  /* The .db-sc-* colour class also paints the bar's gradient; here it should
-     only colour the text */
-  background: none;
-}
-.db-surah-row-pct.db-sc-gold { color: var(--gold); }
-.db-surah-row-pct.db-sc-muted { color: var(--text-muted); }
-.db-surah-footer { font-size: var(--text-xs); color: var(--text-muted); text-align: center; padding: 10px 0 2px; border-top: 1px solid var(--hairline); margin-top: 6px; }
-.db-surah-progress { margin-bottom: 14px; }
-
 /* ── Goal Card ── */
 .db-goal-progress-wrap { margin-bottom: 8px; }
 .db-goal-bar { display: flex; align-items: center; gap: 8px; }
@@ -6138,12 +5955,6 @@ body::before {
 .db-goal-estimate { font-size: var(--text-xs); color: var(--gold-muted); margin-left: auto; font-weight: 500; }
 .db-goal-complete { text-align: center; padding: 2px 0; color: var(--green); }
 
-/* ── Motivation Card ── */
-.db-motivation-card { padding: 14px 16px; background: rgba(201,168,76,0.05); border-color: var(--border); }
-.db-motivation-row { display: flex; align-items: center; gap: 10px; }
-.db-motivation-icon { font-size: var(--text-xl); flex-shrink: 0; line-height: 1; }
-.db-motivation-text { font-size: var(--text-sm); color: var(--text-muted); line-height: 1.5; margin: 0; flex: 1; }
-
 /* ── Comprehension Ring Inner ── */
 .db-comp-headline-ring-wrap { flex-shrink: 0; width: 64px; height: 64px; position: relative; }
 .db-comp-headline-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
@@ -6151,7 +5962,6 @@ body::before {
 
 /* ── Misc ── */
 .db-rec-icon { display: flex; align-items: center; justify-content: center; }
-.db-progress-overview { margin-bottom: 14px; }
 .db-card-smart-rec { margin-bottom: 10px; }
 .db-error { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.8125rem; line-height: 1.6; }
 
@@ -6161,8 +5971,6 @@ body::before {
   .db-comp-headline-value { font-size: 0.9375rem; }
   .db-comp-metrics { grid-template-columns: repeat(2, 1fr); gap: 4px; }
   .db-comp-metric-value { font-size: var(--text-sm); }
-  .db-surah-row-bar-wrap { width: 40px; }
-  .db-surah-row-pct { font-size: var(--text-xs); min-width: 30px; }
   .db-greeting { flex-direction: column; text-align: center; }
   .db-goal-bar { flex-direction: column; align-items: stretch; }
   .db-goal-bar-text { text-align: center; }
@@ -6452,7 +6260,6 @@ body::before {
 /* -- Dashboard Inline Replacements -- */
 .db-arrow-dim { opacity: 0.6; }
 .db-section-label-compact { margin-bottom: 12px; padding: 0; }
-.db-section-label-spacious { margin-bottom: 14px; padding: 0; }
 .db-progress-tight { margin: 10px 0 0; }
 
 /* ── Review Center (review-center.js) ──────────────────────── */
