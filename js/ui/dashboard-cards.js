@@ -43,7 +43,7 @@ function _dbReviewPromptHtml(s) {
   var due = s.dueReviews.length;
   var minReviews = (typeof _RC_RETENTION_MIN_REVIEWS !== 'undefined') ? _RC_RETENTION_MIN_REVIEWS : 5;
   if (!(due > 0 || (s.srsStats.totalReviews || 0) >= minReviews)) return '';
-  var h = '<div class="db-card db-action-card db-card-highlight" id="db-review-center-prompt" tabindex="0" role="button" aria-label="Review Center: ' + due + ' reviews due">';
+  var h = '<div class="db-card db-action-card" id="db-review-center-prompt" tabindex="0" role="button" aria-label="Review Center: ' + due + ' reviews due">';
   h += '<div class="db-card-row">';
   h += '<div class="db-card-icon db-icon-gold-dim">' + _dbIcon('list', 22) + '</div>';
   h += '<div class="db-card-body">';
@@ -105,7 +105,7 @@ function _dbReadingHtml(s) {
     else if (hoursAgo < 24) timeAgo = hoursAgo + 'h ago';
     else timeAgo = Math.round(hoursAgo / 24) + 'd ago';
   }
-  h += '<div class="db-card db-action-card db-card-highlight" id="db-continue-reading" tabindex="0" role="button" aria-label="Continue reading ' + name + verseLabel + '">';
+  h += '<div class="db-card db-action-card" id="db-continue-reading" tabindex="0" role="button" aria-label="Continue reading ' + name + verseLabel + '">';
   h += '<div class="db-card-row">';
   h += '<div class="db-card-icon db-icon-gold-dim">' + _dbIcon('book-open', 22) + '</div>';
   h += '<div class="db-card-body">';

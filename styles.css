@@ -769,10 +769,6 @@ body::before {
 }
 .tafsir-source a { color: inherit; text-decoration: underline; }
 
-.tafsir-loading {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-}
 
 /* ── SRS Pill ──────────────────────────────────────────────── */
 .sr-pill {
@@ -1397,6 +1393,16 @@ body::before {
   background: rgba(194, 80, 80, 0.12);
   border-color: var(--red);
   color: var(--red);
+}
+
+/* A wrong answer gives one short shake, kept small */
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-opt.wrong { animation: quizWrongShake 0.3s var(--ease-out); }
+}
+@keyframes quizWrongShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
 }
 
 .quiz-opt:disabled {
@@ -2082,6 +2088,7 @@ body::before {
   animation: cardEntrance 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   will-change: opacity, transform;
 }
+
 
 /* Staggered entrance for stat cards and sections */
 
@@ -7926,20 +7933,20 @@ body::before {
 
 /* ── Premium Micro-interactions ──────────────────────────── */
 /* Smooth card entrance for dashboard items */
-#dashboard-grid > * {
+#dashboard-grid.db-intro > * {
   animation: staggerFadeIn 0.4s var(--ease-default) both;
 }
 
-#dashboard-grid > *:nth-child(1) { animation-delay: 0.02s; }
-#dashboard-grid > *:nth-child(2) { animation-delay: 0.04s; }
-#dashboard-grid > *:nth-child(3) { animation-delay: 0.06s; }
-#dashboard-grid > *:nth-child(4) { animation-delay: 0.08s; }
-#dashboard-grid > *:nth-child(5) { animation-delay: 0.10s; }
-#dashboard-grid > *:nth-child(6) { animation-delay: 0.12s; }
-#dashboard-grid > *:nth-child(7) { animation-delay: 0.14s; }
-#dashboard-grid > *:nth-child(8) { animation-delay: 0.16s; }
-#dashboard-grid > *:nth-child(9) { animation-delay: 0.18s; }
-#dashboard-grid > *:nth-child(10) { animation-delay: 0.20s; }
+#dashboard-grid.db-intro > *:nth-child(1) { animation-delay: 0.02s; }
+#dashboard-grid.db-intro > *:nth-child(2) { animation-delay: 0.04s; }
+#dashboard-grid.db-intro > *:nth-child(3) { animation-delay: 0.06s; }
+#dashboard-grid.db-intro > *:nth-child(4) { animation-delay: 0.08s; }
+#dashboard-grid.db-intro > *:nth-child(5) { animation-delay: 0.10s; }
+#dashboard-grid.db-intro > *:nth-child(6) { animation-delay: 0.12s; }
+#dashboard-grid.db-intro > *:nth-child(7) { animation-delay: 0.14s; }
+#dashboard-grid.db-intro > *:nth-child(8) { animation-delay: 0.16s; }
+#dashboard-grid.db-intro > *:nth-child(9) { animation-delay: 0.18s; }
+#dashboard-grid.db-intro > *:nth-child(10) { animation-delay: 0.20s; }
 
 /* Enhanced word card interaction */
 .word-card {
@@ -8241,7 +8248,7 @@ body::before {
   transition-property: background-color, border-color, color, opacity, transform, box-shadow;
   font-family: var(--body);
   white-space: nowrap;
-  min-height: 38px;
+  min-height: 44px;
 }
 
 @media (hover: hover) and (pointer: fine) { .continue-lesson-btn:hover {
@@ -8503,7 +8510,6 @@ body::before {
   max-width: 360px;
   width: 90%;
   box-shadow: var(--shadow-elevated);
-  animation: cardEntrance 0.3s var(--ease-spring) forwards;
 }
 
 .session-summary {
@@ -8813,7 +8819,7 @@ body::before {
   color: var(--text-muted);
 }
 .track-level-lock.is-premium {
-  min-height: 32px;
+  min-height: 44px;
   padding: var(--spacing-xs) 10px;
   border: 1px solid var(--gold-dim);
   border-radius: var(--radius-pill);
@@ -9789,7 +9795,7 @@ body::before {
 /* Speed and Repeat (js/ui/quran-player-options.js); 16px text so iOS does not zoom */
 .reader-player-options { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 16px 0; }
 .reader-option { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--text-muted); }
-.reader-option-select { min-height: 32px; padding: 0 8px; font: inherit; font-size: 1rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.reader-option-select { min-height: 44px; padding: 0 8px; font: inherit; font-size: 1rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .reader-option-select:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 /* Save and play, side by side in the verse header (js/ui/saved-verses-ui.js) */
 .quran-ayah-actions { display: flex; gap: 8px; }

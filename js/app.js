@@ -1677,7 +1677,8 @@ function init() {
   // splash hiding logic below still works correctly.
   if (!window.__splashStart) window.__splashStart = Date.now();
   if (splash) {
-    var MIN_SPLASH_MS = 1500;
+    // Long enough not to flash on a fast start, short enough not to wait
+    var MIN_SPLASH_MS = 400;
     var elapsed = Date.now() - window.__splashStart;
     var delay = Math.max(0, MIN_SPLASH_MS - elapsed);
     setTimeout(function() {

@@ -23,6 +23,10 @@ function dashboardStatsView() {
   return user ? 'profile' : 'review-center';
 }
 
+// Home's entrance (cards fading in, the % ring counting up) plays on the
+// first visit of a session only: Home is opened many times a day.
+var _dbIntroPlayed = false;
+
 function renderDashboard() {
   try {
     var grid = document.getElementById('dashboard-grid');
@@ -49,13 +53,16 @@ function renderDashboard() {
     h += '<button class="btn btn-outline db-help-btn" id="db-help" type="button">' + uiIcon('help-circle') + t('home.help') + '</button>';
 
     grid.innerHTML = h;
+    var playIntro = !_dbIntroPlayed;
+    _dbIntroPlayed = true;
+    grid.classList.toggle('db-intro', playIntro);
     if (typeof renderDailyAyahCard === 'function') renderDailyAyahCard(document.getElementById('db-daily-ayah'));
     if (typeof renderMyPathCard === 'function') renderMyPathCard(document.getElementById('db-my-path'));
 
     _wireDashboard(s);
 
     var headline = document.getElementById('db-comp-headline');
-    if (headline && typeof animateDashboardComprehension === 'function') {
+    if (playIntro && headline && typeof animateDashboardComprehension === 'function') {
       animateDashboardComprehension(headline, s.comprehensionPct, false);
     }
 

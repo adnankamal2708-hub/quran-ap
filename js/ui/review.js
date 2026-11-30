@@ -236,6 +236,10 @@ function showPreLessonReviewPrompt(checkResult) {
 
 // ── Session Summary ────────────────────────────────────────────
 
+// A milestone reached this session waits until the summary is closed,
+// so the session ends on one screen instead of two stacked on each other.
+var _summaryMilestone = null;
+
 function showSessionSummary(stats) {
   var modal = document.getElementById('session-summary-modal');
   if (!modal) return;
@@ -339,11 +343,7 @@ function showSessionSummary(stats) {
   }
 
   modal.style.display = 'flex';
-  if (stats.milestoneToCelebrate && window.__ux && window.__ux.showMilestoneCelebration) {
-    setTimeout(function() {
-      window.__ux.showMilestoneCelebration(stats.milestoneToCelebrate);
-    }, 500);
-  }
+  _summaryMilestone = stats.milestoneToCelebrate || null;
   
   modal.onclick = function(e) {
     if (e.target === modal) closeSessionSummary();
@@ -360,6 +360,11 @@ function closeSessionSummary() {
   releaseFocusTrap(modal);
   var appEl = document.querySelector('.app');
   if (appEl) appEl.removeAttribute('aria-hidden');
+  var milestone = _summaryMilestone;
+  _summaryMilestone = null;
+  if (milestone && window.__ux && window.__ux.showMilestoneCelebration) {
+    window.__ux.showMilestoneCelebration(milestone);
+  }
 }
 
 // ── Next Action Recommendation ─────────────────────────────────

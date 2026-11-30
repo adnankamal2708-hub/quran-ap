@@ -852,14 +852,12 @@ async function loadTafsir(w) {
   var occ = window.__currentOccurrence || null;
   document.getElementById('tafsir-box').classList.add('visible');
   _setTafsirToggle(true);
-  document.getElementById('tafsir-text').innerHTML = '<span class="tafsir-loading">Loading Ibn Kathir commentary\u2026</span>';
   // tafsir-btn was removed as a duplicate action — guard in case of stale refs
   var _tafsirBtnEl = document.getElementById('tafsir-btn');
   if (_tafsirBtnEl) _tafsirBtnEl.style.display = 'none';
-  setTimeout(() => {
-    var src = occ || (w.occurrences && w.occurrences[0]) || w;
-    document.getElementById('tafsir-text').innerHTML = tafsirHtml(src.tafsirEn || '', src.verseKey || w.verseKey);
-  }, 400);
+  // The commentary ships with the word data, so it shows at once
+  var src = occ || (w.occurrences && w.occurrences[0]) || w;
+  document.getElementById('tafsir-text').innerHTML = tafsirHtml(src.tafsirEn || '', src.verseKey || w.verseKey);
 }
 
 /**

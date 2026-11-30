@@ -94,6 +94,7 @@ function makeEl(tag) {
     add: function(c) { this._values[c] = true; el._className = Object.keys(this._values).join(' '); },
     remove: function(c) { delete this._values[c]; el._className = Object.keys(this._values).join(' '); },
     contains: function(c) { return !!this._values[c]; },
+    toggle: function(c, on) { if (on === undefined) on = !this._values[c]; if (on) this.add(c); else this.remove(c); return on; },
   };
   el.offsetHeight = 1;
   el.querySelector = function(sel) {
@@ -392,6 +393,13 @@ suite('Dashboard Initialization', function() {
     resetState();
     setupGlobals();
     renderDashboard(); // should not throw
+  });
+
+  test('Home intro plays once: a second render has no entrance animation', function() {
+    var grid = setupDashboardGrid();
+    renderDashboard();
+    renderDashboard();
+    assert.strictEqual(grid.classList.contains('db-intro'), false);
   });
 
   test('renderDashboard creates content in dashboard-grid', function() {
