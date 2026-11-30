@@ -6543,17 +6543,6 @@ body::before {
   font-weight: 500;
 }
 
-.rc-overdue-badge {
-  display: inline-block;
-  font-size: var(--text-xs);
-  color: var(--red);
-  background: rgba(194, 80, 80, 0.12);
-  border-radius: 8px;
-  padding: 1px 6px;
-  margin-left: 2px;
-  font-weight: 600;
-}
-
 /* ── Practice groups: Due today, Drills, Tests ─────────────── */
 .rc-group-title {
   margin: var(--spacing-xl) 0 var(--spacing-md);
@@ -6735,24 +6724,6 @@ body::before {
   transform: translateX(2px);
 } }
 
-/* ── Review Center: Priority Banner ────────────────────────── */
-.rc-priority-banner {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--gold);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  font-size: var(--text-sm);
-  color: var(--text);
-  line-height: 1.5;
-  margin-bottom: 10px;
-}
-
-.rc-priority-banner strong {
-  color: var(--gold);
-  font-weight: 600;
-}
-
 /* ── Review Center: Start Review Button ────────────────────── */
 .rc-start-btn {
   display: flex;
@@ -6804,41 +6775,6 @@ body::before {
   font-weight: 400;
   display: block;
   margin-top: 1px;
-}
-
-/* ── Review Center: Quick Actions Row ──────────────────────── */
-.rc-quick-actions-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-.rc-quick-btn {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-btn);
-  padding: 10px 12px;
-  font-size: var(--text-xs);
-  color: var(--text);
-  cursor: pointer;
-  font-family: var(--body);
-  transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  transition-property: background-color, border-color, color, opacity, transform, box-shadow;
-}
-
-@media (hover: hover) and (pointer: fine) { .rc-quick-btn:hover {
-  border-color: var(--gold-dim);
-  background: rgba(201, 168, 76, 0.06);
-} }
-
-.rc-quick-btn:focus-visible {
-  outline: 2px solid var(--gold-dim);
-  outline-offset: 2px;
-}
-
-.rc-quick-btn:active {
-  transform: scale(0.97);
 }
 
 /* ── Review Center: Word Preview List ──────────────────────── */
@@ -6904,15 +6840,6 @@ body::before {
   text-align: right;
 }
 
-.rc-word-overdue {
-  color: var(--red);
-  font-weight: 500;
-}
-
-.rc-word-due {
-  color: var(--green);
-}
-
 .rc-new-badge {
   color: var(--blue);
   font-weight: 500;
@@ -6920,95 +6847,6 @@ body::before {
 
 .rc-bookmark-badge {
   font-size: var(--text-xs);
-}
-
-/* ── Review Center: Generic Card ───────────────────────────── */
-.rc-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-section);
-  padding: 14px 16px;
-  margin-bottom: 14px;
-  box-shadow: var(--shadow-card);
-}
-
-.rc-warning-card {
-  border-left: 3px solid var(--red);
-  cursor: pointer;
-  transition: 0.2s ease;
-  transition-property: background-color, border-color, color, opacity, transform, box-shadow;
-}
-
-@media (hover: hover) and (pointer: fine) { .rc-warning-card:hover {
-  border-color: var(--red);
-  background: rgba(194, 80, 80, 0.03);
-} }
-
-.rc-card-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.rc-card-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--surface2);
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  flex-shrink: 0;
-}
-
-.rc-card-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.rc-card-title {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--text);
-  font-family: var(--body);
-  line-height: 1.4;
-}
-
-.rc-card-sub {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  margin-top: 2px;
-  line-height: 1.4;
-}
-
-.rc-card-btn {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 8px 14px;
-  font-size: var(--text-xs);
-  color: var(--text);
-  cursor: pointer;
-  font-family: var(--body);
-  flex-shrink: 0;
-  transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  transition-property: background-color, border-color, color, opacity, transform, box-shadow;
-}
-
-@media (hover: hover) and (pointer: fine) { .rc-card-btn:hover {
-  border-color: var(--gold-dim);
-  background: rgba(201, 168, 76, 0.08);
-} }
-
-.rc-card-btn:focus-visible {
-  outline: 2px solid var(--gold-dim);
-  outline-offset: 2px;
-}
-
-.rc-card-btn:active {
-  transform: scale(0.97);
 }
 
 /* ── Review Center: Empty State ────────────────────────────── */
@@ -7142,48 +6980,6 @@ body::before {
   gap: 6px;
 }
 
-.rc-priority-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 0;
-  cursor: pointer;
-  transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  transition-property: background-color, border-color, color, opacity, transform, box-shadow;
-  border-bottom: 1px solid var(--border);
-}
-
-.rc-priority-item:last-child {
-  border-bottom: none;
-}
-
-@media (hover: hover) and (pointer: fine) { .rc-priority-item:hover {
-  transform: translateX(3px);
-} }
-
-.rc-priority-item:focus-visible {
-  outline: 2px solid var(--gold-dim);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-.rc-priority-item:active {
-  transform: scale(0.99);
-}
-
-.rc-priority-rank {
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--text-xs);
-  font-weight: 600;
-  font-family: var(--body);
-  flex-shrink: 0;
-}
-
 .rc-rank-high {
   background: rgba(194, 80, 80, 0.15);
   color: var(--red);
@@ -7192,80 +6988,6 @@ body::before {
 .rc-rank-med {
   background: rgba(201, 168, 76, 0.12);
   color: var(--gold);
-}
-
-.rc-priority-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.rc-priority-title {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--text);
-  font-family: var(--body);
-  line-height: 1.4;
-}
-
-.rc-priority-sub {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  margin-top: 1px;
-  line-height: 1.4;
-}
-
-/* ── Review Center: Today's Progress Grid ──────────────────── */
-.rc-today-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
-
-.rc-today-item {
-  text-align: center;
-}
-
-.rc-today-value {
-  font-family: var(--serif);
-  font-size: 1.25rem;
-  color: var(--gold-light);
-  font-weight: 600;
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-}
-
-.rc-today-label {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  margin-top: 2px;
-  font-weight: 500;
-}
-
-/* ── Review Center: Forecast Grid ──────────────────────────── */
-.rc-forecast-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-
-.rc-forecast-item {
-  text-align: center;
-  padding: 8px 4px;
-}
-
-.rc-forecast-value {
-  font-family: var(--serif);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-}
-
-.rc-forecast-label {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  margin-top: 2px;
-  font-weight: 500;
 }
 
 /* ── Review Center: Clickable item shared ──────────────────── */
@@ -7281,12 +7003,6 @@ body::before {
 /* ── Review Center: Responsive ─────────────────────────────── */
 @media (max-width: 380px) {
   .rc-stats-bar {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .rc-today-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .rc-forecast-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .rc-modes-grid {

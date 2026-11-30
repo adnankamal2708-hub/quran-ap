@@ -6,15 +6,10 @@
 // consolidated experience. Does NOT duplicate review logic.
 //
 // Features:
-//   • Reviews Due — smart overview with counts and priorities
-//   • Review Modes — SRS, Quick, Root, Reading, Mixed, Weakest
-//   • Forgotten Words — frequently forgotten words with targeted review
-//   • Weak Roots — root families needing reinforcement
-//   • Recently Learned — words from recent lessons
-//   • Difficult Words — leeched/high-lapse words
-//   • What to review first
-//   • Session History — recent session summaries
-//   • One-tap Start Review from Dashboard
+//   • Reviews due — one Start review button and a preview of the words
+//   • Quick, Mixed and Root review
+//   • Words you often miss — forgotten and difficult words, each once
+//   • Weak roots, recently learned and bookmarked words
 //
 // All functions work fully offline using localStorage.
 // ═══════════════════════════════════════════════════════════════
@@ -132,12 +127,6 @@ function gatherReviewCenterData() {
     $smartRec = window.__adaptive.getSmartRecommendation();
   }
 
-  // ── Forecast (due in 1d, 3d, 7d) ──
-  var $forecast = [];
-  if (typeof getCachedReviewForecast === 'function') {
-    $forecast = getCachedReviewForecast();
-  }
-
   // ── Streak quality ──
   var $streakData = typeof loadStreakData === 'function' ? loadStreakData() : { streak: 0 };
   var $streak = $streakData.streak || 0;
@@ -157,7 +146,6 @@ function gatherReviewCenterData() {
     bookmarkedWords: $bookmarkedWords,
     difficultWords: $difficultWords,
     smartRec: $smartRec,
-    forecast: $forecast,
     streak: $streak,
     masteredCount: $srsStats.mastered || 0,
     reviewsToday: $srsStats.reviewsToday || 0,
@@ -309,6 +297,37 @@ function _rcGridClass(count) {
  * practice once Tajweed is; the question appears in #rc-drill-host
  * (drill-ui.js), while Verse practice opens its own screen.
  */
+/** Words the learner keeps getting wrong: difficult words first, then
+ *  forgotten ones, each once. A word that is only overdue is not "missed". */
+function _rcMissedWords(data) {
+  var seen = {};
+  var out = [];
+  function add(w) {
+    if (!w || !w.id || seen[w.id]) return;
+    seen[w.id] = true;
+    out.push(w);
+  }
+  (data.difficultWords || []).forEach(add);
+  (data.forgottenWords || []).forEach(function(w) {
+    var reasons = w.reasons || [];
+    var onlyOverdue = reasons.length > 0 && reasons.every(function(r) { return r === 'persistently overdue'; });
+    if (!onlyOverdue) add(w);
+  });
+  return out;
+}
+
+/** Arabic + meaning rows, tappable like the other word lists. */
+function _rcWordList(words) {
+  var h = '<div class="rc-word-preview-list">';
+  words.forEach(function(w) {
+    h += '<div class="rc-word-preview-item rc-clickable" data-word-id="' + w.id + '" tabindex="0" role="button" aria-label="' + (w.arabic || '') + ' — ' + (w.english || '') + '">';
+    h += '<span class="rc-word-preview-arabic">' + (w.arabic || '') + '</span>';
+    h += '<span class="rc-word-preview-eng">' + (w.english || '') + '</span>';
+    h += '</div>';
+  });
+  return h + '</div>';
+}
+
 function _rcDrillCards() {
   var canSpot = typeof hasLearnedWords === 'function' && hasLearnedWords();
   var qaida = typeof isTrackReleased === 'function' && isTrackReleased('qaida');
@@ -353,7 +372,6 @@ function renderReviewCenter() {
 
   var $data = gatherReviewCenterData();
   var $h = '';
-  var $dayMs = 24 * 60 * 60 * 1000;
 
   // ═══ SECTION 0: HEADER ═══
   $h += '<div class="rc-header">';
@@ -371,7 +389,7 @@ function renderReviewCenter() {
 
   $h += '<div class="rc-stat" id="rc-stat-due" tabindex="0" role="button" aria-label="' + $data.dueCount + ' reviews due">';
   $h += '<div class="rc-stat-value rc-stat-value-warn">' + $data.dueCount + '</div>';
-  $h += '<div class="rc-stat-label">To review' + ($data.overdueCount > 0 ? ' <span class="rc-overdue-badge">' + $data.overdueCount + ' overdue</span>' : '') + '</div>';
+  $h += '<div class="rc-stat-label">To review</div>';
   // More due than today's limit: say how many wait for later days, as Home does
   var $waiting = ($data.srsStats.dueToday || 0) - $data.dueCount;
   if ($waiting > 0) $h += '<div class="rc-stat-label">' + $waiting + ' more waiting</div>';
@@ -399,60 +417,12 @@ function renderReviewCenter() {
   var $headH = $h;
   $h = '';
 
-  // ═══ SECTION 2: REVIEW MODES ═══
-  $h += '<div class="rc-section-label"><span class="rc-section-icon" aria-hidden="true">' + uiIcon('target', true) + '</span> Review modes</div>';
-  $h += '<div class="rc-modes-grid">';
-
-  // SRS Review — standard SRS review session
-  $h += '<div class="rc-mode-card" id="rc-mode-srs" tabindex="0" role="button" aria-label="Start SRS review">';
-  $h += '<div class="rc-mode-icon">' + uiIcon('refresh-cw', true) + '</div>';
-  $h += '<div class="rc-mode-info">';
-  $h += '<div class="rc-mode-title">SRS review</div>';
-  $h += '<div class="rc-mode-sub">Standard spaced repetition</div>';
-  $h += '</div>';
-  $h += '<div class="rc-mode-arrow">→</div>';
-  $h += '</div>';
-
-  // Quick Review — flashcard-style quick review
-  $h += '<div class="rc-mode-card" id="rc-mode-quick" tabindex="0" role="button" aria-label="Start quick review">';
-  $h += '<div class="rc-mode-icon">' + uiIcon('bolt', true) + '</div>';
-  $h += '<div class="rc-mode-info">';
-  $h += '<div class="rc-mode-title">Quick review</div>';
-  $h += '<div class="rc-mode-sub">Fast flashcard mode</div>';
-  $h += '</div>';
-  $h += '<div class="rc-mode-arrow">→</div>';
-  $h += '</div>';
-
-  // Root Review — review by root family
-  $h += '<div class="rc-mode-card" id="rc-mode-root" tabindex="0" role="button" aria-label="Start root review">';
-  $h += '<div class="rc-mode-icon">' + uiIcon('leaf', true) + '</div>';
-  $h += '<div class="rc-mode-info">';
-  $h += '<div class="rc-mode-title">Root review</div>';
-  $h += '<div class="rc-mode-sub">By root families</div>';
-  $h += '</div>';
-  $h += '<div class="rc-mode-arrow">→</div>';
-  $h += '</div>';
-
-  // Mixed Review — mixed easy/hard review
-  $h += '<div class="rc-mode-card" id="rc-mode-mixed" tabindex="0" role="button" aria-label="Start mixed review">';
-  $h += '<div class="rc-mode-icon">' + uiIcon('shuffle', true) + '</div>';
-  $h += '<div class="rc-mode-info">';
-  $h += '<div class="rc-mode-title">Mixed review</div>';
-  $h += '<div class="rc-mode-sub">Balanced difficulty</div>';
-  $h += '</div>';
-  $h += '<div class="rc-mode-arrow">→</div>';
-  $h += '</div>';
-
-  // Weakest Words Review — focus on leeched/difficult
-  $h += '<div class="rc-mode-card" id="rc-mode-weakest" tabindex="0" role="button" aria-label="Start weakest words review">';
-  $h += '<div class="rc-mode-icon">' + uiIcon('alert-triangle', true) + '</div>';
-  $h += '<div class="rc-mode-info">';
-  $h += '<div class="rc-mode-title">Weakest words</div>';
-  $h += '<div class="rc-mode-sub">Leeched & difficult</div>';
-  $h += '</div>';
-  $h += '<div class="rc-mode-arrow">→</div>';
-  $h += '</div>';
-
+  // ═══ SECTION 2: OTHER WAYS TO REVIEW ═══
+  // The due session itself is the Start review button above
+  $h += '<div class="rc-modes-grid' + _rcGridClass(3) + '">';
+  $h += _rcModeCard('rc-mode-quick', 'bolt', 'Quick review', 'The due words as fast flashcards');
+  $h += _rcModeCard('rc-mode-mixed', 'shuffle', 'Mixed review', 'Due words with a few new words');
+  $h += _rcModeCard('rc-mode-root', 'leaf', 'Root review', 'Words by root family');
   $h += '</div>';
 
   var $modesH = $h;
@@ -462,48 +432,20 @@ function renderReviewCenter() {
   if ($data.dueCount > 0) {
     $h += '<div class="rc-section-label"><span class="rc-section-icon" aria-hidden="true">' + uiIcon('repeat', true) + '</span> Reviews due <span class="rc-count-badge">' + $data.dueCount + '</span></div>';
 
-    // Smart priority header
-    var $priorityMsg = '';
-    if ($data.overdueCount > 5) {
-      $priorityMsg = '' + uiIcon('alert-triangle') + '<strong>' + $data.overdueCount + ' overdue</strong> — review these first to protect retention';
-    } else if ($data.overdueCount > 0) {
-      $priorityMsg = '' + uiIcon('alert-triangle') + '<strong>' + $data.overdueCount + ' overdue</strong> — catch up soon';
-    } else if ($data.leechCount > 0) {
-      $priorityMsg = '' + uiIcon('alert-triangle') + '<strong>' + $data.leechCount + ' leeched</strong> — focus on these difficult words';
-    } else {
-      var $estTime = estimateReviewTime($data.dueCount);
-      $priorityMsg = '⏱️ ~' + $estTime.minutes + ' min review session — ' + $data.dueCount + ' word' + ($data.dueCount !== 1 ? 's' : '');
-    }
-
-    $h += '<div class="rc-priority-banner">' + $priorityMsg + '</div>';
-
-    // Start Review button
     $h += '<button class="rc-start-btn" id="rc-start-srs" type="button">';
     $h += '<span class="rc-start-btn-icon">▶</span>';
-    $h += '<span class="rc-start-btn-text">Start SRS review</span>';
-    $h += '<span class="rc-start-btn-sub">' + $data.dueCount + ' words · ' + estimateReviewTime($data.dueCount).label + '</span>';
+    $h += '<span class="rc-start-btn-text">Start review</span>';
+    $h += '<span class="rc-start-btn-sub">' + $data.dueCount + ' word' + ($data.dueCount !== 1 ? 's' : '') + ' · ' + estimateReviewTime($data.dueCount).label + '</span>';
     $h += '</button>';
-
-    // Quick actions row
-    $h += '<div class="rc-quick-actions-row">';
-    $h += '<button class="rc-quick-btn" id="rc-start-mixed" type="button">' + uiIcon('shuffle') + 'Mixed review</button>';
-    $h += '<button class="rc-quick-btn" id="rc-start-quick" type="button">' + uiIcon('bolt') + 'Quick review</button>';
-    $h += '</div>';
 
     // Show a few due words as preview
     $h += '<div class="rc-section-sub-label">Due words (showing ' + Math.min(5, $data.dueCount) + ' of ' + $data.dueCount + '):</div>';
     $h += '<div class="rc-word-preview-list">';
     for (var $pi = 0; $pi < Math.min(5, $data.dueReviews.length); $pi++) {
       var $pw = $data.dueReviews[$pi];
-      var $pEntry = $data.srsData[$pw.id];
-      var $pRetention = $pEntry && typeof estimateRetention === 'function' ? Math.round(estimateRetention($pEntry) * 100) : 100;
-      var $pDaysOverdue = $pEntry && $pEntry.dueDate ? Math.round(($data.now - $pEntry.dueDate) / $dayMs) : 0;
-      var $pStatus = $pDaysOverdue > 0 ? '<span class="rc-word-overdue">' + $pDaysOverdue + 'd overdue</span>' : '<span class="rc-word-due">due</span>';
-
       $h += '<div class="rc-word-preview-item rc-clickable" data-word-id="' + $pw.id + '" tabindex="0" role="button" aria-label="' + ($pw.arabic || '') + ' — ' + ($pw.english || '') + '">';
       $h += '<span class="rc-word-preview-arabic">' + ($pw.arabic || '') + '</span>';
       $h += '<span class="rc-word-preview-eng">' + ($pw.english || '') + '</span>';
-      $h += '<span class="rc-word-preview-meta">' + $pStatus + ' · ' + $pRetention + '% remembered</span>';
       $h += '</div>';
     }
     $h += '</div>';
@@ -514,7 +456,7 @@ function renderReviewCenter() {
     var $emptyTitle = $noProgress ? 'Your review schedule starts here' : 'All caught up';
     var $emptySub = $noProgress
       ? 'Finish your first lesson. What you learn comes back here for a quick review, so you remember it.'
-      : 'No words due for review right now. Your retention is strong. Learn new vocabulary or read the Quran to keep building.';
+      : 'No words due right now. Learn new words or read the Quran.';
     $h += '<div class="rc-section-label"><span class="rc-section-icon" aria-hidden="true">' + uiIcon('repeat', true) + '</span> Reviews due</div>';
     $h += '<div class="rc-empty-state">';
     $h += '<div class="rc-empty-icon">' + uiIcon($emptyIcon, true) + '</div>';
@@ -526,22 +468,11 @@ function renderReviewCenter() {
   var $dueH = $h;
   $h = '';
 
-  // ═══ SECTION 4: FORGOTTEN WORDS ═══
-  if ($data.forgottenWords && $data.forgottenWords.length > 0) {
-    $h += '<div class="rc-section-label"><span class="rc-section-icon" aria-hidden="true">' + uiIcon('alert-triangle', true) + '</span> Forgotten words <span class="rc-count-badge">' + $data.forgottenWords.length + '</span></div>';
-    $h += '<div class="rc-card rc-warning-card" id="rc-forgotten-card">';
-    $h += '<div class="rc-card-row">';
-    $h += '<div class="rc-card-icon">' + uiIcon('alert-triangle', true) + '</div>';
-    $h += '<div class="rc-card-body">';
-    $h += '<div class="rc-card-title">' + $data.forgottenWords.length + ' word' + ($data.forgottenWords.length !== 1 ? 's' : '') + ' frequently forgotten</div>';
-    $h += '<div class="rc-card-sub">';
-    var $sampleForgotten = $data.forgottenWords.slice(0, 3).map(function(w) { return w.arabic + ' (' + w.english + ')'; }).join(', ');
-    $h += 'Include' + ($data.forgottenWords.length === 1 ? 's' : '') + ': ' + $sampleForgotten;
-    $h += '</div>';
-    $h += '</div>';
-    $h += '<button class="rc-card-btn" id="rc-review-forgotten" type="button">Review</button>';
-    $h += '</div>';
-    $h += '</div>';
+  // ═══ SECTION 4: WORDS YOU OFTEN MISS ═══
+  var $missed = _rcMissedWords($data);
+  if ($missed.length > 0) {
+    $h += '<div class="rc-section-label"><span class="rc-section-icon" aria-hidden="true">' + uiIcon('help-circle', true) + '</span> Words you often miss <span class="rc-count-badge">' + $missed.length + '</span></div>';
+    $h += _rcWordList($missed.slice(0, 5));
   }
 
   // ═══ SECTION 5: WEAK ROOTS ═══
@@ -595,117 +526,8 @@ function renderReviewCenter() {
     $h += '</div>';
   }
 
-  // ═══ SECTION 8: DIFFICULT WORDS ═══
-  if ($data.difficultWords && $data.difficultWords.length > 0) {
-    $h += '<div class="rc-section-label"><span class="rc-section-icon" aria-hidden="true">' + uiIcon('help-circle', true) + '</span> Difficult words <span class="rc-count-badge">' + $data.difficultWords.length + '</span></div>';
-    $h += '<div class="rc-word-preview-list">';
-    for (var $di = 0; $di < Math.min(5, $data.difficultWords.length); $di++) {
-      var $dw = $data.difficultWords[$di];
-      var $dEntry = $data.srsData[$dw.id];
-      var $dLapses = $dEntry ? ($dEntry.lapses || 0) : 0;
-      var $dLeech = $dEntry ? $dEntry.isLeech : false;
-      $h += '<div class="rc-word-preview-item rc-clickable" data-word-id="' + $dw.id + '" tabindex="0" role="button" aria-label="' + ($dw.arabic || '') + ' — ' + ($dw.english || '') + '">';
-      $h += '<span class="rc-word-preview-arabic">' + ($dw.arabic || '') + '</span>';
-      $h += '<span class="rc-word-preview-eng">' + ($dw.english || '') + '</span>';
-      $h += '<span class="rc-word-preview-meta">' + $dLapses + ' lapse' + ($dLapses !== 1 ? 's' : '') + ($dLeech ? ' · leeched' : '') + '</span>';
-      $h += '</div>';
-    }
-    $h += '</div>';
-  }
-
   var $listsH = $h;
   $h = '';
-
-  // ═══ SECTION 9: SMART PRIORITIZATION ═══
-  $h += '<div class="rc-section-label"><span class="rc-section-icon" aria-hidden="true">' + uiIcon('settings', true) + '</span> What to review first</div>';
-  $h += '<div class="rc-card">';
-  $h += '<div class="rc-smart-grid">';
-
-  // Priority 1: Overdue reviews
-  if ($data.overdueCount > 0) {
-    $h += '<div class="rc-priority-item rc-clickable" id="rc-priority-overdue" tabindex="0" role="button">';
-    $h += '<div class="rc-priority-rank rc-rank-high">1</div>';
-    $h += '<div class="rc-priority-info">';
-    $h += '<div class="rc-priority-title">' + $data.overdueCount + ' Overdue Reviews</div>';
-    $h += '<div class="rc-priority-sub">Review overdue words first to prevent memory decay</div>';
-    $h += '</div>';
-    $h += '</div>';
-  }
-
-  // Priority 2: Leeched words
-  if ($data.leechCount > 0) {
-    $h += '<div class="rc-priority-item rc-clickable" id="rc-priority-leeched" tabindex="0" role="button">';
-    $h += '<div class="rc-priority-rank rc-rank-high">' + ($data.overdueCount > 0 ? '2' : '1') + '</div>';
-    $h += '<div class="rc-priority-info">';
-    $h += '<div class="rc-priority-title">' + $data.leechCount + ' Leeched Word' + ($data.leechCount !== 1 ? 's' : '') + '</div>';
-    $h += '<div class="rc-priority-sub">Repeatedly forgotten — extra attention needed</div>';
-    $h += '</div>';
-    $h += '</div>';
-  }
-
-  // Priority 3: Due reviews
-  if ($data.dueCount > 0 && $data.overdueCount === 0) {
-    var $priorityNum = ($data.overdueCount > 0 ? 3 : ($data.leechCount > 0 ? 2 : 1));
-    $h += '<div class="rc-priority-item rc-clickable" id="rc-priority-due" tabindex="0" role="button">';
-    $h += '<div class="rc-priority-rank rc-rank-med">' + $priorityNum + '</div>';
-    $h += '<div class="rc-priority-info">';
-    $h += '<div class="rc-priority-title">' + $data.dueCount + ' Word' + ($data.dueCount !== 1 ? 's' : '') + ' Due for Review</div>';
-    $h += '<div class="rc-priority-sub">Regular SRS review builds long-term retention</div>';
-    $h += '</div>';
-    $h += '</div>';
-  }
-
-  // Priority 4: Forgotten words
-  if ($data.forgottenWords.length > 0) {
-    $h += '<div class="rc-priority-item rc-clickable" id="rc-priority-forgotten" tabindex="0" role="button">';
-    $h += '<div class="rc-priority-rank rc-rank-med">' + ($data.dueCount > 0 ? 3 : ($data.leechCount > 0 ? 2 : 1)) + '</div>';
-    $h += '<div class="rc-priority-info">';
-    $h += '<div class="rc-priority-title">' + $data.forgottenWords.length + ' Forgotten Word' + ($data.forgottenWords.length !== 1 ? 's' : '') + '</div>';
-    $h += '<div class="rc-priority-sub">Words you frequently forget — targeted review</div>';
-    $h += '</div>';
-    $h += '</div>';
-  }
-
-  // Fallback: no priorities
-  if ($data.overdueCount === 0 && $data.leechCount === 0 && $data.dueCount === 0 && $data.forgottenWords.length === 0) {
-    $h += '<div class="rc-empty-state" style="padding:16px 0">';
-    $h += '<div class="rc-empty-title" style="font-size:14px">All clear</div>';
-    $h += '<div class="rc-empty-sub">Nothing needs extra attention right now.</div>';
-    $h += '</div>';
-  }
-
-  $h += '</div></div>';
-
-  // ═══ SECTION 10: SESSION HISTORY (quick summary) ═══
-  // Gated behind real review activity — at zero data, "Reviews Today 0 / Total 0 /
-  // Mastered 0" is meaningless zero-noise (same pattern as the Dashboard/Profile
-  // zero-data gates). totalReviews covers reviewsToday and mastered, so it is the
-  // single sufficient condition.
-  if ($data.totalReviews > 0) {
-    $h += '<div class="rc-section-label"><span class="rc-section-icon" aria-hidden="true">' + uiIcon('chart', true) + '</span> Today\'s progress</div>';
-    $h += '<div class="rc-card">';
-    $h += '<div class="rc-today-grid">';
-    $h += '<div class="rc-today-item"><div class="rc-today-value">' + $data.reviewsToday + '</div><div class="rc-today-label">Reviews Today</div></div>';
-    $h += '<div class="rc-today-item"><div class="rc-today-value">' + $data.totalReviews + '</div><div class="rc-today-label">Total Reviews</div></div>';
-    // Mastered and Retention are already in the stats bar at the top
-    $h += '</div>';
-    $h += '</div>';
-  }
-
-  // Forecast (review workload for next 1w-2w)
-  if ($data.forecast && $data.forecast.length > 0) {
-    $h += '<div class="rc-section-label"><span class="rc-section-icon" aria-hidden="true">' + uiIcon('trend', true) + '</span> Review forecast</div>';
-    $h += '<div class="rc-card">';
-    $h += '<div class="rc-forecast-grid">';
-    for (var $fci = 0; $fci < $data.forecast.length; $fci++) {
-      var $fc = $data.forecast[$fci];
-      $h += '<div class="rc-forecast-item">';
-      $h += '<div class="rc-forecast-value" style="color:' + ($fc.color || 'var(--gold)') + '">' + $fc.count + '</div>';
-      $h += '<div class="rc-forecast-label">' + ($fc.label || '') + '</div>';
-      $h += '</div>';
-    }
-    $h += '</div></div>';
-  }
 
   // ── Group: Due today, Drills, Tests ──
   $h = $headH +
@@ -765,11 +587,6 @@ function wireReviewCenterEvents($data) {
   function _rcToast(msg) {
     if (window.__ux && typeof window.__ux.showToast === 'function') window.__ux.showToast(msg, 'info');
   }
-  $wire('rc-mode-srs', function() {
-    $withReviews(function() {
-      if (typeof startReview === 'function') startReview();
-    });
-  });
   $wire('rc-mode-quick', function() {
     $withReviews(function() {
       if (typeof toggleQuickMode === 'function') toggleQuickMode();
@@ -783,16 +600,6 @@ function wireReviewCenterEvents($data) {
   $wire('rc-mode-mixed', function() {
     $withReviews(function() {
       if (typeof startMixedReview === 'function') startMixedReview();
-    });
-  });
-  $wire('rc-mode-weakest', function() {
-    // startReview puts leeched words first, so only start it when some are due
-    if ($data.leechCount === 0 && $data.dueCount > 0) {
-      _rcToast('No weak words right now. Words you keep missing show up here');
-      return;
-    }
-    $withReviews(function() {
-      if (typeof startReview === 'function') startReview();
     });
   });
 
@@ -835,36 +642,10 @@ function wireReviewCenterEvents($data) {
   $wire('rc-start-srs', function() {
     if (typeof startReview === 'function') startReview();
   });
-  $wire('rc-start-mixed', function() {
-    if (typeof startMixedReview === 'function') startMixedReview();
-  });
-  $wire('rc-start-quick', function() {
-    if (typeof toggleQuickMode === 'function') toggleQuickMode();
-    if (typeof startReview === 'function') startReview();
-  });
-
-  // ── Forgotten words review ──
-  $wire('rc-review-forgotten', function() {
-    if (typeof startReview === 'function') startReview();
-  });
 
   // ── Review roots ──
   $wire('rc-review-roots', function() {
     if (typeof goToRootFamily === 'function') goToRootFamily();
-  });
-
-  // ── Priority items ──
-  $wire('rc-priority-overdue', function() {
-    if (typeof startReview === 'function') startReview();
-  });
-  $wire('rc-priority-leeched', function() {
-    if (typeof startReview === 'function') startReview();
-  });
-  $wire('rc-priority-due', function() {
-    if (typeof startReview === 'function') startReview();
-  });
-  $wire('rc-priority-forgotten', function() {
-    if (typeof startReview === 'function') startReview();
   });
 
   // ── Word preview items: click to navigate to the word ──
@@ -901,14 +682,6 @@ function wireReviewCenterEvents($data) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $el.onclick(); }
       };
     })($rootItems[$ri]);
-  }
-
-  // ── Forgotten card click ──
-  var $forgottenCard = document.getElementById('rc-forgotten-card');
-  if ($forgottenCard) {
-    $forgottenCard.onclick = function() {
-      if (typeof startReview === 'function') startReview();
-    };
   }
 }
 

@@ -555,7 +555,7 @@ suite('renderReviewCenter — Stats Bar', function() {
 
     renderReviewCenter();
     assert.ok(grid._innerHTML.indexOf('3') >= 0, 'should show 3 due');
-    assert.ok(grid._innerHTML.indexOf('42') >= 0, 'should show 42 mastered');
+    assert.ok(grid._innerHTML.indexOf('52') >= 0, 'should show 52 mastered (young + mature)');
     assert.ok(grid._innerHTML.indexOf('82%') >= 0, 'should show 82% retention');
     assert.ok(grid._innerHTML.indexOf('7') >= 0, 'should show 7-day streak');
   });
@@ -600,19 +600,11 @@ suite('renderReviewCenter — Stats Bar', function() {
 });
 
 suite('renderReviewCenter — Review Modes', function() {
-  test('renders the 5 review mode cards', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-
-    renderReviewCenter();
-    var html = grid._innerHTML;
-    assert.ok(html.indexOf('Review modes') >= 0, 'should label section');
-    assert.ok(html.indexOf('SRS review') >= 0, 'should have SRS mode');
+  test('renders the 3 drill modes', function() {
+    var html = renderGrid();
     assert.ok(html.indexOf('Quick review') >= 0, 'should have Quick mode');
     assert.ok(html.indexOf('Root review') >= 0, 'should have Root mode');
     assert.ok(html.indexOf('Mixed review') >= 0, 'should have Mixed mode');
-    assert.ok(html.indexOf('Weakest words') >= 0, 'should have Weakest mode');
   });
 });
 
@@ -650,7 +642,7 @@ suite('renderReviewCenter — Reviews Due Section', function() {
 
     renderReviewCenter();
     var html = grid._innerHTML;
-    assert.ok(html.indexOf('Start SRS review') >= 0, 'should show start button');
+    assert.ok(html.indexOf('Start review') >= 0, 'should show start button');
     assert.ok(html.indexOf('1 word') >= 0, 'should show word count');
   });
 
@@ -674,50 +666,9 @@ suite('renderReviewCenter — Reviews Due Section', function() {
     assert.ok(html.indexOf('5 of 6') >= 0, 'should indicate 5 of 6');
   });
 
-  test('shows priority banner for overdue reviews', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    _mockDueReviews = [{ id: 'w1' }, { id: 'w2' }, { id: 'w3' }];
-    _mockSRSData = {
-      w1: { dueDate: _mockNow - 5 * _dayMs },
-      w2: { dueDate: _mockNow - 4 * _dayMs },
-      w3: { dueDate: _mockNow + _dayMs },
-    };
-
-    renderReviewCenter();
-    var html = grid._innerHTML;
-    assert.ok(html.indexOf('overdue') >= 0, 'should mention overdue in banner');
-  });
-
-  test('shows quick action buttons (Mixed, Quick)', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    _mockDueReviews = [{ id: 'w1' }];
-
-    renderReviewCenter();
-    var html = grid._innerHTML;
-    assert.ok(html.indexOf('Mixed review') >= 0, 'should have mixed review button');
-    assert.ok(html.indexOf('Quick review') >= 0, 'should have quick review button');
-  });
 });
 
 suite('renderReviewCenter — Sections', function() {
-  test('shows Today Progress section when reviews exist', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    _mockSRSStats = { total: 100, mature: 5, dueToday: 1, totalReviews: 200, reviewsToday: 3, newCount: 30, learning: 10, young: 5, overdue: 0, avgRetention: 85 };
-
-    renderReviewCenter();
-    var html = grid._innerHTML;
-    assert.ok(html.indexOf("Today's progress") >= 0 || html.indexOf('Today\\s Progress') >= 0, 'should show today progress');
-    assert.ok(html.indexOf('Reviews Today') >= 0, 'should have reviews today stat');
-    assert.ok(html.indexOf('Total Reviews') >= 0, 'should have total reviews stat');
-    assert.ok(html.indexOf('Words Mastered') < 0, 'Mastered is in the stats bar, not repeated here');
-  });
-
   test('hides Today Progress section at zero data', function() {
     var grid = makeEl('div');
     grid.id = 'review-center-grid';
@@ -729,62 +680,6 @@ suite('renderReviewCenter — Sections', function() {
     assert.ok(html.indexOf('Reviews Today') < 0, 'should not show reviews today stat');
   });
 
-  test('shows What to review first section', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    _mockDueReviews = [{ id: 'w1' }];
-    _mockSRSData = { w1: { dueDate: _mockNow - 5 * _dayMs } };
-
-    renderReviewCenter();
-    var html = grid._innerHTML;
-    assert.ok(html.indexOf('What to review first') >= 0, 'should have prioritization section');
-  });
-
-  test('shows Review Forecast when forecast data available', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    _mockForecast = [
-      { count: 5, label: 'Today', color: 'red' },
-      { count: 12, label: '3 Days', color: 'orange' },
-      { count: 25, label: '7 Days', color: 'gold' },
-    ];
-
-    renderReviewCenter();
-    var html = grid._innerHTML;
-    assert.ok(html.indexOf('Review forecast') >= 0, 'should show forecast section');
-    assert.ok(html.indexOf('5') >= 0, 'should show forecast count 5');
-  });
-});
-
-suite('renderReviewCenter — Forgotten Words Section', function() {
-  test('shows forgotten words section when words exist', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    _mockForgottenWords = [
-      { id: 'w1', arabic: 'كتاب', english: 'book' },
-      { id: 'w2', arabic: 'نور', english: 'light' },
-    ];
-
-    renderReviewCenter();
-    var html = grid._innerHTML;
-    assert.ok(html.indexOf('Forgotten words') >= 0, 'should show forgotten section');
-    assert.ok(html.indexOf('2 words') >= 0, 'should show count');
-    assert.ok(html.indexOf('كتاب') >= 0, 'should show word preview');
-  });
-
-  test('shows Review button for forgotten words', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    _mockForgottenWords = [{ id: 'w1', arabic: 'كتاب', english: 'book' }];
-
-    renderReviewCenter();
-    var html = grid._innerHTML;
-    assert.ok(html.indexOf('rc-review-forgotten') >= 0 || html.indexOf('Review') >= 0, 'should have review button');
-  });
 });
 
 suite('renderReviewCenter — Weak Roots Section', function() {
@@ -832,53 +727,7 @@ suite('renderReviewCenter — Bookmarked Words Section', function() {
   });
 });
 
-suite('renderReviewCenter — Difficult Words Section', function() {
-  test('shows difficult words section when leeched/high-lapse words exist', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    _mockSRSData = {
-      w1: { isLeech: true, lapses: 5 },
-      w5: { isLeech: false, lapses: 3 },
-    };
-
-    renderReviewCenter();
-    var html = grid._innerHTML;
-    assert.ok(html.indexOf('Difficult words') >= 0, 'should show difficult words section');
-    // Should show lapses count
-    assert.ok(html.indexOf('5') >= 0 || html.indexOf('lapse') >= 0, 'should show lapse count');
-  });
-});
-
 suite('Event Wiring — Mode Cards', function() {
-  test('#rc-mode-srs click calls startReview when reviews due', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    var srsBtn = makeEl('div');
-    srsBtn.id = 'rc-mode-srs';
-    _elementsById['rc-mode-srs'] = srsBtn;
-    _mockDueReviews = [{ id: 'w1' }];
-
-    renderReviewCenter();
-    srsBtn.click();
-    assert.ok(_callLog.indexOf('startReview') >= 0, 'startReview should be called');
-  });
-
-  test('#rc-mode-srs click at zero data gives feedback instead of silent no-op', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    var srsBtn = makeEl('div');
-    srsBtn.id = 'rc-mode-srs';
-    _elementsById['rc-mode-srs'] = srsBtn;
-
-    renderReviewCenter();
-    srsBtn.click();
-    assert.ok(_callLog.indexOf('startReview') < 0, 'startReview should NOT be called at zero data');
-    assert.ok(_callLog.indexOf('switchView:tracks') >= 0, 'a new learner goes to Learn instead of an unrelated lesson');
-  });
-
   test('#rc-mode-quick click calls toggleQuickMode and startReview when reviews due', function() {
     var grid = makeEl('div');
     grid.id = 'review-center-grid';
@@ -947,21 +796,6 @@ suite('Event Wiring — Mode Cards', function() {
     assert.ok(!_callLog.some(function(c) { return c.indexOf('switchView') === 0; }), 'no navigation');
   });
 
-  test('#rc-mode-weakest does not start a review when no due word is weak', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    var weakestBtn = makeEl('div');
-    weakestBtn.id = 'rc-mode-weakest';
-    _elementsById['rc-mode-weakest'] = weakestBtn;
-    _mockDueReviews = [{ id: 'w1' }];
-    _mockSRSData = { w1: { stage: 1, isLeech: false, dueDate: Date.now() } };
-
-    renderReviewCenter();
-    weakestBtn.click();
-    assert.ok(_callLog.indexOf('startReview') < 0, 'no review without weak words');
-  });
-
   test('#rc-mode-mixed click calls startMixedReview when reviews due', function() {
     var grid = makeEl('div');
     grid.id = 'review-center-grid';
@@ -990,34 +824,6 @@ suite('Event Wiring — Mode Cards', function() {
     assert.ok(_callLog.indexOf('switchView:tracks') >= 0, 'a new learner goes to Learn instead of an unrelated lesson');
   });
 
-  test('#rc-mode-weakest click calls startReview when reviews due', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    var weakestBtn = makeEl('div');
-    weakestBtn.id = 'rc-mode-weakest';
-    _elementsById['rc-mode-weakest'] = weakestBtn;
-    _mockDueReviews = [{ id: 'w1' }];
-    _mockSRSData = { w1: { stage: 1, isLeech: true, dueDate: Date.now() } };
-
-    renderReviewCenter();
-    weakestBtn.click();
-    assert.ok(_callLog.indexOf('startReview') >= 0, 'startReview should be called');
-  });
-
-  test('#rc-mode-weakest click at zero data gives feedback instead of silent no-op', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    var weakestBtn = makeEl('div');
-    weakestBtn.id = 'rc-mode-weakest';
-    _elementsById['rc-mode-weakest'] = weakestBtn;
-
-    renderReviewCenter();
-    weakestBtn.click();
-    assert.ok(_callLog.indexOf('startReview') < 0, 'startReview should NOT be called at zero data');
-    assert.ok(_callLog.indexOf('switchView:tracks') >= 0, 'a new learner goes to Learn instead of an unrelated lesson');
-  });
 });
 
 suite('Event Wiring — Action Buttons', function() {
@@ -1035,49 +841,6 @@ suite('Event Wiring — Action Buttons', function() {
     assert.ok(_callLog.indexOf('startReview') >= 0, 'startReview should be called');
   });
 
-  test('#rc-start-mixed click calls startMixedReview', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    var mixedBtn = makeEl('button');
-    mixedBtn.id = 'rc-start-mixed';
-    _elementsById['rc-start-mixed'] = mixedBtn;
-    _mockDueReviews = [{ id: 'w1' }];
-
-    renderReviewCenter();
-    mixedBtn.click();
-    assert.ok(_callLog.indexOf('startMixedReview') >= 0, 'startMixedReview should be called');
-  });
-
-  test('#rc-start-quick click calls toggleQuickMode and startReview', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    var quickBtn = makeEl('button');
-    quickBtn.id = 'rc-start-quick';
-    _elementsById['rc-start-quick'] = quickBtn;
-    _mockDueReviews = [{ id: 'w1' }];
-
-    renderReviewCenter();
-    quickBtn.click();
-    assert.ok(_callLog.indexOf('toggleQuickMode') >= 0, 'toggleQuickMode should be called');
-    assert.ok(_callLog.indexOf('startReview') >= 0, 'startReview should be called');
-  });
-
-  test('#rc-review-forgotten click calls startReview', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    var btn = makeEl('button');
-    btn.id = 'rc-review-forgotten';
-    _elementsById['rc-review-forgotten'] = btn;
-    _mockForgottenWords = [{ id: 'w1', arabic: 'كتاب', english: 'book' }];
-
-    renderReviewCenter();
-    btn.click();
-    assert.ok(_callLog.indexOf('startReview') >= 0, 'startReview should be called');
-  });
-
   test('#rc-review-roots click calls goToRootFamily', function() {
     var grid = makeEl('div');
     grid.id = 'review-center-grid';
@@ -1092,67 +855,6 @@ suite('Event Wiring — Action Buttons', function() {
     renderReviewCenter();
     btn.click();
     assert.ok(_callLog.indexOf('goToRootFamily') >= 0, 'goToRootFamily should be called');
-  });
-});
-
-suite('Event Wiring — Priority Items', function() {
-  test('priority overdue click calls startReview', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    var el = makeEl('div');
-    el.id = 'rc-priority-overdue';
-    _elementsById['rc-priority-overdue'] = el;
-    _mockDueReviews = [{ id: 'w1' }];
-    _mockSRSData = { w1: { dueDate: _mockNow - 5 * _dayMs } };
-
-    renderReviewCenter();
-    el.click();
-    assert.ok(_callLog.indexOf('startReview') >= 0, 'startReview should be called');
-  });
-
-  test('priority leeched click calls startReview', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    var el = makeEl('div');
-    el.id = 'rc-priority-leeched';
-    _elementsById['rc-priority-leeched'] = el;
-    _mockDueReviews = [{ id: 'w1' }];
-    _mockSRSData = { w1: { dueDate: _mockNow - _dayMs, isLeech: true } };
-
-    renderReviewCenter();
-    el.click();
-    assert.ok(_callLog.indexOf('startReview') >= 0, 'startReview should be called');
-  });
-
-  test('priority due click calls startReview', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    var el = makeEl('div');
-    el.id = 'rc-priority-due';
-    _elementsById['rc-priority-due'] = el;
-    _mockDueReviews = [{ id: 'w1' }];
-    _mockSRSData = { w1: { dueDate: _mockNow - _dayMs, isLeech: false } };
-
-    renderReviewCenter();
-    el.click();
-    assert.ok(_callLog.indexOf('startReview') >= 0, 'startReview should be called');
-  });
-
-  test('priority forgotten click calls startReview', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    var el = makeEl('div');
-    el.id = 'rc-priority-forgotten';
-    _elementsById['rc-priority-forgotten'] = el;
-    _mockForgottenWords = [{ id: 'w1', arabic: 'كتاب', english: 'book' }];
-
-    renderReviewCenter();
-    el.click();
-    assert.ok(_callLog.indexOf('startReview') >= 0, 'startReview should be called');
   });
 });
 
@@ -1314,18 +1016,9 @@ suite('Edge Cases — Empty and Zero States', function() {
     assert.ok(html.indexOf('Weak roots') < 0, 'should not show weak roots section');
     assert.ok(html.indexOf('Bookmarked words') < 0, 'should not show bookmarked section');
     assert.ok(html.indexOf('Difficult words') < 0, 'should not show difficult section');
+    assert.ok(html.indexOf('Words you often miss') < 0, 'should not show the missed-words list');
   });
 
-  test('shows all-clear in smart prioritization when nothing needs attention', function() {
-    var grid = makeEl('div');
-    grid.id = 'review-center-grid';
-    _elementsById['review-center-grid'] = grid;
-    _mockDueReviews = [];
-
-    renderReviewCenter();
-    var html = grid._innerHTML;
-    assert.ok(html.indexOf('All clear') >= 0, 'should show all-clear message');
-  });
 });
 
 suite('Edge Cases — Large Numbers', function() {
@@ -1410,18 +1103,16 @@ suite('renderReviewCenter — Practice groups', function() {
     assert.ok(tests.indexOf('About 5 minutes') >= 0);
   });
 
-  test('Reviews Due, What to review first and Today\'s Progress sit under Due today', function() {
+  test('Reviews due sits under Due today, before Drills', function() {
     _mockDueReviews = [{ id: 'w1' }];
-    _mockSRSStats = { total: 10, mature: 2, dueToday: 1, totalReviews: 20, reviewsToday: 1, newCount: 3, learning: 1, young: 1, overdue: 0, avgRetention: 85 };
-    _mockForecast = [{ count: 3, label: 'Tomorrow' }];
-    inOrder(renderGrid(), ['Due today', 'Reviews due', 'What to review first', "Today's progress", 'Review forecast', 'Drills']);
+    inOrder(renderGrid(), ['Due today', 'Reviews due', 'Drills']);
   });
 
-  test('Review modes and the word lists sit under Drills, before the new drills', function() {
-    _mockForgottenWords = [{ arabic: 'نور', english: 'light' }];
+  test('Drill modes and the word lists sit under Drills, before the new drills', function() {
+    _mockForgottenWords = [{ id: 'w9', arabic: 'نور', english: 'light' }];
     _mockProfile = { weakRoots: [{ root: 'ك ت ب', rootMeaning: 'write', mastered: 1, total: 4, masteryScore: 25 }] };
     _mockFavorites = { w1: true };
-    inOrder(renderGrid(), ['Drills', 'Review modes', 'Forgotten words', 'Weak roots', 'Bookmarked words', 'rc-drill-spot', 'rc-drill-listen', 'rc-drill-build', 'Tests']);
+    inOrder(renderGrid(), ['Drills', 'rc-mode-quick', 'Words you often miss', 'Weak roots', 'Bookmarked words', 'rc-drill-spot', 'rc-drill-listen', 'rc-drill-build', 'Tests']);
   });
 
   test('has the three new drill cards, titled from the strings', function() {
@@ -1839,6 +1530,63 @@ suite('renderReviewCenter — Practice groups', function() {
       delete global.WORDS_TRACK_ID;
     }
     assert.deepStrictEqual(started, ['words']);
+  });
+});
+
+suite('Practice — one way in, plain words', function() {
+  test('a due word shows only its Arabic and meaning: no days overdue, no %', function() {
+    _mockDueReviews = [{ id: 'w1', arabic: 'كتاب', english: 'book' }];
+    _mockSRSData = { w1: { dueDate: _mockNow - 152 * _dayMs, interval: 3, ratedAt: _mockNow - 155 * _dayMs } };
+    var html = renderGrid();
+    assert.ok(html.indexOf('كتاب') >= 0 && html.indexOf('book') >= 0);
+    assert.ok(html.indexOf('d overdue') < 0, 'no days overdue');
+    assert.ok(html.indexOf('% remembered') < 0, 'no per-word %');
+  });
+
+  test('one Start review button; no duplicate ways into the same session', function() {
+    _mockDueReviews = [{ id: 'w1', arabic: 'كتاب', english: 'book' }];
+    var html = renderGrid();
+    assert.ok(html.indexOf('>Start review<') >= 0, 'plain Start review');
+    ['SRS', 'rc-start-mixed', 'rc-start-quick', 'rc-mode-srs', 'rc-mode-weakest', 'Weakest words', 'Review modes'].forEach(function(s) {
+      assert.ok(html.indexOf(s) < 0, 'no "' + s + '"');
+    });
+  });
+
+  test('Quick, Mixed and Root review stay, in plain words', function() {
+    var html = renderGrid();
+    ['rc-mode-quick', 'rc-mode-mixed', 'rc-mode-root'].forEach(function(id) {
+      assert.ok(html.indexOf('id="' + id + '"') >= 0, id);
+    });
+    assert.ok(/rc-mode-mixed[\s\S]*?new words/.test(html), 'Mixed says it adds new words');
+  });
+
+  test('forgotten and difficult words make one list, each word once', function() {
+    _mockForgottenWords = [{ id: 'w1', arabic: 'كتاب', english: 'book' }];
+    _mockSRSData = { w1: { isLeech: true, lapses: 5 }, w2: { lapses: 3 } };
+    var html = renderGrid();
+    assert.ok(html.indexOf('Words you often miss') >= 0);
+    assert.strictEqual(html.split('data-word-id="w1"').length - 1, 1, 'w1 listed once');
+    assert.ok(html.indexOf('data-word-id="w2"') >= 0, 'difficult word included');
+    ['Forgotten words', 'Difficult words', 'lapse', 'leeched'].forEach(function(s) {
+      assert.ok(html.indexOf(s) < 0, 'no "' + s + '"');
+    });
+  });
+
+  test('a word that is only overdue is not listed as often missed', function() {
+    _mockForgottenWords = [{ id: 'w3', arabic: 'نور', english: 'light', reasons: ['persistently overdue'] }];
+    assert.ok(renderGrid().indexOf('Words you often miss') < 0);
+  });
+
+  test('no priority list, forecast, total reviews or retention jargon', function() {
+    _mockDueReviews = [{ id: 'w1' }, { id: 'w2' }];
+    _mockSRSData = { w1: { dueDate: _mockNow - 10 * _dayMs, isLeech: true }, w2: { dueDate: _mockNow - 9 * _dayMs } };
+    _mockForgottenWords = [{ id: 'w1', arabic: 'كتاب', english: 'book' }];
+    _mockSRSStats = { total: 10, mature: 2, dueToday: 2, totalReviews: 20, reviewsToday: 1, newCount: 3, learning: 1, young: 1, overdue: 2, avgRetention: 85 };
+    _mockForecast = [{ count: 2, label: 'Today' }, { count: 2, label: '3 Days' }];
+    var html = renderGrid();
+    ['What to review first', 'Review forecast', 'Total Reviews', 'retention', 'Leeched', 'overdue'].forEach(function(s) {
+      assert.ok(html.indexOf(s) < 0, 'no "' + s + '"');
+    });
   });
 });
 
