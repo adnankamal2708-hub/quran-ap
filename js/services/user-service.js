@@ -196,17 +196,6 @@ function computeLearningSummary() {
  * Export all user data (profile + learning data) as a downloadable JSON blob.
  */
 async function exportAccountData(userId) {
-  // Premium gate enforced inside the function itself (not just in the UI
-  // handler) so a free user cannot call window.__user.exportAccount()
-  // directly from the console to bypass the gate.
-  if (window.__premium && window.__premium.hasFeature &&
-      !window.__premium.hasFeature(window.__premium.FEATURES.DATA_EXPORT)) {
-    if (typeof window.__premium.requestUpgrade === 'function') {
-      window.__premium.requestUpgrade('data-export');
-    }
-    return null;
-  }
-
   var data = {
     exportedAt: new Date().toISOString(),
     version: 1,

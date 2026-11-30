@@ -38,6 +38,7 @@ var PLAN_LINES = {
     { text: 'Quran reader with word meanings and Al-Husary’s recitation' },
     { text: 'Today’s ayah and the Quran map' },
     { text: 'Placement tests, quizzes and practice drills' },
+    { text: 'Export your progress to a file' },
     { text: 'Up to {reviewsFree} reviews a day, {bookmarks} saved words, {savedVerses} saved verses and {tafsirPerDay} tafsir notes a day' },
   ],
   premium: [
@@ -48,7 +49,7 @@ var PLAN_LINES = {
     { text: 'Up to {reviewsMonthly} reviews a day, unlimited bookmarks and tafsir', brief: true },
     { text: 'Detailed progress insights' },
     { text: 'Cloud sync across devices', brief: true },
-    { text: 'Back up and restore your progress' },
+    { text: 'Restore your progress from a backup' },
   ],
   yearly: [
     { text: 'Everything in Monthly', brief: true },

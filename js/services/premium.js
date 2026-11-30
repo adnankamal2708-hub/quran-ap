@@ -39,7 +39,7 @@
     unlimitedBookmarks: { key: 'unlimited-bookmarks', label: 'Unlimited Bookmarks', description: 'Save unlimited verses and words' },
 
     // Data Management
-    dataExport: { key: 'data-export', label: 'Data Export & Import', description: 'Back up and restore your full learning progress as a file' },
+    dataExport: { key: 'data-export', label: 'Data Import', description: 'Restore your learning progress from a backup file' },
 
     // Relationship & Insight
     wordRelationships: { key: 'word-relationships', label: 'Word Relationships', description: 'Explore how words connect: similar, opposite, derived forms, and more' },

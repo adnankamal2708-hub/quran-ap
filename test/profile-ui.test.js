@@ -929,16 +929,31 @@ ts('Profile — Subsection Tab Interactivity (Regression)', function() {
     };
   }
 
-  t('Export/Import locked for free users — routes to upgrade, not export', function () {
+  t('Import locked for free users — routes to upgrade', function () {
     var btns = setupExportButtons();
     mockPremium(false);
     wireAccountEvents();
     _refreshDataExportButtons();
-    assert.ok(btns.exp.innerHTML.indexOf('Premium</span>') >= 0, 'export shows locked label');
     assert.ok(btns.imp.innerHTML.indexOf('Premium</span>') >= 0, 'import shows locked label');
+    btns.imp.click();
+    assert.strictEqual(premiumReason, 'data-export', 'free import click routes to requestUpgrade');
+  });
+
+  t('Export is free — a free user downloads their own data', function () {
+    var btns = setupExportButtons();
+    mockPremium(false);
+    wireAccountEvents();
+    _refreshDataExportButtons();
+    assert.ok(btns.exp.innerHTML.indexOf('Premium</span>') < 0, 'export shows no Premium label');
+    global.__mockUser = { uid: 'u-1', email: 'a@b.c', displayName: 'T' };
+    var origExport = global.exportAccountData;
+    exportCalled = false;
+    global.exportAccountData = function () { exportCalled = true; return new Promise(function () {}); };
     btns.exp.click();
-    assert.strictEqual(premiumReason, 'data-export', 'free click routes to requestUpgrade');
-    assert.ok(!exportCalled, 'export flow NOT triggered for free user');
+    assert.ok(exportCalled, 'exportAccountData invoked for free user');
+    assert.strictEqual(premiumReason, null, 'no upgrade prompt');
+    global.exportAccountData = origExport;
+    global.__mockUser = null;
   });
 
   t('Export/Import read LIVE premium state — premium user exports successfully', function () {
@@ -966,11 +981,10 @@ ts('Profile — Subsection Tab Interactivity (Regression)', function() {
     var btns = setupExportButtons();
     mockPremium(false);
     _refreshDataExportButtons();
-    assert.ok(btns.exp.innerHTML.indexOf('Premium</span>') >= 0, 'locked while free');
+    assert.ok(btns.imp.innerHTML.indexOf('Premium</span>') >= 0, 'import locked while free');
     mockPremium(true);
     _refreshDataExportButtons();
-    assert.ok(btns.exp.innerHTML.indexOf('Premium</span>') < 0, 'unlocked after premium flips');
-    assert.ok(btns.imp.innerHTML.indexOf('Premium</span>') < 0, 'import unlocked too');
+    assert.ok(btns.imp.innerHTML.indexOf('Premium</span>') < 0, 'import unlocked after premium flips');
   });
 
   global.window.__premium = undefined;

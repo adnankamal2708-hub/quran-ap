@@ -89,22 +89,14 @@ function wireAccountEvents() {
     };
   }
 
-  // Export data (gated for free users). Premium state is read LIVE at click
-  // time — capturing hasFeature() once here caused a stale "locked" button for
-  // premium users (badge said Premium, but clicking Export did nothing because
-  // requestUpgrade() silently no-ops for premium users).
+  // Export data — free for everyone: your own data is yours to keep.
   var exportBtn = document.getElementById('btn-export-data');
   if (exportBtn) {
-    exportBtn.onclick = function () {
-      if (_hasLiveDataExport()) {
-        handleExportData();
-      } else {
-        _blockedDataExport('Export Learning Data');
-      }
-    };
+    exportBtn.onclick = function () { handleExportData(); };
   }
 
-  // Import data (gated for free users)
+  // Import data (Premium). Premium state is read LIVE at click time so the
+  // button never goes stale after a purchase.
   var importBtn = document.getElementById('btn-import-data');
   if (importBtn) {
     importBtn.onclick = function () {
@@ -311,7 +303,7 @@ async function renderProfileView() {
     }
   }
 
-  // Refresh export/import button labels from live premium state (this runs on
+  // Refresh the import button label from live premium state (this runs on
   // every profile render and on live premium changes via onChange).
   _refreshDataExportButtons();
   _refreshManageSubscriptionButton();
@@ -683,11 +675,7 @@ function _refreshDataExportButtons() {
   var has = _hasLiveDataExport();
   var exportBtn = document.getElementById('btn-export-data');
   var importBtn = document.getElementById('btn-import-data');
-  if (exportBtn) {
-    exportBtn.innerHTML = has
-      ? uiIcon('upload-cloud') + 'Export Learning Data'
-      : uiIcon('lock') + 'Export Learning Data <span style="color:var(--gold);font-size:11px;margin-left:4px">Premium</span>';
-  }
+  if (exportBtn) exportBtn.innerHTML = uiIcon('upload-cloud') + 'Export Learning Data';
   if (importBtn) {
     importBtn.innerHTML = has
       ? uiIcon('download-cloud') + 'Import Learning Data'
@@ -696,20 +684,11 @@ function _refreshDataExportButtons() {
 }
 
 async function handleExportData() {
-  // Premium gate: free users should not reach this function
-  if (window.__premium && window.__premium.hasFeature && !window.__premium.hasFeature(window.__premium.FEATURES.DATA_EXPORT)) {
-    if (typeof window.__premium.requestUpgrade === 'function') {
-      window.__premium.requestUpgrade('data-export');
-    }
-    return;
-  }
   var user = getCurrentUser();
   var data;
 
   if (user) {
     data = await exportAccountData(user.uid);
-    // Defensive: exportAccountData returns null when the premium gate blocks
-    // (e.g. a direct console call), so don't stringify a null backup.
     if (!data) return;
   } else {
     data = exportLocalData ? exportLocalData() : {};
