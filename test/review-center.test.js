@@ -226,7 +226,10 @@ function setupGlobals() {
 
 var fs = require('fs');
 var path = require('path');
-var reviewCenterCode = fs.readFileSync(path.join(__dirname, '..', 'js', 'ui', 'review-center.js'), 'utf8');
+// The Review screen's split files, in build order
+var reviewCenterCode = ['review-center-data', 'review-center-cards', 'review-center-wiring', 'review-center'].map(function(name) {
+  return fs.readFileSync(path.join(__dirname, '..', 'js', 'ui', name + '.js'), 'utf8');
+}).join('\n');
 
 require('./load-components')(); // uiIcon, iconText, dataIcon
 eval(reviewCenterCode);
