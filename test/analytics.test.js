@@ -3,7 +3,7 @@
  * analytics.test.js — Unit tests for the Analytics Engine
  *
  * Tests: daily snapshots, progress trends, forecasts, period summaries,
- * achievements, and helper functions.
+ * and helper functions.
  *
  * Run: node test/analytics.test.js
  */
@@ -199,19 +199,6 @@ function setupPeriodSummaries() {
       avgRetention: 80,
     };
   });
-}
-
-function setupAchievements() {
-  clearStorage();
-  setMockSRS({});
-  setMockWords([]);
-  _mockProfile = null;
-  _mockRootMastery = null;
-  _mockFoundationCompleted = 0;
-  _mockCoverage = null;
-  _mockQuizHistory = { correct: 0, total: 0 };
-  _mockSRSStats = { totalReviews: 0 };
-  localStorage.removeItem('quran_streak');
 }
 
 function setupInsights() {
@@ -438,129 +425,6 @@ suite('Period Summaries', function() {
   });
 });
 
-// ── Achievements ──
-
-suite('Achievements', function() {
-  test('checkAchievements returns empty for new users', function() {
-    setupAchievements();
-    assert.strictEqual(analytics.checkAchievements().length, 0);
-  });
-
-  test('getAllAchievements returns 24 definitions with correct structure', function() {
-    setupAchievements();
-    var all = analytics.getAllAchievements();
-    assert.strictEqual(all.length, 24);
-    all.forEach(function(ach) {
-      assert.ok(ach.id && ach.title && ach.category);
-      assert.strictEqual(typeof ach.earned, 'boolean');
-    });
-  });
-
-  test('getAchievementStats returns correct counts for clean state', function() {
-    setupAchievements();
-    var stats = analytics.getAchievementStats();
-    assert.strictEqual(stats.totalCount, 24);
-    assert.strictEqual(stats.earnedCount, 0);
-    assert.strictEqual(stats.progressPercent, 0);
-    assert.ok(stats.byCategory !== undefined);
-  });
-
-  test('foundation_first earns on 1 completed lesson', function() {
-    setupAchievements();
-    _mockFoundationCompleted = 1;
-    assert.ok(analytics.checkAchievements().find(function(a) { return a.id === 'foundation_first'; }));
-  });
-
-  test('foundation_half earns on 5 completed lessons', function() {
-    setupAchievements();
-    _mockFoundationCompleted = 5;
-    assert.ok(analytics.checkAchievements().find(function(a) { return a.id === 'foundation_half'; }));
-  });
-
-  test('foundation_complete earns when all done', function() {
-    setupAchievements();
-    _mockFoundationCompleted = 10;
-    _mockFoundationTotal = 10;
-    assert.ok(analytics.checkAchievements().find(function(a) { return a.id === 'foundation_complete'; }));
-  });
-
-  test('coverage achievements earn at milestones', function() {
-    setupAchievements();
-    _mockCoverage = { coveragePercent: 50 };
-    var earned = analytics.checkAchievements();
-    assert.ok(earned.find(function(a) { return a.id === 'coverage_10'; }));
-    assert.ok(earned.find(function(a) { return a.id === 'coverage_25'; }));
-    assert.ok(earned.find(function(a) { return a.id === 'coverage_50'; }));
-    assert.strictEqual(earned.find(function(a) { return a.id === 'coverage_75'; }), undefined);
-  });
-
-  test('mastery achievements earn at milestones', function() {
-    setupAchievements();
-    _mockProfile = { masteredWords: 100 };
-    var earned = analytics.checkAchievements();
-    assert.ok(earned.find(function(a) { return a.id === 'mastery_10'; }));
-    assert.ok(earned.find(function(a) { return a.id === 'mastery_50'; }));
-    assert.ok(earned.find(function(a) { return a.id === 'mastery_100'; }));
-    assert.strictEqual(earned.find(function(a) { return a.id === 'mastery_200'; }), undefined);
-  });
-
-  test('streak achievements earn at milestones', function() {
-    setupAchievements();
-    localStorage.setItem('quran_streak', JSON.stringify({ streak: 30, lastDate: '2026-7-5' }));
-    var earned = analytics.checkAchievements();
-    assert.ok(earned.find(function(a) { return a.id === 'streak_7'; }));
-    assert.ok(earned.find(function(a) { return a.id === 'streak_30'; }));
-    assert.strictEqual(earned.find(function(a) { return a.id === 'streak_100'; }), undefined);
-  });
-
-  test('review achievements earn at milestones', function() {
-    setupAchievements();
-    _mockSRSStats = { totalReviews: 500 };
-    var earned = analytics.checkAchievements();
-    assert.ok(earned.find(function(a) { return a.id === 'review_100'; }));
-    assert.ok(earned.find(function(a) { return a.id === 'review_500'; }));
-    assert.strictEqual(earned.find(function(a) { return a.id === 'review_1000'; }), undefined);
-  });
-
-  test('quiz achievements earn with high accuracy', function() {
-    setupAchievements();
-    _mockQuizHistory = { correct: 8, total: 10 };
-    assert.ok(analytics.checkAchievements().find(function(a) { return a.id === 'quiz_10'; }));
-  });
-
-  test('quiz_perfect earns with 100% accuracy on 5+ questions', function() {
-    setupAchievements();
-    _mockQuizHistory = { correct: 10, total: 10 };
-    assert.ok(analytics.checkAchievements().find(function(a) { return a.id === 'quiz_perfect'; }));
-  });
-
-  test('root achievements earn at milestones', function() {
-    setupAchievements();
-    _mockRootMastery = { fullyMasteredRoots: 20, totalRoots: 50 };
-    var earned = analytics.checkAchievements();
-    assert.ok(earned.find(function(a) { return a.id === 'root_5'; }));
-    assert.ok(earned.find(function(a) { return a.id === 'root_20'; }));
-  });
-
-  test('achievements persist across calls', function() {
-    setupAchievements();
-    _mockFoundationCompleted = 1;
-    analytics.checkAchievements();
-    assert.strictEqual(analytics.checkAchievements().length, 0);
-  });
-
-  test('getAchievementStats returns earned count after earning', function() {
-    setupAchievements();
-    _mockFoundationCompleted = 10;
-    _mockFoundationTotal = 10;
-    _mockCoverage = { coveragePercent: 50 };
-    analytics.checkAchievements();
-    var stats = analytics.getAchievementStats();
-    assert.ok(stats.earnedCount >= 4);
-    assert.ok(stats.progressPercent > 0);
-  });
-});
-
 // ── Comprehensive Insights ──
 
 suite('Comprehensive Insights', function() {
@@ -576,7 +440,6 @@ suite('Comprehensive Insights', function() {
     global.window.__premium = origPremium;
     assert.ok(insights.profile !== null);
     assert.ok(insights.periods !== null, 'periods should be present for premium');
-    assert.ok(insights.achievements !== null);
     assert.strictEqual(insights.profile.masteredWords, 10);
     assert.strictEqual(insights.profile.streak, 7);
   });
@@ -592,7 +455,6 @@ suite('Comprehensive Insights', function() {
     assert.strictEqual(insights.periods, null, 'periods should be null for free users');
     assert.strictEqual(insights.trends, null, 'trends should be null for free users');
     assert.strictEqual(insights.forecasts, null, 'forecasts should be null for free users');
-    assert.ok(insights.achievements !== null, 'achievements should always be present');
   });
 });
 

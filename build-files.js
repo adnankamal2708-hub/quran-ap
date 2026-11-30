@@ -150,10 +150,12 @@ const APP_FILES = [
 ].concat(UI_FILES).concat([
   'js/quiz.js',
   'js/auth-ui.js',
+  'js/ui/profile-milestones.js',
   'js/profile-ui.js',
   'js/diagnostics.js',
   'js/validation.js',
   'js/analytics.js',
+  'js/milestones.js',
   'js/adaptive-engine.js',
   'js/smart-learning-engine.js',
   // NOTE: ux-polish.js MUST stay in the bundle, positioned before app.js:

@@ -147,9 +147,7 @@ function rateSRS(rating) {
   if (window.__analytics && window.__analytics.recordDailySnapshot) {
     window.__analytics.recordDailySnapshot();
   }
-  if (window.__analytics && window.__analytics.checkAchievements) {
-    window.__analytics.checkAchievements();
-  }
+  if (window.__milestones) window.__milestones.check();
 
   updateStatsDisplay(); // also updates goal ring
 

@@ -83,6 +83,8 @@ global.window.__sessionAchievementsOpen = false;
 // Load the profile UI module
 var profileCode = fs.readFileSync(path.join(__dirname, '..', 'js', 'profile-ui.js'), 'utf8');
 require('./load-components')(); // uiIcon, iconText, dataIcon
+// The Milestones tab lives in its own file; profile-ui.js exports its renderer
+eval(fs.readFileSync(path.join(__dirname, '..', 'js', 'ui', 'profile-milestones.js'), 'utf8'));
 eval(profileCode);
 
 // ═══════════════════════════════════════════════════════════════

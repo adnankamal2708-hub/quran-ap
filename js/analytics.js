@@ -5,7 +5,7 @@
 //   • Daily Progress Snapshots (auto-recorded)
 //   • Progress Trends (daily, weekly, monthly, all-time)
 //   • Forecasts & Predictions (estimated completion, milestones)
-//   • Achievements System (meaningful milestones)
+//   • (Milestones live in js/milestones.js)
 //   • Learning Insights (strongest/weakest, most improved, trends)
 //
 // All analytics are computed from existing SRS, lesson progress,
@@ -17,7 +17,6 @@
 
 // Production flag - set to false to suppress debug logging
 const ANALYTICS_HISTORY_KEY = 'quran_analytics_history';
-const ANALYTICS_ACHIEVEMENTS_KEY = 'quran_analytics_achievements';
 const ANALYTICS_SESSION_LOG_KEY = 'quran_analytics_sessions';
 
 // ── Daily Progress Snapshot ───────────────────────────────────
@@ -379,398 +378,6 @@ function getPeriodSummaries() {
     month: summarizeSlice(monthData),
     allTime: summarizeSlice(history),
     consistency: consistency,
-  };
-}
-
-// ═══════════════════════════════════════════════════════════════
-// ACHIEVEMENTS SYSTEM
-// ═══════════════════════════════════════════════════════════════
-
-/**
- * Achievement definitions.
- * Each has: id, title, description, icon, category, check function.
- * Categories: foundation, coverage, mastery, streak, review, quiz, root
- */
-var ACHIEVEMENT_DEFINITIONS = [
-  // ── Foundation ──
-  {
-    id: 'foundation_first',
-    title: 'First Steps',
-    description: 'Complete your first Foundation Course lesson',
-    icon: '🌱',
-    category: 'foundation',
-    check: function() {
-      return (typeof getCompletedFoundationLessonCount === 'function')
-        ? getCompletedFoundationLessonCount() >= 1 : false;
-    },
-  },
-  {
-    id: 'foundation_half',
-    title: 'Halfway There',
-    description: 'Complete 5 Foundation Course lessons',
-    icon: '🔥',
-    category: 'foundation',
-    check: function() {
-      return (typeof getCompletedFoundationLessonCount === 'function')
-        ? getCompletedFoundationLessonCount() >= 5 : false;
-    },
-  },
-  {
-    id: 'foundation_complete',
-    title: 'Foundation Master',
-    description: 'Complete all 10 Foundation Course lessons',
-    icon: '👑',
-    category: 'foundation',
-    check: function() {
-      var fTotal = (typeof getFoundationLessonCount === 'function') ? getFoundationLessonCount() : 0;
-      var fCompleted = (typeof getCompletedFoundationLessonCount === 'function') ? getCompletedFoundationLessonCount() : 0;
-      return fTotal > 0 && fCompleted >= fTotal;
-    },
-  },
-  
-  // ── Coverage ──
-  {
-    id: 'coverage_10',
-    title: 'Building Blocks',
-    description: 'Reach 10% Quran Reading Coverage',
-    icon: '🧱',
-    category: 'coverage',
-    check: function() {
-      var coverage = (typeof calculateCoverage === 'function') ? calculateCoverage() : null;
-      return coverage && coverage.coveragePercent >= 10;
-    },
-  },
-  {
-    id: 'coverage_25',
-    title: 'Quarter Way',
-    description: 'Reach 25% Quran Reading Coverage',
-    icon: '📖',
-    category: 'coverage',
-    check: function() {
-      var coverage = (typeof calculateCoverage === 'function') ? calculateCoverage() : null;
-      return coverage && coverage.coveragePercent >= 25;
-    },
-  },
-  {
-    id: 'coverage_50',
-    title: 'Major Milestone',
-    description: 'Reach 50% Quran Reading Coverage',
-    icon: '⭐',
-    category: 'coverage',
-    check: function() {
-      var coverage = (typeof calculateCoverage === 'function') ? calculateCoverage() : null;
-      return coverage && coverage.coveragePercent >= 50;
-    },
-  },
-  {
-    id: 'coverage_75',
-    title: 'Near Complete',
-    description: 'Reach 75% Quran Reading Coverage',
-    icon: '💎',
-    category: 'coverage',
-    check: function() {
-      var coverage = (typeof calculateCoverage === 'function') ? calculateCoverage() : null;
-      return coverage && coverage.coveragePercent >= 75;
-    },
-  },
-  
-  // ── Mastery ──
-  {
-    id: 'mastery_10',
-    title: 'First Ten',
-    description: 'Master 10 Quranic words',
-    icon: '🌟',
-    category: 'mastery',
-    check: function() {
-      var profile = (typeof getLearnerProfile === 'function') ? getLearnerProfile() : null;
-      return profile && profile.masteredWords >= 10;
-    },
-  },
-  {
-    id: 'mastery_50',
-    title: 'Vocab Builder',
-    description: 'Master 50 Quranic words',
-    icon: '📚',
-    category: 'mastery',
-    check: function() {
-      var profile = (typeof getLearnerProfile === 'function') ? getLearnerProfile() : null;
-      return profile && profile.masteredWords >= 50;
-    },
-  },
-  {
-    id: 'mastery_100',
-    title: 'Century Club',
-    description: 'Master 100 Quranic words',
-    icon: '🏆',
-    category: 'mastery',
-    check: function() {
-      var profile = (typeof getLearnerProfile === 'function') ? getLearnerProfile() : null;
-      return profile && profile.masteredWords >= 100;
-    },
-  },
-  {
-    id: 'mastery_200',
-    title: 'Vocabulary Scholar',
-    description: 'Master 200 Quranic words',
-    icon: '🎓',
-    category: 'mastery',
-    check: function() {
-      var profile = (typeof getLearnerProfile === 'function') ? getLearnerProfile() : null;
-      return profile && profile.masteredWords >= 200;
-    },
-  },
-  
-  // ── Streak ──
-  {
-    id: 'streak_7',
-    title: 'Weekly Warrior',
-    description: 'Maintain a 7-day learning streak',
-    icon: '🔥',
-    category: 'streak',
-    check: function() {
-      var streak = loadStreakDataAnalytics();
-      return streak && streak.streak >= 7;
-    },
-  },
-  {
-    id: 'streak_30',
-    title: 'Monthly Master',
-    description: 'Maintain a 30-day learning streak',
-    icon: '💪',
-    category: 'streak',
-    check: function() {
-      var streak = loadStreakDataAnalytics();
-      return streak && streak.streak >= 30;
-    },
-  },
-  {
-    id: 'streak_100',
-    title: 'Century Streak',
-    description: 'Maintain a 100-day learning streak',
-    icon: '🌟',
-    category: 'streak',
-    check: function() {
-      var streak = loadStreakDataAnalytics();
-      return streak && streak.streak >= 100;
-    },
-  },
-  
-  // ── Review ──
-  {
-    id: 'review_100',
-    title: 'Dedicated Student',
-    description: 'Complete 100 total word reviews',
-    icon: '📝',
-    category: 'review',
-    check: function() {
-      var stats = (window.__srs && window.__srs.getStats) ? window.__srs.getStats() : null;
-      return stats && stats.totalReviews >= 100;
-    },
-  },
-  {
-    id: 'review_500',
-    title: 'Review Machine',
-    description: 'Complete 500 total word reviews',
-    icon: '⚡',
-    category: 'review',
-    check: function() {
-      var stats = (window.__srs && window.__srs.getStats) ? window.__srs.getStats() : null;
-      return stats && stats.totalReviews >= 500;
-    },
-  },
-  {
-    id: 'review_1000',
-    title: 'Thousand Reviews',
-    description: 'Complete 1,000 total word reviews',
-    icon: '🏅',
-    category: 'review',
-    check: function() {
-      var stats = (window.__srs && window.__srs.getStats) ? window.__srs.getStats() : null;
-      return stats && stats.totalReviews >= 1000;
-    },
-  },
-  
-  // ── Quiz ──
-  {
-    id: 'quiz_perfect',
-    title: 'Perfect Score',
-    description: 'Get 100% on any quiz',
-    icon: '🎯',
-    category: 'quiz',
-    check: function() {
-      var history = (typeof loadQuizHistory === 'function') ? loadQuizHistory() : null;
-      return history && history.total >= 5 && history.correct === history.total;
-    },
-  },
-  {
-    id: 'quiz_10',
-    title: 'Quiz Pro',
-    description: 'Complete 10 quiz questions with 80%+ accuracy',
-    icon: '🧠',
-    category: 'quiz',
-    check: function() {
-      var history = (typeof loadQuizHistory === 'function') ? loadQuizHistory() : null;
-      return history && history.total >= 10 && (history.correct / history.total) >= 0.8;
-    },
-  },
-  
-  // ── Root ──
-  {
-    id: 'root_5',
-    title: 'Root Explorer',
-    description: 'Fully master 5 root families',
-    icon: '🌿',
-    category: 'root',
-    check: function() {
-      var roots = (typeof getRootFamilyMastery === 'function') ? getRootFamilyMastery() : null;
-      return roots && roots.fullyMasteredRoots >= 5;
-    },
-  },
-  {
-    id: 'root_20',
-    title: 'Root Scholar',
-    description: 'Fully master 20 root families',
-    icon: '🌳',
-    category: 'root',
-    check: function() {
-      var roots = (typeof getRootFamilyMastery === 'function') ? getRootFamilyMastery() : null;
-      return roots && roots.fullyMasteredRoots >= 20;
-    },
-  },
-  
-  // ── Learning Path ──
-  {
-    id: 'path_surah_first',
-    title: 'Surah Explorer',
-    description: 'Complete your first surah study',
-    icon: '📖',
-    category: 'path',
-    check: function() {
-      return (typeof getCompletedSurahCount === 'function') ? getCompletedSurahCount() >= 1 : false;
-    },
-  },
-  {
-    id: 'path_difficulty_all',
-    title: 'Difficulty Conqueror',
-    description: 'Complete all 5 difficulty levels',
-    icon: '🗡️',
-    category: 'path',
-    check: function() {
-      return (typeof getCompletedDifficultyLevelCount === 'function') ? getCompletedDifficultyLevelCount() >= 5 : false;
-    },
-  },
-  
-  // ── Consistency ──
-  {
-    id: 'consistency_7',
-    title: 'Week of Learning',
-    description: 'Study for 7 consecutive days',
-    icon: '📅',
-    category: 'consistency',
-    check: function() {
-      var history = loadAnalyticsHistory();
-      if (history.length < 7) return false;
-      history.sort(function(a, b) { return a.date.localeCompare(b.date); });
-      var recent = history.slice(-7);
-      for (var ci = 0; ci < recent.length; ci++) {
-        if (recent[ci].reviewsDone === 0) return false;
-      }
-      return true;
-    },
-  },
-];
-
-/**
- * Check and award achievements. Returns newly earned achievements.
- */
-function checkAchievements() {
-  var earned = loadEarnedAchievements();
-  var newlyEarned = [];
-  
-  for (var i = 0; i < ACHIEVEMENT_DEFINITIONS.length; i++) {
-    var ach = ACHIEVEMENT_DEFINITIONS[i];
-    if (earned[ach.id]) continue; // Already earned
-    try {
-      if (ach.check()) {
-        earned[ach.id] = {
-          date: new Date().toISOString().split('T')[0],
-          title: ach.title,
-          description: ach.description,
-          icon: ach.icon,
-          category: ach.category,
-        };
-        newlyEarned.push(ach);
-      }
-    } catch (e) {
-      // Silently skip if check fails
-    }
-  }
-  
-  if (newlyEarned.length > 0) {
-    saveEarnedAchievements(earned);
-  }
-  
-  return newlyEarned;
-}
-
-function loadEarnedAchievements() {
-  try {
-    var raw = localStorage.getItem(ANALYTICS_ACHIEVEMENTS_KEY);
-    if (!raw) return {};
-    return JSON.parse(raw);
-  } catch (e) {
-    return {};
-  }
-}
-
-function saveEarnedAchievements(data) {
-  try {
-    localStorage.setItem(ANALYTICS_ACHIEVEMENTS_KEY, JSON.stringify(data));
-  } catch (e) {
-    console.warn('[analytics] Could not save achievements:', e.message);
-  }
-}
-
-/**
- * Get all achievements with earned status.
- */
-function getAllAchievements() {
-  var earned = loadEarnedAchievements();
-  return ACHIEVEMENT_DEFINITIONS.map(function(ach) {
-    return {
-      id: ach.id,
-      title: ach.title,
-      description: ach.description,
-      icon: ach.icon,
-      category: ach.category,
-      earned: !!earned[ach.id],
-      earnedDate: earned[ach.id] ? earned[ach.id].date : null,
-    };
-  });
-}
-
-/**
- * Get achievement stats.
- */
-function getAchievementStats() {
-  var earned = loadEarnedAchievements();
-  var total = ACHIEVEMENT_DEFINITIONS.length;
-  var earnedCount = Object.keys(earned).length;
-  
-  // Count by category
-  var byCategory = {};
-  for (var i = 0; i < ACHIEVEMENT_DEFINITIONS.length; i++) {
-    var cat = ACHIEVEMENT_DEFINITIONS[i].category;
-    if (!byCategory[cat]) byCategory[cat] = { total: 0, earned: 0 };
-    byCategory[cat].total++;
-    if (earned[ACHIEVEMENT_DEFINITIONS[i].id]) byCategory[cat].earned++;
-  }
-  
-  return {
-    earnedCount: earnedCount,
-    totalCount: total,
-    progressPercent: total > 0 ? Math.round((earnedCount / total) * 100) : 0,
-    byCategory: byCategory,
   };
 }
 
@@ -1481,7 +1088,6 @@ function getPersonalizedGoals() {
  */
 function getComprehensiveInsights() {
   var profile = (typeof getLearnerProfile === 'function') ? getLearnerProfile() : null;
-  var achievements = getAchievementStats();
 
   // Premium gate: trends, forecasts, and period summaries are premium-only
   var _hasAdvanced = window.__premium && window.__premium.hasFeature(window.__premium.FEATURES.ADVANCED_INSIGHTS);
@@ -1494,7 +1100,6 @@ function getComprehensiveInsights() {
     trends: trends,
     forecasts: forecasts,
     periods: periods,
-    achievements: achievements,
     frequentlyForgotten: getFrequentlyForgotten(),
     mostImproved: getMostImproved(),
     difficultGroups: getDifficultSemanticGroups(),
@@ -1512,7 +1117,7 @@ function getComprehensiveInsights() {
 
 /**
  * Initialize the analytics engine. Call once at app startup.
- * Takes a daily snapshot and checks achievements.
+ * Takes a daily snapshot and checks milestones (js/milestones.js).
  */
 function initAnalytics() {
   // Record today's snapshot
@@ -1521,11 +1126,7 @@ function initAnalytics() {
   // Log study session start
   logStudySession();
   
-  // Check achievements
-  var newlyEarned = checkAchievements();
-  if (newlyEarned.length > 0) {
-    window.__DEV__ && console.log('[analytics] 🎉 New achievements earned:', newlyEarned.map(function(a) { return a.title; }).join(', '));
-  }
+  if (window.__milestones) window.__milestones.check();
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -1581,9 +1182,6 @@ window.__analytics = {
   getForecasts: getForecasts,
   getPeriodSummaries: getPeriodSummaries,
   getComprehensiveInsights: getComprehensiveInsights,
-  getAllAchievements: getAllAchievements,
-  getAchievementStats: getAchievementStats,
-  checkAchievements: checkAchievements,
   getHistory: loadAnalyticsHistory,
   getFrequentlyForgotten: getFrequentlyForgotten,
   getMostImproved: getMostImproved,
