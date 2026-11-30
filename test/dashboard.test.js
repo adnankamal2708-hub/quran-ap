@@ -339,41 +339,12 @@ global.escapeHtml = function(str) {
   (0, eval)(fs.readFileSync(path.join(__dirname, '..', rel), 'utf8'));
 });
 
-(function() {
-  var uiModulePath = path.join(__dirname, '..', 'js', 'ui', 'dashboard.js');
-  if (!fs.existsSync(uiModulePath)) {
-    throw new Error('dashboard.js split module not found');
-  }
-  var uiCode = fs.readFileSync(uiModulePath, 'utf8');
-
-  // Extract all code before renderDashboard() — cache functions, vars, etc.
-  var fnIdx = uiCode.indexOf('function renderDashboard()');
-  if (fnIdx < 0) throw new Error('renderDashboard() not found in dashboard.js');
-
-  // Find the start of the forecast cache preamble
-  var codeStart = uiCode.lastIndexOf('// ── Review Forecast Cache', fnIdx);
-  if (codeStart < 0) codeStart = 0;
-  // Walk back to the start of that line
-  while (codeStart > 0 && uiCode[codeStart - 1] !== '\n') codeStart--;
-
-  // Extract + eval the cache function preamble
-  var preCode = uiCode.substring(codeStart, fnIdx);
-  if (preCode.indexOf('var _forecastCache') >= 0) {
-    require('./load-components')(); // uiIcon, iconText, dataIcon
-    global.eval(preCode);
-  }
-
-  // Extract + eval renderDashboard()
-  var braceIdx = uiCode.indexOf('{', fnIdx);
-  var depth = 1;
-  var bodyEnd = -1;
-  for (var i = braceIdx + 1; i < uiCode.length && depth > 0; i++) {
-    if (uiCode[i] === '{') depth++;
-    else if (uiCode[i] === '}') { depth--; if (depth === 0) bodyEnd = i; }
-  }
-  var fnBody = uiCode.substring(fnIdx, bodyEnd + 1);
-  global.eval(fnBody);
-})();
+// Home's split files, in build order
+require('./load-components')(); // uiIcon, iconText, dataIcon
+['review-forecast', 'dashboard-data', 'dashboard-up-next', 'dashboard-cards',
+  'dashboard-progress-cards', 'dashboard-wiring', 'dashboard'].forEach(function(name) {
+  (0, eval)(fs.readFileSync(path.join(__dirname, '..', 'js', 'ui', name + '.js'), 'utf8'));
+});
 
 // ═══════════════════════════════════════════════════════════════
 // TEST HELPERS
