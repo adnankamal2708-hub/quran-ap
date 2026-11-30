@@ -435,6 +435,24 @@ suite('SRS Statistics', function() {
     assert.ok(typeof stats.avgRetention === 'number');
     assert.ok(typeof stats.avgEaseFactor === 'number');
   });
+
+  test('recallRate is the share of reviews not answered "again", however overdue the words are', function() {
+    clearStorage();
+    invalidateSRSMemoryCache();
+    global.ALL_WORDS = [{ id: 'w1' }, { id: 'w2' }];
+    saveSRS({
+      w1: { stage: 2, dueDate: _mockNow - 150 * 86400000, interval: 3, totalReviews: 10, lapses: 2, ratedAt: _mockNow - 153 * 86400000 },
+      w2: { stage: 2, dueDate: _mockNow - 150 * 86400000, interval: 3, totalReviews: 10, lapses: 0, ratedAt: _mockNow - 153 * 86400000 },
+    });
+    assert.strictEqual(getSRSStats().recallRate, 90);
+  });
+
+  test('recallRate is 0 before any review', function() {
+    clearStorage();
+    invalidateSRSMemoryCache();
+    global.ALL_WORDS = [{ id: 'w1' }];
+    assert.strictEqual(getSRSStats().recallRate, 0);
+  });
 });
 
 // ═══════════════════════════════════════════════════════════════

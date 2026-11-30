@@ -732,6 +732,7 @@ function getSRSStats() {
     overdue: 0,
     totalReviews: 0,
     avgRetention: 0,
+    recallRate: 0, // % of all reviews not answered "again": measured, not estimated
     avgEaseFactor: 0,
     reviewsToday: 0,
   };
@@ -739,6 +740,7 @@ function getSRSStats() {
   var todayStart = getTodayStart();
   var retentionSum = 0;
   var retentionCount = 0;
+  var lapseSum = 0;
   var efSum = 0;
   var efCount = 0;
 
@@ -766,6 +768,7 @@ function getSRSStats() {
       if (now - entry.dueDate > DAY_MS) stats.overdue++;
     }
     stats.totalReviews += entry.totalReviews || 0;
+    lapseSum += entry.lapses || 0;
 
     if (entry.ratedAt && entry.ratedAt >= todayStart) {
       stats.reviewsToday++;
@@ -782,6 +785,7 @@ function getSRSStats() {
   });
 
   stats.avgRetention = retentionCount > 0 ? Math.round((retentionSum / retentionCount) * 100) : 100;
+  stats.recallRate = stats.totalReviews > 0 ? Math.round(Math.max(0, stats.totalReviews - lapseSum) / stats.totalReviews * 100) : 0;
   stats.avgEaseFactor = efCount > 0 ? Math.round((efSum / efCount) * 100) / 100 : DEFAULT_EASE;
 
   return stats;

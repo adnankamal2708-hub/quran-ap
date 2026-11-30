@@ -19,9 +19,7 @@ var _rcTimer = null;
 var _rcDataCache = null;
 var _rcCacheKey = null;
 
-// Aggregate Retention is meaningless below 5 lifetime reviews (srs.js returns
-// a no-data default of 100% when there are no retention records — showing that
-// to a brand-new user would be misleading noise). Same 5-review minimum gate
+// The Remembered % is noise below 5 lifetime reviews. Same 5-review minimum gate
 // used by the Session Complete screen and the Word Detail Learning Progress.
 var _RC_RETENTION_MIN_REVIEWS = 5;
 
@@ -149,7 +147,9 @@ function gatherReviewCenterData() {
     streak: $streak,
     masteredCount: $srsStats.mastered || 0,
     reviewsToday: $srsStats.reviewsToday || 0,
-    retention: $srsStats.avgRetention || 0,
+    // Measured share of reviews remembered. Not avgRetention: that is a
+    // forgetting-curve guess clamped to 60%, so overdue learners all read 60%.
+    recallRate: $srsStats.recallRate || 0,
     totalReviews: $srsStats.totalReviews || 0,
     // Hide the aggregate Retention stat until there are enough reviews for it
     // to be meaningful (mirrors the 5-review minimum gate used elsewhere).
@@ -402,8 +402,8 @@ function renderReviewCenter() {
 
   if ($data.showRetention) {
     $h += '<div class="rc-stat">';
-    $h += '<div class="rc-stat-value">' + ($data.retention || 0) + '%</div>';
-    $h += '<div class="rc-stat-label">Avg. remembered</div>';
+    $h += '<div class="rc-stat-value">' + $data.recallRate + '%</div>';
+    $h += '<div class="rc-stat-label">Remembered</div>';
     $h += '</div>';
   }
 

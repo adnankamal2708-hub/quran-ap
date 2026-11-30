@@ -834,7 +834,7 @@ function renderProfileProgress() {
   // (the legacy duplicate top stats row was removed). True "0" counts
   // (Mastered / Reviews / Streak) stay visible — informative onboarding
   // context, same as the Review Center's lifetime total. Percentage stats
-  // (Comprehension / Avg Retention) are gated behind the established 5-review
+  // (Comprehension / Remembered) are gated behind the established 5-review
   // minimum so a fresh account never sees a 0% wall.
   var $rcMinReviews = (typeof _RC_RETENTION_MIN_REVIEWS !== 'undefined') ? _RC_RETENTION_MIN_REVIEWS : 5;
   var $totalReviews = srsStats.totalReviews || 0;
@@ -844,7 +844,7 @@ function renderProfileProgress() {
   h += '<div class="profile-pstat"><div class="profile-pstat-value">' + $totalReviews.toLocaleString() + '</div><div class="profile-pstat-label">Total Reviews</div></div>';
   if ($totalReviews >= $rcMinReviews) {
     h += '<div class="profile-pstat"><div class="profile-pstat-value">' + compPct + '%</div><div class="profile-pstat-label">Quran Comprehension</div></div>';
-    h += '<div class="profile-pstat"><div class="profile-pstat-value">' + (srsStats.avgRetention || 0) + '%</div><div class="profile-pstat-label">Avg Retention</div></div>';
+    h += '<div class="profile-pstat"><div class="profile-pstat-value">' + (srsStats.recallRate || 0) + '%</div><div class="profile-pstat-label">Remembered</div></div>';
   }
   h += '<div class="profile-pstat"><div class="profile-pstat-value">' + $streakDays + '</div><div class="profile-pstat-label">Streak (days)</div></div>';
   h += '</div>';

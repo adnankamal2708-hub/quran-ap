@@ -422,11 +422,11 @@ suite('gatherReviewCenterData — Data Accuracy', function() {
   });
 
   test('returns SRS stats correctly', function() {
-    _mockSRSStats = { total: 150, mature: 42, mastered: 52, dueToday: 8, totalReviews: 1200, reviewsToday: 15, newCount: 40, learning: 25, young: 10, overdue: 2, avgRetention: 82 };
+    _mockSRSStats = { total: 150, mature: 42, mastered: 52, dueToday: 8, totalReviews: 1200, reviewsToday: 15, newCount: 40, learning: 25, young: 10, overdue: 2, avgRetention: 82, recallRate: 88 };
     var data = gatherReviewCenterData();
     assert.strictEqual(data.masteredCount, 52, 'young + mature, as Profile and coverage count it');
     assert.strictEqual(data.reviewsToday, 15);
-    assert.strictEqual(data.retention, 82);
+    assert.strictEqual(data.recallRate, 88, 'measured rate, not avgRetention');
     assert.strictEqual(data.totalReviews, 1200);
   });
 
@@ -550,7 +550,7 @@ suite('renderReviewCenter — Stats Bar', function() {
     grid.id = 'review-center-grid';
     _elementsById['review-center-grid'] = grid;
     _mockDueReviews = [{ id: 'w1' }, { id: 'w2' }, { id: 'w3' }];
-    _mockSRSStats = { total: 150, mature: 42, dueToday: 3, totalReviews: 1200, reviewsToday: 5, newCount: 40, learning: 25, young: 10, overdue: 1, avgRetention: 82 };
+    _mockSRSStats = { total: 150, mature: 42, dueToday: 3, totalReviews: 1200, reviewsToday: 5, newCount: 40, learning: 25, young: 10, overdue: 1, avgRetention: 70, recallRate: 82 };
     _mockStreakData = { streak: 7, lastDate: '2026-07-06' };
 
     renderReviewCenter();
@@ -583,19 +583,16 @@ suite('renderReviewCenter — Stats Bar', function() {
     assert.ok(html.indexOf('100%') < 0, 'should not show the misleading 100% no-data default');
   });
 
-  test('shows Retention stat at 5+ lifetime reviews in the stats bar only', function() {
+  test('shows the Remembered stat at 5+ lifetime reviews', function() {
     var grid = makeEl('div');
     grid.id = 'review-center-grid';
     _elementsById['review-center-grid'] = grid;
-    _mockSRSStats = { total: 6, mature: 1, dueToday: 0, totalReviews: 6, reviewsToday: 2, newCount: 4, learning: 1, young: 1, overdue: 0, avgRetention: 88 };
+    _mockSRSStats = { total: 6, mature: 1, dueToday: 0, totalReviews: 6, reviewsToday: 2, newCount: 4, learning: 1, young: 1, overdue: 0, avgRetention: 70, recallRate: 88 };
 
     renderReviewCenter();
     var html = grid._innerHTML;
-    assert.ok(html.indexOf('88%') >= 0, 'should show real retention at 5+ reviews');
-    assert.ok(html.indexOf('Avg. remembered') >= 0, 'should show the Remembered label');
-    // Retention lives in the stats bar; Today's Progress does not repeat it
-    assert.ok(html.indexOf('rc-stat-value">88%</div><div class="rc-stat-label">Avg. remembered') >= 0, 'stats bar should show retention');
-    assert.ok(html.indexOf('rc-today-label">Retention') < 0, 'Today Progress does not repeat retention');
+    assert.ok(html.indexOf('88%') >= 0, 'should show the recall rate at 5+ reviews');
+    assert.ok(html.indexOf('rc-stat-value">88%</div><div class="rc-stat-label">Remembered') >= 0, 'stats bar shows it');
   });
 });
 
@@ -1570,6 +1567,14 @@ suite('Practice — one way in, plain words', function() {
     ['Forgotten words', 'Difficult words', 'lapse', 'leeched'].forEach(function(s) {
       assert.ok(html.indexOf(s) < 0, 'no "' + s + '"');
     });
+  });
+
+  test('Remembered shows the measured recall rate, not the clamped 60% estimate', function() {
+    _mockSRSStats = { total: 47, mature: 0, young: 16, dueToday: 10, totalReviews: 154, reviewsToday: 0, newCount: 0, learning: 31, overdue: 10, avgRetention: 60, recallRate: 91 };
+    var html = renderGrid();
+    assert.ok(html.indexOf('91%') >= 0, 'measured rate');
+    assert.ok(html.indexOf('60%') < 0, 'not the estimate');
+    assert.ok(html.indexOf('>Remembered<') >= 0, 'plain label');
   });
 
   test('a word that is only overdue is not listed as often missed', function() {

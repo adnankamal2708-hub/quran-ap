@@ -628,7 +628,7 @@ ts('Profile — Progress: zero-data gating (new user)', function() {
     renderProfileProgress();
     var html = document.getElementById('profile-progress').innerHTML;
     assert.ok(html.indexOf('Quran Comprehension') < 0, 'comprehension cell hidden at zero reviews');
-    assert.ok(html.indexOf('Avg Retention') < 0, 'avg retention cell hidden at zero reviews');
+    assert.ok(html.indexOf('Remembered') < 0, 'remembered cell hidden at zero reviews');
     assert.ok(html.indexOf('Words Mastered') >= 0, 'mastered count stays (informative zero)');
     assert.ok(html.indexOf('Total Reviews') >= 0, 'total reviews stays (informative zero)');
     assert.ok(html.indexOf('Streak (days)') >= 0, 'streak stays (informative zero)');
@@ -651,13 +651,15 @@ ts('Profile — Progress: zero-data gating (new user)', function() {
   });
 
   t('sections render with full data for returning user (5+ reviews)', function() {
-    global.getSRSStats = function() { return { total: 12, mature: 5, learning: 2, young: 2, newCount: 0, totalReviews: 12, avgRetention: 58, avgEaseFactor: 2.5, overdue: 1, leechCount: 0, reviewsToday: 3 }; };
+    global.getSRSStats = function() { return { total: 12, mature: 5, learning: 2, young: 2, newCount: 0, totalReviews: 12, avgRetention: 58, recallRate: 83, avgEaseFactor: 2.5, overdue: 1, leechCount: 0, reviewsToday: 3 }; };
     global.calculateCoverage = function() { return { coveragePercent: 14, estimatedComprehension: 18, masteredWords: 5, totalWords: 1207, masteredOccurrences: 100, totalOccurrences: 1000, wordMasteryPercent: 10 }; };
     createEl('profile-progress');
     renderProfileProgress();
     var html = document.getElementById('profile-progress').innerHTML;
     assert.ok(html.indexOf('Quran Comprehension') >= 0, 'comprehension cell shown with 5+ reviews');
-    assert.ok(html.indexOf('Avg Retention') >= 0, 'avg retention cell shown with 5+ reviews');
+    assert.ok(html.indexOf('83%</div><div class="profile-pstat-label">Remembered') >= 0, 'measured recall rate shown with 5+ reviews');
+    assert.ok(html.indexOf('58%') < 0, 'not the clamped retention estimate');
+    assert.ok(html.indexOf('Avg Retention') < 0, 'no jargon label');
     assert.ok(html.indexOf('14%') >= 0, 'same Quran figure as Home');
     assert.ok(html.indexOf('18%') < 0, 'not the old estimate curve');
     assert.ok(html.indexOf('Coming up') >= 0, 'due line shown with 5+ reviews');
@@ -981,7 +983,7 @@ ts('Profile — Subsection Tab Interactivity (Regression)', function() {
 ts('Profile — Progress: plain words, each number once', function() {
   var DAY = 86400000;
   function returning() {
-    global.getSRSStats = function() { return { total: 1314, mature: 0, learning: 31, young: 16, mastered: 16, newCount: 1267, totalReviews: 154, avgRetention: 60, avgEaseFactor: 2.6, overdue: 47, leechCount: 0, reviewsToday: 0 }; };
+    global.getSRSStats = function() { return { total: 1314, mature: 0, learning: 31, young: 16, mastered: 16, newCount: 1267, totalReviews: 154, avgRetention: 60, recallRate: 87, avgEaseFactor: 2.6, overdue: 47, leechCount: 0, reviewsToday: 0 }; };
   }
   function restore() {
     global.getSRSStats = function() { return { total: 0, mature: 0, learning: 0, young: 0, newCount: 0, totalReviews: 0, avgRetention: 0, avgEaseFactor: 2.5, overdue: 0, leechCount: 0, reviewsToday: 0 }; };
@@ -1010,7 +1012,7 @@ ts('Profile — Progress: plain words, each number once', function() {
     var html = progressHtml();
     restore();
     ['SRS Health', 'Review Ease', 'Leeches'].forEach(function(s) { assert.ok(html.indexOf(s) < 0, 'no ' + s); });
-    assert.strictEqual(html.split('60%').length - 1, 1, 'retention shown once');
+    assert.strictEqual(html.split('87%').length - 1, 1, 'Remembered shown once');
   });
 
   t('what is due reads as one line, not a chart of equal bars', function() {
