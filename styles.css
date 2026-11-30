@@ -5894,18 +5894,9 @@ body::before {
   margin-top: 2px;
 }
 
-.profile-pstat-hint {
-  display: block;
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  opacity: 0.75;
-  margin-top: 1px;
-}
-
-/* ── Profile Sub-section Metric Grids (Insights, Reading, SRS, Calendar) ── */
+/* ── Profile Sub-section Metric Grids (Insights, Reading, Calendar) ── */
 .profile-insight-grid,
 .profile-reading-grid,
-.profile-srs-grid,
 .profile-calendar-stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -5915,7 +5906,6 @@ body::before {
 
 .profile-insight-grid > div,
 .profile-reading-grid > div,
-.profile-srs-grid > div,
 .profile-cal-stat {
   text-align: center;
   padding: 12px 8px 10px;
@@ -5929,7 +5919,6 @@ body::before {
 
 .profile-insight-grid > div::before,
 .profile-reading-grid > div::before,
-.profile-srs-grid > div::before,
 .profile-cal-stat::before {
   content: '';
   position: absolute;
@@ -5944,7 +5933,6 @@ body::before {
 
 @media (hover: hover) and (pointer: fine) { .profile-insight-grid > div:hover,
 .profile-reading-grid > div:hover,
-.profile-srs-grid > div:hover,
 .profile-cal-stat:hover {
   border-color: rgba(201, 168, 76, 0.25);
   transform: translateY(-1px);
@@ -5953,7 +5941,6 @@ body::before {
 
 @media (hover: hover) and (pointer: fine) { .profile-insight-grid > div:hover::before,
 .profile-reading-grid > div:hover::before,
-.profile-srs-grid > div:hover::before,
 .profile-cal-stat:hover::before {
   opacity: 1;
 } }
@@ -5961,7 +5948,6 @@ body::before {
 /* Number values in metric grid cells */
 .profile-insight-grid .profile-bar-value,
 .profile-reading-grid .profile-bar-value,
-.profile-srs-grid .profile-bar-value,
 .profile-cal-stat .profile-bar-value {
   display: block;
   font-size: 1.375rem;
@@ -5976,7 +5962,6 @@ body::before {
 /* Labels below numbers in metric grid cells */
 .profile-insight-grid .profile-pstat-label,
 .profile-reading-grid .profile-pstat-label,
-.profile-srs-grid .profile-pstat-label,
 .profile-cal-stat .profile-pstat-label {
   display: block;
   margin-top: 0;
@@ -6044,7 +6029,6 @@ body::before {
 /* Fill variants — gradient language matches .db-fill-* / .db-sc-* elsewhere */
 .profile-fill-gold { background: var(--gold); }
 .profile-fill-gold-dim { background: var(--gold-dim); }
-.profile-fill-gold-muted { background: var(--gold-muted); }
 .profile-fill-neutral { background: var(--text-muted); }
 .profile-fill-green { background: var(--green); }
 .profile-fill-blue { background: var(--blue); }
@@ -6071,6 +6055,7 @@ body::before {
   color: var(--text-muted);
   padding: 0 0 8px;
 }
+.profile-due-line { font-size: var(--text-sm); color: var(--text); }
 .profile-stage-legend {
   display: flex;
   flex-wrap: wrap;
@@ -6093,14 +6078,6 @@ body::before {
   color: var(--text);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-}
-
-/* Review Forecast — small timeframe indicator */
-.profile-forecast-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  flex-shrink: 0;
 }
 
 /* ── Surah Comprehension Colors ── */

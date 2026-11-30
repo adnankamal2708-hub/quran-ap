@@ -5,8 +5,9 @@
 
 var _MS_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-/** '2026-07-15' → '15 Jul 2026' (read as written, no time-zone shift). */
-function _msDate(iso) {
+/** '2026-07-15' or '2026-6-29' → '15 Jul 2026' (read as written, no time-zone shift).
+ *  Also used by the Progress tab (profile-ui.js). */
+function formatShortDate(iso) {
   var p = String(iso || '').split('-');
   if (p.length !== 3) return '';
   return Number(p[2]) + ' ' + (_MS_MONTHS[Number(p[1]) - 1] || '') + ' ' + p[0];
@@ -26,7 +27,7 @@ function renderProfileMilestones() {
   var h = '';
   if (data.reached.length > 0) {
     h += '<section class="profile-ms-section"><h3 class="profile-ms-heading">Reached</h3><ul class="profile-ms-list">';
-    data.reached.forEach(function(r) { h += _msRow(r.title, _msDate(r.date)); });
+    data.reached.forEach(function(r) { h += _msRow(r.title, formatShortDate(r.date)); });
     h += '</ul></section>';
   } else {
     h += '<p class="profile-ms-intro">Milestones appear here as you learn.</p>';

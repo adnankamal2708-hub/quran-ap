@@ -602,7 +602,7 @@ ts('Profile — Progress: visual elements', function() {
     assert.ok(html.indexOf('profile-stage-dot') >= 0, 'legend dots present');
   });
 
-  t('gradient bar fills and forecast indicators render (with 5+ reviews)', function() {
+  t('gradient bar fills render (with 5+ reviews)', function() {
     withReviews(12);
     createEl('profile-progress');
     renderProfileProgress();
@@ -610,8 +610,7 @@ ts('Profile — Progress: visual elements', function() {
     assert.ok(html.indexOf('profile-bar-fill profile-fill-gold') >= 0, 'foundation bar uses gold fill');
     assert.ok(html.indexOf('profile-fill-blue') >= 0, 'surah bar uses blue fill');
     assert.ok(html.indexOf('profile-fill-purple') >= 0, 'root bar uses purple fill');
-    assert.ok(html.indexOf('profile-forecast-dot') >= 0, 'forecast dots present');
-    assert.ok(html.indexOf('SRS Health') >= 0, 'SRS Health shown with 5+ reviews');
+    assert.ok(html.indexOf('Coming up') >= 0, 'due line present');
     global.getSRSStats = _origStats;
   });
 });
@@ -644,12 +643,11 @@ ts('Profile — Progress: zero-data gating (new user)', function() {
     assert.ok(html.indexOf('Review Ease') < 0, 'Review Ease hidden for new user');
   });
 
-  t('Review forecast hidden at zero reviews', function() {
+  t('what is due is hidden at zero reviews', function() {
     createEl('profile-progress');
     renderProfileProgress();
     var html = document.getElementById('profile-progress').innerHTML;
-    assert.ok(html.indexOf('Review forecast') < 0, 'forecast hidden for new user');
-    assert.ok(html.indexOf('profile-forecast-dot') < 0, 'no forecast dots for new user');
+    assert.ok(html.indexOf('Coming up') < 0, 'due line hidden for new user');
   });
 
   t('sections render with full data for returning user (5+ reviews)', function() {
@@ -662,11 +660,7 @@ ts('Profile — Progress: zero-data gating (new user)', function() {
     assert.ok(html.indexOf('Avg Retention') >= 0, 'avg retention cell shown with 5+ reviews');
     assert.ok(html.indexOf('14%') >= 0, 'same Quran figure as Home');
     assert.ok(html.indexOf('18%') < 0, 'not the old estimate curve');
-    assert.ok(html.indexOf('SRS Health') >= 0, 'SRS Health shown with 5+ reviews');
-    assert.ok(html.indexOf('Review Ease') >= 0, 'Review Ease label shown with 5+ reviews');
-    assert.ok(html.indexOf('Avg Ease') < 0, 'raw Avg Ease label removed');
-    assert.ok(html.indexOf('higher = more stable') >= 0, 'ease direction hint shown');
-    assert.ok(html.indexOf('Review forecast') >= 0, 'forecast shown with 5+ reviews');
+    assert.ok(html.indexOf('Coming up') >= 0, 'due line shown with 5+ reviews');
   });
 
   t('Quran figure matches Home\'s Word meanings figure', function() {
@@ -694,7 +688,7 @@ ts('Profile — Progress: zero-data gating (new user)', function() {
     var html = document.getElementById('profile-progress').innerHTML;
     global.getFoundationCoverage = _origF;
     delete global.getFoundationTotalCoveragePercent;
-    assert.ok(html.indexOf('3.7 of 28.4%') >= 0, 'coverage out of the course total');
+    assert.ok(html.indexOf('3.7% of 28.4%') >= 0, 'coverage out of the course total');
     assert.ok(html.indexOf('width:13%') >= 0, 'bar filled 3.7 / 28.4 of the way');
   });
 
@@ -979,6 +973,92 @@ ts('Profile — Subsection Tab Interactivity (Regression)', function() {
 
   global.window.__premium = undefined;
 })();
+
+// ═══════════════════════════════════════════════════════════════
+// Profile › Progress: plain words, each number once
+// ═══════════════════════════════════════════════════════════════
+
+ts('Profile — Progress: plain words, each number once', function() {
+  var DAY = 86400000;
+  function returning() {
+    global.getSRSStats = function() { return { total: 1314, mature: 0, learning: 31, young: 16, mastered: 16, newCount: 1267, totalReviews: 154, avgRetention: 60, avgEaseFactor: 2.6, overdue: 47, leechCount: 0, reviewsToday: 0 }; };
+  }
+  function restore() {
+    global.getSRSStats = function() { return { total: 0, mature: 0, learning: 0, young: 0, newCount: 0, totalReviews: 0, avgRetention: 0, avgEaseFactor: 2.5, overdue: 0, leechCount: 0, reviewsToday: 0 }; };
+    global.loadSRS = function() { return {}; };
+    global.loadStreakData = function() { return { streak: 0, lastDate: null }; };
+    delete global.getFoundationTotalCoveragePercent;
+    global.getFoundationCoverage = function() { return { foundationCoveragePercent: 0, foundationProgressPercent: 0 }; };
+    global.calculateCoverage = function() { return { coveragePercent: 0, estimatedComprehension: 0, masteredWords: 0, totalWords: 0, masteredOccurrences: 0, totalOccurrences: 0, wordMasteryPercent: 0 }; };
+    global.window.__quran = undefined;
+  }
+  function progressHtml() { createEl('profile-progress'); renderProfileProgress(); return document.getElementById('profile-progress').innerHTML; }
+  function calendarHtml() { createEl('profile-calendar'); renderProfileCalendar(); return document.getElementById('profile-calendar').innerHTML; }
+
+  t('learning stages read Not started, Learning, Mastered (= Words mastered)', function() {
+    returning();
+    var html = progressHtml();
+    restore();
+    assert.ok(/Not started<\/span><span class="profile-stage-count">1267/.test(html), 'not started');
+    assert.ok(/Learning<\/span><span class="profile-stage-count">31/.test(html), 'learning');
+    assert.ok(/Mastered<\/span><span class="profile-stage-count">16/.test(html), 'mastered = young + mature');
+    assert.ok(html.indexOf('Young') < 0 && html.indexOf('Mature') < 0, 'no young/mature jargon');
+  });
+
+  t('no SRS Health block (ease, leeches, a second retention)', function() {
+    returning();
+    var html = progressHtml();
+    restore();
+    ['SRS Health', 'Review Ease', 'Leeches'].forEach(function(s) { assert.ok(html.indexOf(s) < 0, 'no ' + s); });
+    assert.strictEqual(html.split('60%').length - 1, 1, 'retention shown once');
+  });
+
+  t('what is due reads as one line, not a chart of equal bars', function() {
+    returning();
+    var now = Date.now();
+    global.loadSRS = function() { return { w_0: { dueDate: now - 5 * DAY }, w_1: { dueDate: now + 2 * DAY } }; };
+    var html = progressHtml();
+    restore();
+    assert.ok(html.indexOf('1 word due now · 1 more this week') >= 0, 'one plain due line');
+    assert.ok(html.indexOf('profile-forecast-dot') < 0, 'no forecast chart');
+  });
+
+  t('nothing due says so plainly', function() {
+    returning();
+    global.loadSRS = function() { return { w_0: { dueDate: Date.now() + 20 * DAY } }; };
+    var html = progressHtml();
+    restore();
+    assert.ok(html.indexOf('Nothing due this week') >= 0);
+  });
+
+  t('Foundation coverage says what the two numbers are', function() {
+    returning();
+    global.calculateCoverage = function() { return { coveragePercent: 3.8 }; };
+    global.getFoundationCoverage = function() { return { foundationCoveragePercent: 3.7 }; };
+    global.getFoundationTotalCoveragePercent = function() { return 28.4; };
+    var html = progressHtml();
+    restore();
+    assert.ok(html.indexOf('3.7% of 28.4%') >= 0, 'both numbers are percents');
+    assert.ok(/whole course[^<]*28\.4%/.test(html), 'a line explains the 28.4%');
+  });
+
+  t('an empty Reading block is hidden', function() {
+    returning();
+    global.window.__quran = { getReadingJourneySummary: function() { return { totalSurahsRead: 0, totalAyahs: 0, avgComprehension: 0 }; } };
+    var html = progressHtml();
+    restore();
+    assert.ok(html.indexOf('Surahs Read') < 0);
+  });
+
+  t('the activity block repeats nothing and shows a readable date', function() {
+    returning();
+    global.loadStreakData = function() { return { streak: 0, lastDate: '2026-6-29' }; };
+    var html = calendarHtml();
+    restore();
+    ['Total Reviews', 'Day Streak', 'Learning Milestones', 'Foundation Lessons'].forEach(function(s) { assert.ok(html.indexOf(s) < 0, 'no repeated ' + s); });
+    assert.ok(html.indexOf('29 Jun 2026') >= 0 && html.indexOf('2026-6-29') < 0, 'readable last-active date');
+  });
+});
 
 // ═══════════════════════════════════════════════════════════════
 // SUMMARY

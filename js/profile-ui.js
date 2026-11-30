@@ -790,6 +790,25 @@ function _pIcon(name, size) {
  *  accounts), so it is hidden. */
 const LOWEST_COMP_HIDE_THRESHOLD = 5;
 
+var _DAY_MS = 86400000;
+
+/** "47 words due now · 12 more this week", or "Nothing due this week". */
+function _dueLine(srsData, now) {
+  // SRS data is keyed by canonical ids; same canonical-with-fallback pattern as getSRSStats
+  var words = (typeof getCanonicalWords === 'function' && getCanonicalWords().length > 0)
+    ? getCanonicalWords() : (typeof ALL_WORDS !== 'undefined' ? ALL_WORDS : []);
+  var dueNow = 0, thisWeek = 0;
+  for (var i = 0; i < words.length; i++) {
+    var e = srsData[words[i].id];
+    if (!e || !e.dueDate) continue;
+    if (e.dueDate <= now) dueNow++;
+    else if (e.dueDate <= now + 7 * _DAY_MS) thisWeek++;
+  }
+  if (!dueNow && !thisWeek) return 'Nothing due this week';
+  var line = dueNow ? dueNow + (dueNow === 1 ? ' word' : ' words') + ' due now' : 'Nothing due now';
+  return thisWeek ? line + ' · ' + thisWeek + ' more this week' : line;
+}
+
 function renderProfileProgress() {
   var container = document.getElementById('profile-progress');
   if (!container) return;
@@ -843,8 +862,11 @@ function renderProfileProgress() {
       // Out of what the whole course covers, so it never reads as a rival Quran figure
       var fCovMax = typeof getFoundationTotalCoveragePercent === 'function' ? getFoundationTotalCoveragePercent() : 0;
       var fCovBar = fCovMax > 0 ? Math.round(Math.min(100, fCovPct / fCovMax * 100)) : fCovPct;
-      var fCovText = fCovMax > 0 ? fCovPct + ' of ' + fCovMax + '%' : fCovPct + '%';
-      h += '<div class="profile-bar-row"><span class="profile-bar-label">Coverage</span><div class="profile-bar-track"><div class="profile-bar-fill profile-fill-green" style="width:' + fCovBar + '%"></div></div><span class="profile-bar-value">' + fCovText + '</span></div>';
+      var fCovText = fCovMax > 0 ? fCovPct + '% of ' + fCovMax + '%' : fCovPct + '%';
+      h += '<div class="profile-bar-row"><span class="profile-bar-label">Quran words</span><div class="profile-bar-track"><div class="profile-bar-fill profile-fill-green" style="width:' + fCovBar + '%"></div></div><span class="profile-bar-value">' + fCovText + '</span></div>';
+      if (fCovMax > 0) {
+        h += '<div class="profile-stage-hint" style="padding:4px 0 0">Words from this course make up ' + fCovPct + '% of the Quran so far. The whole course teaches ' + fCovMax + '%.</div>';
+      }
     }
     h += '</div>';
   }
@@ -869,7 +891,7 @@ function renderProfileProgress() {
   }
   if (lowestList.length >= LOWEST_COMP_HIDE_THRESHOLD) {
     lowestList.sort(function(a, b) { return a.estimatedComprehension - b.estimatedComprehension; });
-    h += '<div class="pui-text-sm pui-muted" style="margin:6px 0 4px">Lowest comprehension:</div>';
+    h += '<div class="profile-stage-hint" style="padding:6px 0 4px">Lowest comprehension:</div>';
     for (var si = 0; si < Math.min(3, lowestList.length); si++) {
       var sc = lowestList[si];
       var sName = typeof getSurahInfo === 'function' && getSurahInfo(sc.surahId) ? getSurahInfo(sc.surahId).name : 'Surah ' + sc.surahId;
@@ -894,12 +916,11 @@ function renderProfileProgress() {
   }
   h += '</div>';
 
-  // Learning stages breakdown — single segmented bar with color legend
+  // Learning stages — Mastered is young + mature, the same count as Words Mastered
   var stageItems = [
-    { label: 'New', val: srsStats.newCount || 0, fillCls: 'profile-fill-neutral', color: 'var(--text-muted)' },
+    { label: 'Not started', val: srsStats.newCount || 0, fillCls: 'profile-fill-neutral', color: 'var(--text-muted)' },
     { label: 'Learning', val: srsStats.learning || 0, fillCls: 'profile-fill-gold-dim', color: 'var(--gold-dim)' },
-    { label: 'Young', val: srsStats.young || 0, fillCls: 'profile-fill-gold-muted', color: 'var(--gold-muted)' },
-    { label: 'Mature', val: srsStats.mature || 0, fillCls: 'profile-fill-gold', color: 'var(--gold)' },
+    { label: 'Mastered', val: (srsStats.young || 0) + (srsStats.mature || 0), fillCls: 'profile-fill-gold', color: 'var(--gold)' },
   ];
   h += '<div class="profile-subsection">';
   h += '<div class="profile-subsection-title">' + uiIcon('chart') + 'Learning Stages</div>';
@@ -928,54 +949,22 @@ function renderProfileProgress() {
   if (window.__quran && typeof window.__quran.getReadingJourneySummary === 'function') {
     readingSummary = window.__quran.getReadingJourneySummary();
   }
-  if (readingSummary) {
+  if (readingSummary && (readingSummary.totalSurahsRead || readingSummary.totalAyahs)) {
     h += '<div class="profile-subsection">';
     h += '<div class="profile-subsection-title">' + uiIcon('book-open') + 'Reading</div>';
     h += '<div class="profile-reading-grid">';
     h += '<div><span class="profile-bar-value">' + readingSummary.totalSurahsRead + '</span><span class="profile-pstat-label">Surahs Read</span></div>';
     h += '<div><span class="profile-bar-value">' + (readingSummary.totalAyahs || 0) + '</span><span class="profile-pstat-label">Ayahs Read</span></div>';
-    h += '<div><span class="profile-bar-value">' + readingSummary.avgComprehension + '%</span><span class="profile-pstat-label">Avg Comp</span></div>';
+    h += '<div><span class="profile-bar-value">' + readingSummary.avgComprehension + '%</span><span class="profile-pstat-label">Avg understanding</span></div>';
     h += '</div></div>';
   }
 
-  // SRS Health — internal SRS stats only become meaningful once there's
-  // review history; gate behind the same 5-review minimum used for the Review
-  // Center's retention stat. Ease is a raw tuning parameter, so it's shown
-  // under a user-facing label with a direction hint.
+  // What is due: one plain line (a cumulative chart reads the same number
+  // at every horizon once words are overdue). Hidden for a new account.
   if ($totalReviews >= $rcMinReviews) {
     h += '<div class="profile-subsection">';
-    h += '<div class="profile-subsection-title">' + uiIcon('heart') + 'SRS Health</div>';
-    h += '<div class="profile-srs-grid">';
-    h += '<div><span class="profile-bar-value ai-c-green">' + (srsStats.avgRetention || 0) + '%</span><span class="profile-pstat-label">Retention</span></div>';
-    h += '<div><span class="profile-bar-value ai-c-blue">' + (srsStats.avgEaseFactor ? srsStats.avgEaseFactor.toFixed(2) : '2.50') + '</span><span class="profile-pstat-label">Review Ease</span><span class="profile-pstat-hint">higher = more stable</span></div>';
-    h += '<div><span class="profile-bar-value" style="color:' + ((srsStats.overdue || 0) > 0 ? 'var(--red)' : 'var(--green)') + '\">' + (srsStats.overdue || 0) + '</span><span class="profile-pstat-label">Overdue</span></div>';
-    h += '<div><span class="profile-bar-value" style="color:' + ((srsStats.leechCount || 0) > 0 ? 'var(--red)' : 'var(--text)') + '\">' + (srsStats.leechCount || 0) + '</span><span class="profile-pstat-label">Leeches</span></div>';
-    h += '</div></div>';
-  }
-
-  // Review Forecast — a row of all-zero timeframes is zero-noise for a fresh
-  // account; gate behind the same 5-review minimum used elsewhere.
-  if ($totalReviews >= $rcMinReviews) {
-    h += '<div class="profile-subsection">';
-    h += '<div class="profile-subsection-title">' + uiIcon('calendar') + 'Review forecast</div>';
-    var intervals = [0, 3, 7, 14, 30];
-    var intervalLabels = ['Today', '3d', '7d', '14d', '30d'];
-    var forecastColors = ['var(--gold)', 'var(--text-muted)', 'var(--text-muted)', 'var(--text-muted)', 'var(--text-muted)'];
-    var forecastFills = ['profile-fill-gold', 'profile-fill-neutral', 'profile-fill-neutral', 'profile-fill-neutral', 'profile-fill-neutral'];
-    // Iterate canonical words (SRS data is keyed by canonical cw_N ids after
-    // loadSRS() migration — raw w_N lookups never match, which zeroed the
-    // forecast). Same canonical-with-fallback pattern as getSRSStats.
-    var forecastWords = (typeof getCanonicalWords === 'function' && getCanonicalWords().length > 0)
-      ? getCanonicalWords() : (typeof ALL_WORDS !== 'undefined' ? ALL_WORDS : []);
-    for (var ii = 0; ii < intervals.length; ii++) {
-      var cutoff = now + intervals[ii] * 86400000;
-      var cnt = 0;
-      for (var wi = 0; wi < forecastWords.length; wi++) {
-        var entry = srsData[forecastWords[wi].id];
-        if (entry && entry.dueDate && entry.dueDate <= cutoff) cnt++;
-      }
-      h += '<div class="profile-bar-row"><span class="profile-forecast-dot" style="background:' + forecastColors[ii] + '"></span><span class="profile-bar-label" style="font-size:11px">' + intervalLabels[ii] + '</span><div class="profile-bar-track"><div class="profile-bar-fill ' + forecastFills[ii] + '" style="width:' + Math.min(100, Math.round((cnt / Math.max(1, forecastWords.length)) * 100)) + '%"></div></div><span class="profile-bar-value" style="font-size:11px">' + cnt + '</span></div>';
-    }
+    h += '<div class="profile-subsection-title">' + uiIcon('calendar') + 'Coming up</div>';
+    h += '<div class="profile-due-line">' + _dueLine(srsData, now) + '</div>';
     h += '</div>';
   }
 
@@ -1203,46 +1192,15 @@ function renderProfileCalendar() {
 
   var srsStats = (window.__srs && window.__srs.getStats) ? window.__srs.getStats() : {};
   var streakData = typeof loadStreakData === 'function' ? loadStreakData() : { streak: 0 };
-  var readingJourney = null;
-  if (window.__quran && typeof window.__quran.getJourney === 'function') {
-    readingJourney = window.__quran.getReadingJourneySummary();
-  }
 
   var h = '';
 
-  // Compact activity stats
+  // Only what the grid above doesn't already show (reviews, streak, lessons, surahs)
+  var lastActive = streakData.lastDate && typeof formatShortDate === 'function' ? formatShortDate(streakData.lastDate) : '';
   h += '<div class="profile-calendar-stats">';
-  h += '<div class="profile-cal-stat"><span class="profile-bar-value">' + (srsStats.totalReviews || 0) + '</span><span class="profile-pstat-label">Total Reviews</span></div>';
-  h += '<div class="profile-cal-stat"><span class="profile-bar-value">' + (srsStats.reviewsToday || 0) + '</span><span class="profile-pstat-label">Today</span></div>';
-  h += '<div class="profile-cal-stat"><span class="profile-bar-value">' + streakData.streak + '</span><span class="profile-pstat-label">Day Streak</span></div>';
-  h += '<div class="profile-cal-stat"><span class="profile-bar-value">' + (streakData.lastDate || '—') + '</span><span class="profile-pstat-label">Last Active</span></div>';
+  h += '<div class="profile-cal-stat"><span class="profile-bar-value">' + (srsStats.reviewsToday || 0) + '</span><span class="profile-pstat-label">Reviews today</span></div>';
+  h += '<div class="profile-cal-stat"><span class="profile-bar-value">' + (lastActive || '—') + '</span><span class="profile-pstat-label">Last active</span></div>';
   h += '</div>';
-
-  // Reading activity
-  if (readingJourney) {
-    var surahCount = readingJourney.surahs ? Object.keys(readingJourney.surahs).length : 0;
-    h += '<div class="profile-subsection">';
-    h += '<div class="profile-subsection-title">' + uiIcon('book-open') + 'Reading Activity</div>';
-    h += '<div class="profile-insight-grid">';
-    h += '<div><span class="profile-bar-value">' + surahCount + '</span><span class="profile-pstat-label">Surahs Read</span></div>';
-    h += '<div><span class="profile-bar-value">' + (readingJourney.totalAyahsRead || 0) + '</span><span class="profile-pstat-label">Ayahs Read</span></div>';
-    h += '<div><span class="profile-bar-value">' + (readingJourney.openings || 0) + '</span><span class="profile-pstat-label">Sessions</span></div>';
-    h += '<div><span class="profile-bar-value">' + (readingJourney.readingStreak || 0) + '</span><span class="profile-pstat-label">Reading Streak</span></div>';
-    h += '</div></div>';
-  }
-
-  // Learning milestones summary
-  var fTotal = typeof getFoundationLessonCount === 'function' ? getFoundationLessonCount() : 0;
-  var fCompleted = typeof getCompletedFoundationLessonCount === 'function' ? getCompletedFoundationLessonCount() : 0;
-  var surahIds = typeof getSurahsWithVocabulary === 'function' ? getSurahsWithVocabulary() : [];
-  var sCompleted = typeof getCompletedSurahCount === 'function' ? getCompletedSurahCount() : 0;
-
-  h += '<div class="profile-subsection">';
-  h += '<div class="profile-subsection-title">' + uiIcon('target') + 'Learning Milestones</div>';
-  h += '<div style="display:flex;flex-direction:column;gap:6px">';
-  h += '<div class="pui-milestone"><span>Foundation Lessons</span><span class="ai-c-gold">' + fCompleted + '/' + fTotal + '</span></div>';
-  h += '<div class="pui-milestone"><span>Surahs Studied</span><span class="ai-c-gold">' + sCompleted + '/' + surahIds.length + '</span></div>';
-  h += '</div></div>';
 
   container.innerHTML = h;
 }
