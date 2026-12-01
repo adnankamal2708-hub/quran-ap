@@ -19,6 +19,11 @@ var QURAN_SCROLL_TALL_SHARE = 0.6;
 /** @param {Element} el - a verse card */
 function scrollVerseIntoView(el) {
   if (!el || !el.scrollIntoView) return;
+  // Mark the verse that was opened (a saved verse, Continue reading), so the
+  // eye finds it among the verses around it (.is-opened in styles.css).
+  var marked = document.querySelectorAll('.quran-ayah.is-opened');
+  for (var i = 0; i < marked.length; i++) marked[i].classList.remove('is-opened');
+  el.classList.add('is-opened');
   var frames = 0;
   var stopped = false;
   var events = ['touchstart', 'wheel', 'keydown'];

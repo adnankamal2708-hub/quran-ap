@@ -9824,7 +9824,17 @@ body::before {
 .saved-verse-item svg { color: var(--gold-light); fill: currentColor; flex-shrink: 0; }
 .saved-verse-item > span:first-of-type { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .saved-verse-ref { color: var(--text-muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.saved-verse-row { display: flex; align-items: center; gap: 8px; }
+.saved-verse-remove { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; padding: 0; border: 1px solid var(--border); border-radius: 10px; background: none; color: var(--text-muted); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .saved-verse-remove:hover { color: var(--text); border-color: var(--gold-dim); } }
+.saved-verse-remove:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.saved-verses-more { margin-top: 6px; }
+.saved-verses-more > summary { display: flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: var(--text-sm); color: var(--gold); cursor: pointer; }
+.saved-verses-more > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.saved-verses-more[open] > summary { margin-bottom: 6px; }
 .quran-ayah.is-reciting { border-color: var(--gold-dim); }
+/* The verse just opened from Saved verses or Continue reading (js/ui/quran-scroll.js) */
+.quran-ayah.is-opened { border-color: var(--gold-dim); box-shadow: inset 3px 0 0 var(--gold); }
 .quran-verses .quran-ayah { cursor: pointer; -webkit-tap-highlight-color: transparent; } /* a tap plays the surah from this verse; no flash over the whole card */
 .quran-ayah.is-reciting .quran-ayah-play { color: var(--gold-light); border-color: var(--gold-dim); }
 /* The word Al-Husary is saying (js/ui/quran-follow-along.js). No transition:

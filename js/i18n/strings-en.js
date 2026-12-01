@@ -497,6 +497,9 @@ var STRINGS = {
     'saved.title': 'Saved verses',
     'saved.item': '{surah}, verse {n}',
     'saved.surah': 'Surah {n}',
+    'saved.more': 'Show {n} more',
+    'saved.remove': 'Remove {surah}, verse {n} from saved',
+    'saved.removed': '{ref} removed from saved.',
 
     // ── Practice tab ──
     'practice.due': 'Due today',

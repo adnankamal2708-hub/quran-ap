@@ -148,6 +148,39 @@ test('the list is newest first and names the surah', function () {
   assert.ok(html.indexOf('saved.surah') > 0, 'a surah not loaded yet still gets a name');
 });
 
+test('the list shows the newest 3; the rest fold under "Show N more"', function () {
+  ['1:1', '1:2', '1:3', '1:4', '1:5'].forEach(function (k) { toggleSavedVerse(k); });
+  var html = savedVersesListHtml();
+  var fold = html.indexOf('<details');
+  assert.ok(fold > 0, 'a fold');
+  assert.ok(html.indexOf('saved.more {&quot;n&quot;:2}') > fold, 'it says how many are folded');
+  ['1:5', '1:4', '1:3'].forEach(function (k) { assert.ok(html.indexOf('data-verse-key="' + k + '"') < fold, k + ' shown'); });
+  ['1:2', '1:1'].forEach(function (k) { assert.ok(html.indexOf('data-verse-key="' + k + '"') > fold, k + ' folded'); });
+  assert.ok(html.indexOf('<details class="saved-verses-more">') > 0, 'closed by default');
+  assert.ok(savedVersesListHtml(true).indexOf('<details class="saved-verses-more" open>') > 0, 'kept open on redraw');
+});
+
+test('three or fewer: no fold', function () {
+  ['1:1', '1:2', '1:3'].forEach(function (k) { toggleSavedVerse(k); });
+  assert.strictEqual(savedVersesListHtml().indexOf('<details'), -1);
+});
+
+test('each saved verse has its own Remove button', function () {
+  toggleSavedVerse('2:255');
+  var html = savedVersesListHtml();
+  assert.ok(/class="saved-verse-remove" data-verse-key="2:255" aria-label="saved\.remove/.test(html), html);
+});
+
+test('Remove unsaves the verse, and a second tap never saves it again', function () {
+  toasts = [];
+  toggleSavedVerse('2:255');
+  removeSavedVerse('2:255');
+  assert.strictEqual(isVerseSaved('2:255'), false);
+  removeSavedVerse('2:255');
+  assert.strictEqual(isVerseSaved('2:255'), false, 'still unsaved');
+  assert.strictEqual(toasts.length, 1, 'one message');
+});
+
 test('a tap on a saved verse opens the reader at it', function () {
   var opened = [];
   global.openSurahForReading = function (id) { opened.push(id); };
@@ -155,6 +188,32 @@ test('a tap on a saved verse opens the reader at it', function () {
   openSavedVerse('2:255');
   assert.deepStrictEqual(opened, [2]);
   assert.strictEqual(_quranScrollVerse, '2:255');
+});
+
+test('the verse a saved item opens is marked, and only that one', function () {
+  function FakeVerse() {
+    var set = {};
+    this.classList = {
+      add: function (c) { set[c] = true; }, remove: function (c) { delete set[c]; },
+      contains: function (c) { return !!set[c]; },
+    };
+    this.scrollIntoView = function () {};
+    this.getBoundingClientRect = function () { return { top: 0 }; };
+    this.offsetHeight = 100;
+    this.isConnected = true;
+  }
+  global.innerHeight = 800;
+  global.addEventListener = function () {};
+  global.removeEventListener = function () {};
+  global.requestAnimationFrame = function () {};
+  load('js/ui/quran-scroll.js');
+  var before = new FakeVerse();
+  before.classList.add('is-opened');
+  buttons = [before]; // what document.querySelectorAll returns here
+  var target = new FakeVerse();
+  scrollVerseIntoView(target);
+  assert.ok(target.classList.contains('is-opened'), 'the opened verse is marked');
+  assert.ok(!before.classList.contains('is-opened'), 'an earlier mark is cleared');
 });
 
 Date.now = realNow;
