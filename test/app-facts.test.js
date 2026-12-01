@@ -36,11 +36,11 @@ function released(ids) { global.isTrackReleased = function (id) { return ids.ind
 
 console.log('\n📋 App facts');
 
-t('counts come from the word data: 1,314 words, 620 root families, 100 Foundation words', function () {
+t('counts come from the word data: 1,314 words, 612 root families, 100 Foundation words', function () {
   released(['words']);
   var f = getAppFacts();
   assert.strictEqual(f.wordCount, '1,314');
-  assert.strictEqual(f.rootCount, '620');
+  assert.strictEqual(f.rootCount, '612');
   assert.strictEqual(f.foundationWords, '100');
 });
 

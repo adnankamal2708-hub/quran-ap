@@ -28,9 +28,9 @@ function withTracks(tracks) { return Object.assign({}, FACTS, { tracks: tracks }
 
 console.log('\n📋 Landing page facts');
 
-t('the facts come from the app data (1,314 words, 620 roots, 100 Foundation words)', function () {
+t('the facts come from the app data (1,314 words, 612 roots, 100 Foundation words)', function () {
   assert.strictEqual(FACTS.wordCount, '1,314');
-  assert.strictEqual(FACTS.rootCount, '620');
+  assert.strictEqual(FACTS.rootCount, '612');
   assert.strictEqual(FACTS.foundationWords, '100');
 });
 
