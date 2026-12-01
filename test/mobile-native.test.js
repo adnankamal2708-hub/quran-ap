@@ -107,6 +107,13 @@ test('small controls found at 375px get a finger-sized target on touch screens',
   });
 });
 
+test('the header fits 320px at the largest text size', function () {
+  // The two words of the bismillah stacked when squeezed, and Beta spilled over the Aa button.
+  assert.ok(/white-space:\s*nowrap/.test(rule(/\n\.bismillah\s*/) || ''), 'the bismillah stays on one line');
+  var narrow = /@media \(max-width: 360px\)\s*\{[^@]*?\.beta-badge\s*\{[^}]*display:\s*none\s*!important/.test(css);
+  assert.ok(narrow, 'Beta is hidden at 360px and narrower (its inline display needs !important)');
+});
+
 test('the smallest text is 12px on touch screens, not 11px', function () {
   var coarse = '';
   var re = /@media \(pointer: coarse\)\s*\{([\s\S]*?)\n\}/g;

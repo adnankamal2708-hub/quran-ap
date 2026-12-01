@@ -262,6 +262,7 @@ body::before {
   color: var(--gold-muted);
   opacity: 0.7;
   letter-spacing: 0.02em;
+  white-space: nowrap; /* squeezed, its two words stacked */
 }
 
 .app-brand-emblem {
@@ -1961,6 +1962,12 @@ body::before {
   cursor: help;
   line-height: 1.4;
   white-space: nowrap;
+}
+/* At 320px with the largest text the header ran out of room and Beta spilled
+   over the Aa button. Its details are a hover tooltip, so a phone loses nothing.
+   !important beats the inline display set by populateBetaBadge (surah-org.js). */
+@media (max-width: 360px) {
+  .beta-badge { display: none !important; }
 }
 
 /* ── Quran Reader: Uncovered Surah States ───────────────── */
