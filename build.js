@@ -475,6 +475,15 @@ async function build() {
             JSON.stringify(timing.ayahs[ti]) + ';\n');
         }
         console.log('     ' + timing.ayahs.length + ' recitation timing files written');
+        // 4b-i5. Word by word facts, one file per surah, loaded when a verse is
+        // opened word by word (js/ui/word-by-word-ui.js)
+        var wbwBox = { window: {} };
+        require('vm').runInNewContext(readFile('js/quran/word-by-word-data.js'), wbwBox);
+        for (var wi = 1; wi <= 114; wi++) {
+          writeFile('js/quran/wbw/wbw-' + wi + '.min.js',
+            '(window.__WORD_BY_WORD=window.__WORD_BY_WORD||{})[' + wi + ']=' + JSON.stringify(wbwBox.window.__WORD_BY_WORD[wi]) + ';\n');
+        }
+        console.log('     114 word by word files written');
 
         // 4b-ii. Write per-surah files (surah-1.min.js through surah-114.min.js)
         var totalRawSize = 0;

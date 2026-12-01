@@ -63,6 +63,8 @@ var TESTS = [
   "saved-verses.test.js",
   "daily-ayah.test.js",
   "daily-ayah-ui.test.js",
+  "word-by-word-data.test.js",
+  "word-by-word.test.js",
   "auth-ui.test.js",
   "auth-service.test.js",
   "landing-gate.test.js",

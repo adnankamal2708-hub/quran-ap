@@ -77,6 +77,10 @@ function _switchViewCore(viewName, options) {
     if (typeof renderDailyAyah === 'function') renderDailyAyah();
     else if (window.__diag) window.__diag.warn('App', 'switchView', 'renderDailyAyah() not found');
   }
+  if (viewName === 'word-by-word') {
+    if (typeof renderWordByWord === 'function') renderWordByWord();
+    else if (window.__diag) window.__diag.warn('App', 'switchView', 'renderWordByWord() not found');
+  }
   if (viewName === 'quran-map') {
     if (typeof renderQuranMap === 'function') renderQuranMap();
     else if (window.__diag) window.__diag.warn('App', 'switchView', 'renderQuranMap() not found');
@@ -213,6 +217,7 @@ function _updateActiveTab(viewName, navContext) {
     test: 'tab-practice',
     quran: 'tab-quran',
     'quran-map': 'tab-quran',
+    'word-by-word': 'tab-quran',
     profile: 'tab-profile',
   };
   

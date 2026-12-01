@@ -533,6 +533,8 @@ function renderAyahs() {
     html += '<div class="quran-ayah-actions">';
     html += '<button type="button" class="quran-ayah-save" data-verse="' + verseNum + '"></button>';
     html += '<button type="button" class="quran-ayah-play" data-verse="' + verseNum + '"></button>';
+    // Word by word for this verse (js/ui/word-by-word-ui.js)
+    if (typeof wordByWordButtonHtml === 'function') html += wordByWordButtonHtml(_quranSurahId, verseNum);
     html += '</div></div>';
 
     // Arabic verse (immutable Quran text with vocabulary highlighting)
@@ -606,6 +608,8 @@ function renderAyahs() {
     if (play) { toggleVerseRecitation(parseInt(play.getAttribute('data-verse'), 10)); return; }
     var save = e.target && e.target.closest ? e.target.closest('.quran-ayah-save') : null;
     if (save) { toggleVerseSave(parseInt(save.getAttribute('data-verse'), 10)); return; }
+    var wbw = e.target && e.target.closest ? e.target.closest('.quran-ayah-wbw') : null;
+    if (wbw) { openWordByWord(_quranSurahId, parseInt(wbw.getAttribute('data-verse'), 10)); return; }
     var el = e.target && e.target.closest ? e.target.closest('.quran-ayah-arabic [data-n]') : null;
     if (el) { _openQuranWord(el); return; }
     // Anywhere else on a verse: recite the surah from it (not while selecting text)

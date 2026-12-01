@@ -9799,9 +9799,10 @@ body::before {
 .reader-option-select:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 /* Save and play, side by side in the verse header (js/ui/saved-verses-ui.js) */
 .quran-ayah-actions { display: flex; gap: 8px; }
-.quran-ayah-save, .quran-ayah-play { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: none; color: var(--text-muted); cursor: pointer; }
-@media (hover: hover) and (pointer: fine) { .quran-ayah-save:hover, .quran-ayah-play:hover { color: var(--text); border-color: var(--gold-dim); } }
-.quran-ayah-save:focus-visible, .quran-ayah-play:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.quran-ayah-save, .quran-ayah-play, .quran-ayah-wbw { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: none; color: var(--text-muted); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .quran-ayah-save:hover, .quran-ayah-play:hover, .quran-ayah-wbw:hover { color: var(--text); border-color: var(--gold-dim); } }
+.quran-ayah-save:focus-visible, .quran-ayah-play:focus-visible, .quran-ayah-wbw:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.quran-ayah-wbw.is-done { color: var(--gold-light); border-color: var(--gold-dim); }
 .quran-ayah-save[aria-pressed="true"] { color: var(--gold-light); border-color: var(--gold-dim); }
 .quran-ayah-save[aria-pressed="true"] svg { fill: currentColor; }
 /* Saved verses, above the surah list */
@@ -9825,6 +9826,49 @@ body::before {
   border-radius: 4px;
   transition: none;
 }
+
+/* ── Word by word (js/ui/word-by-word-steps.js) ──
+   One word per screen. No transitions: each tap redraws the screen at once.
+   pan-y leaves sideways swipes to the view (next / previous word). */
+#view-word-by-word { touch-action: pan-y; }
+.wbw .root-head { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); }
+.wbw-ref { font-size: var(--text-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.wbw-strip { display: flex; gap: var(--spacing-sm); overflow-x: auto; padding-bottom: var(--spacing-sm); overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+.wbw-chip { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: none; color: var(--text-muted); font: inherit; cursor: pointer; touch-action: manipulation; }
+.wbw-chip.is-on { border-color: var(--gold); color: var(--text); }
+.wbw-chip-ar { font-family: var(--arabic); font-size: 1.25rem; line-height: 1.6; }
+.wbw-chip-en { max-width: 8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-xs); }
+.wbw-body { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); padding-top: var(--spacing-sm); text-align: center; min-width: 0; }
+.wbw-body p { margin: 0; }
+.wbw-progress, .wbw-score, .wbw-translation { font-size: var(--text-sm); color: var(--text-muted); }
+.wbw-translation { max-width: 36rem; line-height: 1.7; overflow-wrap: anywhere; }
+.wbw-word { margin: 0; font-family: var(--arabic); font-size: 3rem; font-weight: normal; line-height: 1.6; color: var(--text); }
+.wbw-word:focus, .wbw-ayah-title:focus { outline: none; }
+.wbw-meaning { font-size: var(--text-lg); color: var(--text); overflow-wrap: anywhere; }
+.wbw-facts { width: 100%; max-width: 28rem; margin: 0; border: 1px solid var(--border); border-radius: 12px; text-align: start; }
+.wbw-fact { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; }
+.wbw-fact + .wbw-fact { border-top: 1px solid var(--border); }
+.wbw-fact dt { font-size: var(--text-sm); color: var(--text-muted); }
+.wbw-fact dd { margin: 0; min-width: 0; line-height: 1.6; overflow-wrap: anywhere; }
+.wbw-root { display: block; width: fit-content; margin-bottom: 4px; font-family: var(--arabic); font-size: var(--text-lg); }
+.wbw-known { color: var(--gold-light); }
+.wbw-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-md); }
+.wbw-actions .btn, .wbw-play { min-height: 44px; }
+.wbw-play { display: inline-flex; align-items: center; gap: 6px; }
+.wbw-report { min-height: 44px; padding: 0 8px; border: none; background: none; font: inherit; font-size: var(--text-sm); color: var(--text-muted); text-decoration: underline; cursor: pointer; }
+.wbw-nav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); width: 100%; max-width: 28rem; margin-top: var(--spacing-sm); }
+.wbw-nav .btn { min-height: 48px; white-space: normal; }
+.wbw-ayah-title { margin: 0; font-family: var(--serif); font-size: var(--text-lg); color: var(--text); }
+.wbw-ayah { font-family: var(--arabic); font-size: 2rem; line-height: 2.4; color: var(--text); }
+.wbw-tok { min-height: 44px; padding: 0 6px; border: none; border-radius: 8px; background: none; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+.wbw-tok.is-known { color: var(--gold-light); }
+.wbw-tapped { min-height: 1.5em; color: var(--text); }
+@media (hover: hover) and (pointer: fine) {
+  .wbw-chip:hover { color: var(--text); border-color: var(--gold-dim); }
+  .wbw-tok:hover { background: var(--surface-hover, rgba(127, 127, 127, 0.08)); }
+  .wbw-report:hover { color: var(--text); }
+}
+.wbw-chip:focus-visible, .wbw-tok:focus-visible, .wbw-report:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 /* ── My path check-in (js/ui/my-path-card.js) ──
    Four answers in an even grid: one row on wide screens, two by two on a

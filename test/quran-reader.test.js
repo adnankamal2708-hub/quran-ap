@@ -77,7 +77,9 @@ var harnessSrc = [
   '  _quranAyahGroups = __built.ayahGroups;',
   '  _quranVerseKeys = __built.verseKeys;',
   '  _quranSurahId = 2;',
+  '  var wordByWordButtonHtml = function (s, v) { return "<button class=\\"quran-ayah-wbw\\" data-verse=\\"" + v + "\\"></button>"; };',
   '  renderAyahs();',
+  '  __result.verseCount = _quranVerseKeys.length;',
   '  __result.html = __container._html;',
   '  __result.ayah2 = __built.ayahGroups["2:2"] ? __built.ayahGroups["2:2"].ayahA : "";',
   '  __result.normKitab = _normArabicForMatch("\u0671\u0644\u0652\u0643\u0650\u062A\u064E\u0670\u0628\u064F");',
@@ -194,6 +196,24 @@ ts('R2 — Reader displays ORIGINAL corpus text, never dictionary substitutions'
     // not replaced by any dictionary form.
     assert.ok(html.indexOf('\u0671\u0644\u06E1\u0643\u0650\u062A\u064E\u0670\u0628\u064F') >= 0,
       'rendered HTML contains the corpus token ٱلۡكِتَٰبُ verbatim');
+  });
+});
+
+ts('R5 — Every verse has a Word by word button', function () {
+  t('one button per verse, each naming its verse', function () {
+    if (!readerResult) { console.log('     (sandbox unavailable — skipping)'); return; }
+    var buttons = readerResult.html.match(/class="quran-ayah-wbw" data-verse="\d+"/g) || [];
+    assert.strictEqual(readerResult.verseCount, 286);
+    assert.strictEqual(buttons.length, 286);
+    assert.ok(buttons[0].indexOf('data-verse="1"') >= 0 && buttons[285].indexOf('data-verse="286"') >= 0);
+  });
+  t('tapping it opens that verse word by word', function () {
+    if (!readerResult) { console.log('     (sandbox unavailable — skipping)'); return; }
+    var opened = [];
+    global.openWordByWord = function (s, v) { opened.push([s, v]); };
+    var btn = { getAttribute: function () { return '7'; } };
+    global.__container.onclick({ target: { closest: function (sel) { return sel === '.quran-ayah-wbw' ? btn : null; } } });
+    assert.deepStrictEqual(opened, [[2, 7]]);
   });
 });
 

@@ -38,7 +38,11 @@ function loadInputs() {
   return { quranText: quranText, words: words, meanings: meanings.bySurah };
 }
 
-function buildAyahReadability(quranText, words, meaningsBySurah) {
+/**
+ * entry(token, meaning) for one word of an ayah: N, "+N" or null (see top).
+ * Shared with scripts/build-word-by-word.js, which tags every ayah.
+ */
+function buildEntryMatcher(quranText, words) {
   var forms = occ.buildFormKeys(quranText, words);
   var idsByKey = {};
   words.forEach(function (w) {
@@ -60,14 +64,18 @@ function buildAyahReadability(quranText, words, meaningsBySurah) {
     return list.length === 1 ? Number(list[0]) : null;
   }
 
-  function entry(token, meaning) {
+  return function entry(token, meaning) {
     if (/\s/.test(token)) return null;
     var id = wordId(token);
     if (id !== null) return id;
     if (!AND_SO.test(token) || !AND_SO_MEANING.test(meaning || '')) return null;
     id = wordId(token.slice(2));
     return id === null ? null : '+' + id;
-  }
+  };
+}
+
+function buildAyahReadability(quranText, words, meaningsBySurah) {
+  var entry = buildEntryMatcher(quranText, words);
 
   var index = {};
   for (var s = 1; s <= 114; s++) {
@@ -108,5 +116,6 @@ if (require.main === module) main();
 module.exports = {
   loadInputs: loadInputs,
   buildAyahReadability: buildAyahReadability,
+  buildEntryMatcher: buildEntryMatcher,
   generateFile: generateFile,
 };
