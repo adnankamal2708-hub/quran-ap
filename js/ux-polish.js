@@ -723,7 +723,9 @@ function releaseOnboardingFocus() {
 var _tooltips = {
   'quran-mode': {
     view: 'quran',
-    selector: '#view-quran',
+    // The verses, not the whole Quran screen: on the surah list the tip sat
+    // over Saved verses. Hidden until a surah opens, so the tip waits for it.
+    selector: '#quran-verses',
     icon: 'book-open',
     title: 'Reading the Quran',
     message: 'Tap any word to see what it means. Words you have learned turn gold.',

@@ -530,9 +530,13 @@ suite('Contextual Tooltips Timing', function() {
     clearStorage();
     global.window.innerWidth = 390;
     var view = document.createElement('section');
-    view.id = 'view-quran';
+    view.id = 'quran-verses';
     document.body.appendChild(view);
   }
+
+  test('the reading tip waits for the verses (on the surah list it covered Saved verses)', function() {
+    assert.strictEqual(_tooltips['quran-mode'].selector, '#quran-verses');
+  });
   function tooltipCount() {
     return _bodyChildren.filter(function(el) {
       return el._className && el._className.indexOf('ux-tooltip') >= 0;
