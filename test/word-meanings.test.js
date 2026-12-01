@@ -133,7 +133,8 @@ ts('W3 — the reader shows every meaning', function () {
   var html = '';
   try {
     vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'js/services/audio.js'), 'utf8')); // word numbering
-    html = vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'js/ui/quran.js'), 'utf8') + '\n' + harness);
+    html = vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'js/ui/quran.js'), 'utf8') + '\n' +
+      fs.readFileSync(path.join(ROOT, 'js/ui/quran-ayahs.js'), 'utf8') + '\n' + harness); // renderAyahs
   } catch (e) { console.log('  ⚠ sandbox: ' + e.message); }
 
   function ayah(key) {

@@ -52,7 +52,8 @@ function ts(name, fn) { console.log('\n\uD83D\uDCCB ' + name); fn(); }
 var quranDataSrc = fs.readFileSync(path.join(ROOT, 'js/quran/quran-data.js'), 'utf8');
 var occIndexSrc = fs.readFileSync(path.join(ROOT, 'js/data/occurrence-index.js'), 'utf8');
 var audioSrc = fs.readFileSync(path.join(ROOT, 'js/services/audio.js'), 'utf8'); // word numbering
-var quranJsSrc = fs.readFileSync(path.join(ROOT, 'js/ui/quran.js'), 'utf8');
+var quranJsSrc = fs.readFileSync(path.join(ROOT, 'js/ui/quran.js'), 'utf8') + '\n' +
+  fs.readFileSync(path.join(ROOT, 'js/ui/quran-ayahs.js'), 'utf8'); // renderAyahs
 
 // Harness runs INSIDE the same script scope as quran.js, so it can set
 // _quranAyahGroups / _quranVerseKeys / _quranSurahId and call renderAyahs().

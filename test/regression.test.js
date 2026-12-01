@@ -834,7 +834,7 @@ suite('View Switch Scroll Protection', function() {
   test('surah list click handlers read each row\'s own coverage', function() {
     // isCovered was the loop's function-scoped var, so every row's handler
     // saw the LAST surah's coverage.
-    var src = fs.readFileSync(path.join(__dirname, '..', 'js', 'ui', 'quran.js'), 'utf8');
+    var src = fs.readFileSync(path.join(__dirname, '..', 'js', 'ui', 'quran-surah-list.js'), 'utf8');
     var wiring = src.slice(src.indexOf('// Wire surah clicks'), src.indexOf('// Wire surah clicks') + 900);
     assert.ok(/var isCovered = !el\.classList\.contains\('quran-surah-uncovered'\)/.test(wiring),
       'coverage is read from the clicked row');

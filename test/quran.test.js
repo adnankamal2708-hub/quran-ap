@@ -959,24 +959,22 @@ suite('Quran Back Button Navigation', function() {
 
   test('renderQuran source contains wireQuranEvents call', function() {
     // Verify the source file has the call
-    var quranPath = path.join(__dirname, '..', 'js', 'ui', 'quran.js');
-    if (!fs.existsSync(quranPath)) return;
+    var quranPath = path.join(__dirname, '..', 'js', 'ui', 'quran-view.js');
     var code = fs.readFileSync(quranPath, 'utf8');
     // renderQuran must call wireQuranEvents at the end
     var renderQuranEnd = code.indexOf('function renderQuran()');
-    if (renderQuranEnd === -1) return;
+    assert.ok(renderQuranEnd >= 0, 'renderQuran() is defined in quran-view.js');
     // Find the closing brace of renderQuran
     var codeAfterRender = code.substring(renderQuranEnd);
     var hasWireCall = codeAfterRender.includes('wireQuranEvents()');
     assert.ok(hasWireCall, 'renderQuran() calls wireQuranEvents()');
   });
 
-  test('goBackToSurahList is defined in quran.js', function() {
-    var quranPath = path.join(__dirname, '..', 'js', 'ui', 'quran.js');
-    if (!fs.existsSync(quranPath)) return;
+  test('goBackToSurahList is defined in quran-view.js', function() {
+    var quranPath = path.join(__dirname, '..', 'js', 'ui', 'quran-view.js');
     var code = fs.readFileSync(quranPath, 'utf8');
     var hasFunction = code.includes('function goBackToSurahList()');
-    assert.ok(hasFunction, 'goBackToSurahList function is defined in quran.js');
+    assert.ok(hasFunction, 'goBackToSurahList function is defined in quran-view.js');
   });
 
   test('Back button DOM element exists in index.html', function() {
@@ -998,11 +996,11 @@ suite('Quran Back Button Navigation', function() {
   });
 
   test('wireQuranEvents is not orphaned (called from renderQuran)', function() {
-    var quranPath = path.join(__dirname, '..', 'js', 'ui', 'quran.js');
-    if (!fs.existsSync(quranPath)) return;
+    var quranPath = path.join(__dirname, '..', 'js', 'ui', 'quran-view.js');
     var code = fs.readFileSync(quranPath, 'utf8');
     // Count calls vs definitions
     var definitions = (code.match(/function wireQuranEvents/g) || []).length;
+    assert.strictEqual(definitions, 1, 'wireQuranEvents is defined in quran-view.js');
     var calls = (code.match(/wireQuranEvents\(\)/g) || []).length;
     // Should have at least as many calls as definitions
     assert.ok(calls >= definitions,
