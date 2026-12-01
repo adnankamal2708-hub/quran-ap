@@ -126,6 +126,25 @@ test('changing Repeat while a verse plays applies when it ends', function () {
   assert.deepStrictEqual(plays, ['1:1@1', '112:1@1', '112:1@1', '112:2@1', '112:2@1']);
 });
 
+test('Repeat 3 shows which recitation of the verse is playing', function () {
+  plays = [];
+  var realT = global.t;
+  global.t = function (k, v) { return k + (v ? ' ' + JSON.stringify(v) : ''); };
+  global._quranSurahId = 112;
+  setQuranPlayerOption('repeat', 3);
+  toggleVerseRecitation(2);
+  assert.strictEqual(quranRepeatProgressText(), 'reader.repeatProgress {"verse":2,"n":1,"of":3}');
+  end();
+  assert.strictEqual(quranRepeatProgressText(), 'reader.repeatProgress {"verse":2,"n":2,"of":3}');
+  endAll();
+  assert.strictEqual(quranRepeatProgressText(), '', 'nothing once it ends');
+  setQuranPlayerOption('repeat', 1);
+  toggleVerseRecitation(2);
+  assert.strictEqual(quranRepeatProgressText(), '', 'nothing to count with Repeat 1');
+  endAll();
+  global.t = realT;
+});
+
 console.log('\n📋 Tap a verse');
 
 test('tapping verse 3 plays on from it, with no basmala', function () {

@@ -487,6 +487,7 @@ var STRINGS = {
     'reader.rateValue': '{n}×',
     'reader.repeat': 'Repeat',
     'reader.repeatValue': '{n}×',
+    'reader.repeatProgress': 'Verse {verse}: {n} of {of}',
     'reader.audioFailed': 'The recitation could not play. It needs an internet connection the first time.',
     'reader.saveVerse': 'Save verse {n}',
     'reader.unsaveVerse': 'Remove verse {n} from saved',

@@ -38,9 +38,21 @@ function _quranPlayIcon(playing) {
   return uiIcon('play', true);
 }
 
+/** "Verse 2: 1 of 3" while Repeat is above 1 and a verse plays; else ''. */
+function quranRepeatProgressText() {
+  var rec = _quranRecitation;
+  if (!rec || !rec.played) return '';
+  var repeat = quranPlayerOptions().repeat;
+  if (repeat < 2) return '';
+  // Repeat lowered mid-verse: the verse ends after this play.
+  return t('reader.repeatProgress', { verse: rec.verse, n: rec.played, of: Math.max(repeat, rec.played) });
+}
+
 /** Draw the buttons and highlight to match what is playing. */
 function syncQuranPlayer() {
   var rec = _quranRecitation;
+  var progress = document.getElementById('reader-repeat-progress');
+  if (progress) progress.textContent = quranRepeatProgressText();
   var listen = document.getElementById('reader-listen');
   if (listen) {
     var whole = !!rec && rec.mode === 'surah';
@@ -129,6 +141,7 @@ function _quranRecite(verses, mode) {
   function playVerse(index, played) {
     if (_quranRecitation !== rec) return;
     var verse = verses[index];
+    rec.played = played;
     _quranReciting(verse, mode === 'surah' && played === 1);
     startFollowAlong(surah, verse);
     _quranPlay(rec, verseAudioUrl(surah, verse), function () {

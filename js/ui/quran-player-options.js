@@ -37,6 +37,7 @@ function setQuranPlayerOption(name, value) {
   try { localStorage.setItem(QURAN_PLAYER_OPTIONS_KEY, JSON.stringify(opts)); } catch (e) { /* non-critical */ }
   var reciting = typeof _quranRecitation !== 'undefined' && _quranRecitation;
   if (name === 'rate' && reciting && typeof setCurrentAudioRate === 'function') setCurrentAudioRate(value);
+  if (name === 'repeat' && reciting && typeof syncQuranPlayer === 'function') syncQuranPlayer(); // its "1 of 3"
 }
 
 function _quranOptionSelect(id, name, values, current) {
@@ -55,7 +56,9 @@ function wireQuranPlayerOptions() {
   if (!row) return;
   var opts = quranPlayerOptions();
   row.innerHTML = _quranOptionSelect('reader-rate', 'rate', QURAN_RATES, opts.rate) +
-    _quranOptionSelect('reader-repeat', 'repeat', QURAN_REPEATS, opts.repeat);
+    _quranOptionSelect('reader-repeat', 'repeat', QURAN_REPEATS, opts.repeat) +
+    // "Verse 2: 1 of 3", filled by syncQuranPlayer() (js/ui/quran-player.js)
+    '<span class="reader-repeat-progress" id="reader-repeat-progress"></span>';
   document.getElementById('reader-rate').onchange = function () {
     setQuranPlayerOption('rate', parseFloat(this.value));
   };
