@@ -27,10 +27,11 @@ function syncSavedVerseButtons() {
 /** A verse's Save button: save it, or unsave it if it is saved. */
 function toggleVerseSave(verse) {
   var result = toggleSavedVerse(_savedVerseKey(verse));
-  if (result === 'limit' && typeof showToast === 'function') {
-    showToast(t('reader.saveLimit', { n: APP_FACTS.limits.savedVerses }), 'warning', 4000);
-  }
   syncSavedVerseButtons();
+  if (typeof showToast !== 'function') return;
+  if (result === 'limit') showToast(t('reader.saveLimit', { n: APP_FACTS.limits.savedVerses }), 'warning', 4000);
+  else if (result === 'saved') showToast(t('reader.saved', { n: verse }), 'success', 2500);
+  else showToast(t('reader.unsaved', { n: verse }), 'info', 2500);
 }
 
 /** The list for the top of the surah list; '' when nothing is saved. */

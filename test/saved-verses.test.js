@@ -97,7 +97,7 @@ function FakeButton(verse) {
   this.getAttribute = function (k) { return this.attrs[k]; };
   this.setAttribute = function (k, v) { this.attrs[k] = v; };
 }
-var buttons, toasts;
+var buttons, toasts = [];
 global.document = { querySelectorAll: function () { return buttons; } };
 global.showToast = function (msg) { toasts.push(msg); };
 
@@ -115,6 +115,17 @@ test('the Save button shows whether its verse is saved, and a tap changes it', f
   assert.ok(buttons[0].attrs['aria-label'].indexOf('reader.unsaveVerse') === 0);
   toggleVerseSave(255);
   assert.strictEqual(buttons[0].attrs['aria-pressed'], 'false');
+});
+
+test('saving and unsaving each say so in a short message', function () {
+  toasts = [];
+  global._quranSurahId = 2;
+  buttons = [new FakeButton(255)];
+  toggleVerseSave(255);
+  toggleVerseSave(255);
+  assert.strictEqual(toasts.length, 2);
+  assert.ok(toasts[0].indexOf('reader.saved') === 0 && toasts[0].indexOf('255') > 0, toasts[0]);
+  assert.ok(toasts[1].indexOf('reader.unsaved') === 0 && toasts[1].indexOf('255') > 0, toasts[1]);
 });
 
 test('a full free account gets a message and the verse is not saved', function () {

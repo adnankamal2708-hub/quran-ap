@@ -490,6 +490,8 @@ var STRINGS = {
     'reader.audioFailed': 'The recitation could not play. It needs an internet connection the first time.',
     'reader.saveVerse': 'Save verse {n}',
     'reader.unsaveVerse': 'Remove verse {n} from saved',
+    'reader.saved': 'Verse {n} saved. Find it at the top of the Quran tab.',
+    'reader.unsaved': 'Verse {n} removed from saved.',
     'reader.saveLimit': 'You can save {n} verses on the free plan. Remove one to save another, or go Premium for no limit.',
     'saved.title': 'Saved verses',
     'saved.item': '{surah}, verse {n}',
