@@ -99,6 +99,12 @@ test('small controls found at 375px get a finger-sized target on touch screens',
       assert.ok(new RegExp(sel.replace(/\./g, '\\.') + '[^{]*\\{[^}]*min-height:\\s*44px').test(coarse), sel);
     });
   assert.ok(/\.auth-link::after\s*\{[^}]*inset:/.test(coarse), 'auth links grow an invisible tap area');
+  // The reader's 36px verse buttons sit 8px apart: -4px on each side makes 44px without overlap.
+  ['.quran-ayah-save', '.quran-ayah-play', '.quran-ayah-wbw'].forEach(function (sel) {
+    var esc = sel.replace(/\./g, '\\.');
+    assert.ok(new RegExp(esc + '::after[^{]*\\{[^}]*inset:\\s*-4px').test(coarse), sel + ' grows a 44px tap area');
+    assert.ok(new RegExp(esc + '[^{]*\\{[^}]*position:\\s*relative').test(coarse), sel + ' anchors its tap area');
+  });
 });
 
 test('the smallest text is 12px on touch screens, not 11px', function () {

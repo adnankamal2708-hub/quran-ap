@@ -9903,4 +9903,7 @@ button, [role="button"], [role="tab"], .nav-tab { -webkit-user-select: none; use
   /* Sign-in text links keep their look; an invisible ::after takes the tap. */
   .auth-link { position: relative; }
   .auth-link::after { content: ''; position: absolute; inset: -14px -4px; }
+  /* The reader's 36px verse buttons, 8px apart: each takes a 44px tap without overlapping. */
+  .quran-ayah-save, .quran-ayah-play, .quran-ayah-wbw { position: relative; }
+  .quran-ayah-save::after, .quran-ayah-play::after, .quran-ayah-wbw::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
 }
