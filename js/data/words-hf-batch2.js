@@ -248,7 +248,9 @@ ALL_WORDS.push(
     ayahA: 'يَقُولُ يَٰلَيۡتَنِي <span class="ayah-highlight">قَدَّمۡتُ</span> لِحَيَاتِي',
     ayahT: 'He will say, "Oh, I wish I had sent ahead [some good] for my life',
     ayahR: 'Al-Fajr 89:24',
-    tafsir: '',
+    tafsir: '"يقول يا ليتني قدمت لحياتي" ، أي قدمت الخير والعمل الصالح لحياتي في الآخرة، أي لآخرتي التي لا موت فيها.',
+    tafsirEn: '"He will say, \'If only I had sent ahead for my life\'": that is, sent ahead good and righteous deeds for my life in the Hereafter, that is, for my Hereafter, in which there is no death.',
+    tafsirSource: 'baghawi',
     similarWords: [
     ""
 ],
@@ -291,7 +293,9 @@ ALL_WORDS.push(
     ayahA: 'وَلَقَدۡ رَءَاهُ نَزۡلَةً <span class="ayah-highlight">أُخۡرَىٰ</span>',
     ayahT: 'And he certainly saw him in another descent',
     ayahR: 'An-Najm 53:13',
-    tafsir: '',
+    tafsir: '( ولقد رآه نزلة أخرى ) يعني : رأى جبريل في صورته التي خلق عليها نازلا من السماء نزلة أخرى ، وذلك أنه رآه في صورته مرتين ، مرة في الأرض ومرة في السماء .',
+    tafsirEn: '"And he certainly saw him in another descent": meaning, he saw Gabriel in the form in which he was created, coming down from the sky in another descent. That is because he saw him in that form twice, once on earth and once in the sky.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "آخَر"
 ],
@@ -333,7 +337,9 @@ ALL_WORDS.push(
     ayahA: 'بَلۡ هُمۡ فِي <span class="ayah-highlight">شَكّٖ</span> يَلۡعَبُونَ',
     ayahT: 'But they are in doubt, amusing themselves',
     ayahR: 'Ad-Dukhan 44:9',
-    tafsir: '',
+    tafsir: '( بل هم في شك ) من هذا القرآن ( يلعبون ) يهزءون به لاهون عنه .',
+    tafsirEn: '"Rather, they are in doubt" about this Quran, "playing": mocking it, heedless of it.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "رَيْب"
 ],
@@ -674,7 +680,9 @@ ALL_WORDS.push(
     ayahA: 'وَأُزۡلِفَتِ ٱلۡجَنَّةُ لِلۡمُتَّقِينَ غَيۡرَ <span class="ayah-highlight">بَعِيدٍ</span>',
     ayahT: 'And Paradise will be brought near to the righteous, not far',
     ayahR: 'Qaf 50:31',
-    tafsir: '',
+    tafsir: '( وأزلفت الجنة ) قربت وأدنيت ( للمتقين ) الشرك ( غير بعيد ) ينظرون إليها قبل أن يدخلوها .',
+    tafsirEn: '"And Paradise will be brought near": brought close, "to the God-fearing", who guard against shirk, "not far": they will look at it before they enter it.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "قَصِيّ"
 ],
@@ -717,7 +725,9 @@ ALL_WORDS.push(
     ayahA: 'وَٱسۡتَمِعۡ يَوۡمَ يُنَادِ ٱلۡمُنَادِ مِن مَّكَانٖ <span class="ayah-highlight">قَرِيبٖ</span>',
     ayahT: 'And listen on the Day when the Caller will call out from a place that is near',
     ayahR: 'Qaf 50:41',
-    tafsir: '',
+    tafsir: '( واستمع يوم ينادي المنادي ) أي : واستمع يا محمد صيحة القيامة والنشور يوم ينادي المنادي ، قال مقاتل : يعني إسرافيل ينادي بالحشر يا أيتها العظام البالية والأوصال المتقطعة واللحوم المتمزقة والشعور المتفرقة ، إن الله يأمركن أن تجتمعن لفصل القضاء ( من مكان قريب ) من صخرة بيت المقدس ، وهي وسط الأرض .',
+    tafsirEn: '"And listen for the Day the caller calls": that is, listen, O Muhammad, for the cry of the Resurrection and the raising, the Day the caller calls. Muqatil said: he means Israfil, calling to the gathering: "O decayed bones, severed joints, torn flesh and scattered hair, Allah commands you to come together for the judgement", "from a near place": from the Rock of Bayt al-Maqdis, which is the middle of the earth.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "دَانٍ"
 ],
@@ -760,7 +770,9 @@ ALL_WORDS.push(
     ayahA: 'فَإِن كَذَّبُوكَ فَقُل رَّبُّكُمۡ ذُو رَحۡمَةٖ وَٰسِعَةٖ وَلَا <span class="ayah-highlight">يُرَدُّ</span> بَأۡسُهُۥ عَنِ ٱلۡقَوۡمِ ٱلۡمُجۡرِمِينَ',
     ayahT: 'So if they deny you, [O Muhammad], say, "Your Lord is the possessor of vast mercy; but His punishment cannot be repelled from the people who are criminals',
     ayahR: 'Al-An\'am 6:147',
-    tafsir: '',
+    tafsir: '( فإن كذبوك فقل ربكم ذو رحمة واسعة ) بتأخير العذاب عنكم ، ( ولا يرد بأسه ) عذابه ( عن القوم المجرمين ) إذا جاء وقته .',
+    tafsirEn: '"So if they deny you, say: Your Lord is the Possessor of vast mercy", in delaying the punishment from you, "but His might will not be turned back": His punishment, "from the criminal people" when its time comes.',
+    tafsirSource: 'baghawi',
     similarWords: [
     ""
 ],
@@ -846,7 +858,9 @@ ALL_WORDS.push(
     ayahA: 'وَٱسۡتَمِعۡ يَوۡمَ يُنَادِ ٱلۡمُنَادِ مِن <span class="ayah-highlight">مَّكَانٖ</span> قَرِيبٖ',
     ayahT: 'And listen on the Day when the Caller will call out from a place that is near',
     ayahR: 'Qaf 50:41',
-    tafsir: '',
+    tafsir: '( واستمع يوم ينادي المنادي ) أي : واستمع يا محمد صيحة القيامة والنشور يوم ينادي المنادي ، قال مقاتل : يعني إسرافيل ينادي بالحشر يا أيتها العظام البالية والأوصال المتقطعة واللحوم المتمزقة والشعور المتفرقة ، إن الله يأمركن أن تجتمعن لفصل القضاء ( من مكان قريب ) من صخرة بيت المقدس ، وهي وسط الأرض .',
+    tafsirEn: '"And listen for the Day the caller calls": that is, listen, O Muhammad, for the cry of the Resurrection and the raising, the Day the caller calls. Muqatil said: he means Israfil, calling to the gathering: "O decayed bones, severed joints, torn flesh and scattered hair, Allah commands you to come together for the judgement", "from a near place": from the Rock of Bayt al-Maqdis, which is the middle of the earth.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "مَوْضِع"
 ],
@@ -888,7 +902,9 @@ ALL_WORDS.push(
     ayahA: 'سَبِّحِ <span class="ayah-highlight">ٱسۡمَ</span> رَبِّكَ ٱلۡأَعۡلَى',
     ayahT: 'Exalt the name of your Lord, the Most High',
     ayahR: 'Al-A\'la 87:1',
-    tafsir: '',
+    tafsir: 'وقال قوم : معناه نزه ربك الأعلى عما يصفه به الملحدون ، وجعلوا الاسم صلة . ويحتج بهذا من يجعل الاسم والمسمى واحدا ، لأن أحدا لا يقول : سبحان اسم الله ، وسبحان اسم ربنا ، إنما يقول : سبحان الله وسبحان ربنا …',
+    tafsirEn: 'Some said: it means, declare your Lord, the Most High, free of what the deniers describe Him with; they took "name" as an extra word. Those who hold that the name and the one named are one argue from this, because no one says "Glory be to the name of Allah" or "Glory be to the name of our Lord"; one only says "Glory be to Allah" and "Glory be to our Lord" …',
+    tafsirSource: 'baghawi',
     similarWords: [
     ""
 ],
@@ -930,7 +946,9 @@ ALL_WORDS.push(
     ayahA: 'وَمَا يَأۡتِيهِم مِّن رَّسُولٍ إِلَّا كَانُواْ بِهِۦ <span class="ayah-highlight">يَسۡتَهۡزِءُونَ</span>',
     ayahT: 'And no messenger would come to them except that they ridiculed him',
     ayahR: 'Al-Hijr 15:11',
-    tafsir: '',
+    tafsir: '( وما يأتيهم من رسول إلا كانوا به يستهزئون ) كما فعلوا بك ، ذكره تسلية للنبي صلى الله عليه وسلم .',
+    tafsirEn: '"And no messenger came to them but they mocked him", as they did to you. He mentions it to comfort the Prophet (peace be upon him).',
+    tafsirSource: 'baghawi',
     similarWords: [
     ""
 ],
@@ -972,7 +990,9 @@ ALL_WORDS.push(
     ayahA: 'وَلَقَدۡ مَنَنَّا عَلَيۡكَ <span class="ayah-highlight">مَرَّةً</span> أُخۡرَىٰٓ',
     ayahT: 'And We had already conferred favor upon you another time',
     ayahR: 'Taha 20:37',
-    tafsir: '',
+    tafsir: '( ولقد مننا عليك ) أنعمنا عليك ، ( مرة أخرى ) يعني قبل هذه المرة …',
+    tafsirEn: '"And We had already favoured you": blessed you, "another time": meaning, before this time …',
+    tafsirSource: 'baghawi',
     similarWords: [
     ""
 ],
@@ -1014,7 +1034,9 @@ ALL_WORDS.push(
     ayahA: 'وَجَآءَ أَهۡلُ <span class="ayah-highlight">ٱلۡمَدِينَةِ</span> يَسۡتَبۡشِرُونَ',
     ayahT: 'And the people of the city came rejoicing',
     ayahR: 'Al-Hijr 15:67',
-    tafsir: '',
+    tafsir: '( وجاء أهل المدينة ) يعني سدوم ( يستبشرون ) بأضياف لوط ، أي : يبشر بعضهم بعضا ، طمعا في ركوب الفاحشة منهم .',
+    tafsirEn: '"And the people of the city came" means Sodom, "rejoicing" at Lot\x27s guests, that is: giving each other the news, eager to commit indecency with them.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "قَرْيَة"
 ],
@@ -1144,7 +1166,9 @@ ALL_WORDS.push(
     ayahA: 'لِيُحِقَّ ٱلۡحَقَّ وَيُبۡطِلَ ٱلۡبَٰطِلَ وَلَوۡ <span class="ayah-highlight">كَرِهَ</span> ٱلۡمُجۡرِمُونَ',
     ayahT: 'That He should establish the truth and abolish falsehood, even if the criminals disliked it',
     ayahR: 'Al-Anfal 8:8',
-    tafsir: '',
+    tafsir: '( ليحق الحق ) ليثبت الإسلام ، ( ويبطل الباطل ) أي : يفني الكفر ( ولو كره المجرمون ) المشركون .',
+    tafsirEn: '"That He might establish the truth": establish Islam, "and abolish falsehood": that is, wipe out disbelief, "even if the criminals disliked it": the idolaters.',
+    tafsirSource: 'baghawi',
     similarWords: [
     ""
 ],
@@ -1185,7 +1209,9 @@ ALL_WORDS.push(
     ayahA: 'ٱصۡبِرۡ عَلَىٰ مَا يَقُولُونَ وَٱذۡكُرۡ عَبۡدَنَا <span class="ayah-highlight">دَاوُۥدَ</span> ذَا ٱلۡأَيۡدِۖ إِنَّهُۥٓ أَوَّابٌ',
     ayahT: 'Be patient over what they say and remember Our servant, David, the possessor of strength; indeed, he was one who repeatedly turned back [to Allah]',
     ayahR: 'Sad 38:17',
-    tafsir: '',
+    tafsir: 'قال الله تعالى : ( اصبر على ما يقولون ) أي على ما يقوله الكفار من تكذيبك ( واذكر عبدنا داود ذا الأيد ) قال ابن عباس : أي القوة في العبادة .',
+    tafsirEn: 'Allah the Exalted said: "Be patient with what they say": that is, with what the disbelievers say in denying you, "and remember Our servant David, the possessor of strength": Ibn Abbas said: that is, strength in worship.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "سُلَيْمَان"
 ],
@@ -1442,7 +1468,9 @@ ALL_WORDS.push(
     ayahA: 'فَيَأۡتِيَهُم <span class="ayah-highlight">بَغۡتَةٗ</span> وَهُمۡ لَا يَشۡعُرُونَ',
     ayahT: 'And it will come to them suddenly while they perceive [it] not',
     ayahR: 'Ash-Shu\'ara 26:202',
-    tafsir: '',
+    tafsir: '( فيأتيهم ) يعني : العذاب ) ( بغتة ) فجأة ) ( وهم لا يشعرون ) به في الدنيا .',
+    tafsirEn: '"So it will come to them", meaning the punishment, "suddenly": all at once, "while they do not perceive" it in this world.',
+    tafsirSource: 'baghawi',
     similarWords: [
     ""
 ],
@@ -1484,7 +1512,9 @@ ALL_WORDS.push(
     ayahA: 'أَمۡ لَكُمۡ <span class="ayah-highlight">سُلۡطَٰنٞ</span> مُّبِينٞ',
     ayahT: 'Or do you have a clear authority',
     ayahR: 'As-Saffat 37:156',
-    tafsir: '',
+    tafsir: '( أم لكم سلطان مبين ) برهان بين على أن لله ولدا .',
+    tafsirEn: '"Or do you have a clear authority?": a clear proof that Allah has a child.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "حُجَّة"
 ],
@@ -1569,7 +1599,9 @@ ALL_WORDS.push(
     ayahA: 'وَمَآ <span class="ayah-highlight">أَدۡرَىٰكَ</span> مَا ٱلۡحَآقَّةُ',
     ayahT: 'And what can make you know what is the Inevitable Reality',
     ayahR: 'Al-Haqqah 69:3',
-    tafsir: '',
+    tafsir: '( وما أدراك ما الحاقة ) أي أنك لا تعلمها إذ لم تعاينها ولم تر ما فيها من الأهوال .',
+    tafsirEn: '"And what will make you know what the Inevitable Reality is?": that is, you do not know it, since you have not witnessed it nor seen the terrors in it.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "أَشْعَرَ"
 ],
@@ -1654,7 +1686,9 @@ ALL_WORDS.push(
     ayahA: 'وَءَاتِ ذَا <span class="ayah-highlight">ٱلۡقُرۡبَىٰ</span> حَقَّهُۥ وَٱلۡمِسۡكِينَ وَٱبۡنَ ٱلسَّبِيلِ وَلَا تُبَذِّرۡ تَبۡذِيرًا',
     ayahT: 'And give the relative his right, and [also] the poor and the traveler, and do not spend wastefully',
     ayahR: 'Al-Isra 17:26',
-    tafsir: '',
+    tafsir: 'قوله تعالى : ( وآت ذا القربى حقه ( يعني صلة الرحم وأراد به : قرابة الإنسان وعليه الأكثرون . عن علي بن الحسين : أراد به قرابة الرسول صلى الله عليه وسلم .',
+    tafsirEn: 'His saying, "And give the near relative his right": meaning keeping ties of kinship; by it He means a person\'s own relatives, and most hold this. Ali ibn al-Husayn said: He means the relatives of the Messenger (peace be upon him).',
+    tafsirSource: 'baghawi',
     similarWords: [
     ""
 ],
@@ -1693,7 +1727,9 @@ ALL_WORDS.push(
     ayahA: 'وَلَا تُطِعۡ كُلَّ حَلَّافٖ <span class="ayah-highlight">مَّهِينٍ</span>',
     ayahT: 'And do not obey every worthless habitual swearer',
     ayahR: 'Al-Qalam 68:10',
-    tafsir: '',
+    tafsir: '( ولا تطع كل حلاف مهين ) كثير الحلف بالباطل . قال [ مقاتل : يعني ] الوليد بن المغيرة . وقيل : الأسود بن عبد يغوث . وقال عطاء : الأخنس بن شريق ( مهين ) ضعيف حقير . قيل : هو فعيل من المهانة وهي قلة الرأي والتمييز . وقال ابن عباس : كذاب . وهو قريب من الأول لأن الإنسان إنما يكذب لمهانة نفسه عليه .',
+    tafsirEn: '"And do not obey every contemptible swearer": one who swears falsely a great deal. Muqatil said: meaning al-Walid ibn al-Mughira; some said: al-Aswad ibn Abd Yaghuth; Ata said: al-Akhnas ibn Shariq. "Contemptible": weak and lowly; some said it is the fa\'il form from mahana, which is poor judgement and discernment. Ibn Abbas said: a liar. This is close to the first, because a person only lies out of his own lowliness.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "حَقِير"
 ],
@@ -1949,7 +1985,9 @@ ALL_WORDS.push(
     ayahA: 'ثُمَّ <span class="ayah-highlight">قُتِلَ</span> كَيۡفَ قَدَّرَ',
     ayahT: 'Then may he be destroyed [for] how he deliberated',
     ayahR: 'Al-Muddaththir 74:20',
-    tafsir: '',
+    tafsir: '"ثم قتل كيف قدر" ، كرره للتأكيد، وقيل: معناه لعن على أي حال قدر من الكلام، كما يقال لأضربنه كيف صنع أي على أي حال صنع.',
+    tafsirEn: '"Then may he be destroyed, how he deliberated!": He repeats it for emphasis. Some said it means: cursed be he, however he weighed his words, as one says, "I will beat him however he acted", that is, whatever he did.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "قَتَلَ"
 ],
@@ -2035,7 +2073,9 @@ ALL_WORDS.push(
     ayahA: 'وَمَا <span class="ayah-highlight">يَسۡتَوِي</span> ٱلۡأَعۡمَىٰ وَٱلۡبَصِيرُ',
     ayahT: 'Not equal are the blind and the seeing',
     ayahR: 'Fatir 35:19',
-    tafsir: '',
+    tafsir: '( وما يستوي الأعمى والبصير ) يعني : الجاهل والعالم . وقيل : الأعمى عن الهدى والبصير بالهدى ، أي : المؤمن والمشرك .',
+    tafsirEn: '"And not equal are the blind and the seeing": meaning the ignorant and the knowing. Some said: the one blind to guidance and the one who sees guidance, that is, the believer and the idolater.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "سَوَاء"
 ],
@@ -2121,7 +2161,9 @@ ALL_WORDS.push(
     ayahA: 'وَقَالُوٓاْ إِنۡ هَٰذَآ إِلَّا <span class="ayah-highlight">سِحۡرٞ</span> مُّبِينٌ',
     ayahT: 'And say, "This is not but obvious magic',
     ayahR: 'As-Saffat 37:15',
-    tafsir: '',
+    tafsir: '( وقالوا إن هذا إلا سحر مبين ) يعني سحر بين .',
+    tafsirEn: '"And they said, \'This is nothing but clear magic\'": meaning obvious magic.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "سِحْرَة"
 ],
@@ -2205,7 +2247,9 @@ ALL_WORDS.push(
     ayahA: 'كَذَّبَتۡ <span class="ayah-highlight">ثَمُودُ</span> وَعَادُۢ بِٱلۡقَارِعَةِ',
     ayahT: 'Thamud and \'Aad denied the Striking Calamity',
     ayahR: 'Al-Haqqah 69:4',
-    tafsir: '',
+    tafsir: '( كذبت ثمود وعاد بالقارعة ) قال ابن عباس وقتادة : بالقيامة سميت قارعة لأنها تقرع قلوب العباد بالمخافة . وقيل : كذبت بالعذاب الذي أوعدهم نبيهم حتى نزل بهم فقرع قلوبهم .',
+    tafsirEn: '"Thamud and Ad denied the Striking Calamity": Ibn Abbas and Qatada said: the Resurrection; it is called qariah because it strikes the hearts of the servants with fear. Some said: they denied the punishment their prophet promised them, until it came down on them and struck their hearts.',
+    tafsirSource: 'baghawi',
     similarWords: [
     ""
 ],
@@ -2247,7 +2291,9 @@ ALL_WORDS.push(
     ayahA: 'هَٰذَا بَصَـٰٓئِرُ لِلنَّاسِ وَهُدٗى وَرَحۡمَةٞ لِّقَوۡمٖ <span class="ayah-highlight">يُوقِنُونَ</span>',
     ayahT: 'This [Qur\'an] is enlightenment for mankind and guidance and mercy for a people who are certain [in faith]',
     ayahR: 'Al-Jathiyah 45:20',
-    tafsir: '',
+    tafsir: '( هذا ) يعني القرآن ( بصائر للناس ) [ معالم للناس ] في الحدود والأحكام يبصرون بها ( وهدى ورحمة لقوم يوقنون ) .',
+    tafsirEn: '"This", meaning the Quran, "is insight for mankind": landmarks for people in the limits and rulings, by which they see, "and guidance and mercy for a people who are certain".',
+    tafsirSource: 'baghawi',
     similarWords: [
     ""
 ],
@@ -2332,7 +2378,9 @@ ALL_WORDS.push(
     ayahA: 'وَلَقَدۡ أَخَذۡنَآ ءَالَ فِرۡعَوۡنَ بِٱلسِّنِينَ وَنَقۡصٖ مِّنَ <span class="ayah-highlight">ٱلثَّمَرَٰتِ</span> لَعَلَّهُمۡ يَذَّكَّرُونَ',
     ayahT: 'And We certainly seized the people of Pharaoh with years of famine and a deficiency in fruits that perhaps they would be reminded',
     ayahR: 'Al-A\'raf 7:130',
-    tafsir: '',
+    tafsir: 'قوله - عز وجل - : ( ولقد أخذنا آل فرعون بالسنين ) أي : بالجدوب والقحط . تقول العرب : مستهم السنة ، أي : جدب السنة وشدة السنة . وقيل : أراد بالسنين القحط سنة بعد سنة ، ( ونقص من الثمرات ) والغلات بالآفات والعاهات . وقال قتادة : أما السنين فلأهل البوادي ، وأما نقص الثمرات فلأهل الأمصار …',
+    tafsirEn: 'His saying, "And We had seized the people of Pharaoh with years": that is, with droughts and famine. The Arabs say "the year touched them", meaning the drought and hardship of the year. Some said: by the years He means famine year after year. "And a shortage of fruits": and of crops, through blights and pests. Qatada said: the years were for the people of the desert, and the shortage of fruits for the people of the towns …',
+    tafsirSource: 'baghawi',
     similarWords: [
     ""
 ],
@@ -2462,7 +2510,9 @@ ALL_WORDS.push(
     ayahA: 'وَلَا يَحُضُّ عَلَىٰ <span class="ayah-highlight">طَعَامِ</span> ٱلۡمِسۡكِينِ',
     ayahT: 'Nor did he encourage the feeding of the poor',
     ayahR: 'Al-Haqqah 69:34',
-    tafsir: '',
+    tafsir: '"ولا يحض على طعام المسكين" ، لا يطعم المسكين في الدنيا ولا يأمر أهله بذلك.',
+    tafsirEn: '"And he did not urge the feeding of the poor": he did not feed the poor in this world, nor tell his family to do so.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "قُوت"
 ],
@@ -2501,7 +2551,9 @@ ALL_WORDS.push(
     ayahA: 'وَأَمَّا مَنۡ أُوتِيَ كِتَٰبَهُۥ <span class="ayah-highlight">وَرَآءَ</span> ظَهۡرِهِۦ',
     ayahT: 'But as for he who is given his record behind his back',
     ayahR: 'Al-Inshiqaq 84:10',
-    tafsir: '',
+    tafsir: '( وأما من أوتي كتابه وراء ظهره ) فتغل يده اليمنى إلى عنقه وتجعل يده الشمال وراء ظهره ، فيؤتى كتابه بشماله من وراء ظهره . وقال مجاهد : تخلع يده اليسرى من وراء ظهره .',
+    tafsirEn: '"But as for him who is given his record behind his back": his right hand is chained to his neck and his left hand is put behind his back, so he is given his record in his left hand from behind his back. Mujahid said: his left hand is pulled out through his back.',
+    tafsirSource: 'baghawi',
     similarWords: [
     ""
 ],
@@ -2543,7 +2595,9 @@ ALL_WORDS.push(
     ayahA: 'فَعَقَرُوهَا فَقَالَ تَمَتَّعُواْ فِي دَارِكُمۡ <span class="ayah-highlight">ثَلَٰثَةَ</span> أَيَّامٖۖ ذَٰلِكَ وَعۡدٌ غَيۡرُ مَكۡذُوبٖ',
     ayahT: 'But they hamstrung her, so he said, "Enjoy yourselves in your homes for three days. That is a promise not to be denied',
     ayahR: 'Hud 11:65',
-    tafsir: '',
+    tafsir: '( فعقروها فقال ) صالح ، ( تمتعوا ) عيشوا ، ( في داركم ) أي : في دياركم ، ( ثلاثة أيام ) ثم تهلكون ، ( ذلك وعد غير مكذوب ) أي : غير كذب . روي أنه قال لهم : يأتيكم العذاب بعد ثلاثة أيام فتصبحون في اليوم الأول ووجوهكم مصفرة ، وفي اليوم الثاني محمرة ، وفي اليوم الثالث مسودة ، فكان كما قال ، وأتاهم العذاب اليوم الرابع .',
+    tafsirEn: '"But they hamstrung her, so he", Salih, "said, \'Enjoy\'": live, "\'in your homes\'": that is, in your dwellings, "\'for three days\'", then you will be destroyed; "\'that is a promise not to be denied\'": that is, not a lie. It is reported that he told them: the punishment will come to you after three days; on the first day you will wake with your faces yellow, on the second red, and on the third black. It was as he said, and the punishment came to them on the fourth day.',
+    tafsirSource: 'baghawi',
     similarWords: [
     ""
 ],
@@ -2671,7 +2725,9 @@ ALL_WORDS.push(
     ayahA: 'إِنَّهُمۡ كَانُواْ لَا <span class="ayah-highlight">يَرۡجُونَ</span> حِسَابٗا',
     ayahT: 'Indeed, they were not expecting an account',
     ayahR: 'An-Naba 78:27',
-    tafsir: '',
+    tafsir: '"إنهم كانوا لا يرجون حساباً" ، لا يخافون أن يحاسبوا، والمعنى: أنهم كانوا لا يؤمنون بالبعث ولا بأنهم محاسبون.',
+    tafsirEn: '"Indeed, they were not expecting an account": they did not fear being brought to account. The sense is that they did not believe in the resurrection or that they would be brought to account.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "يَأْمُلُونَ"
 ],
@@ -2883,7 +2939,9 @@ ALL_WORDS.push(
     ayahA: 'هَٰذَا فَلۡيَذُوقُوهُ <span class="ayah-highlight">حَمِيمٞ</span> وَغَسَّاقٞ',
     ayahT: 'This - so let them taste it - is scalding water and [foul] purulence',
     ayahR: 'Sad 38:57',
-    tafsir: '',
+    tafsir: '( هذا ) أي هذا العذاب ، ( فليذوقوه حميم وغساق ) قال الفراء : أي هذا حميم وغساق فليذوقوه ، والحميم : الماء الحار الذي انتهى حره .',
+    tafsirEn: '"This", that is, this punishment, "so let them taste it: scalding water and pus": al-Farra said: that is, this is scalding water and pus, so let them taste it. Hamim is hot water that has reached the limit of its heat.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "قَرِيب"
 ],
@@ -2964,7 +3022,9 @@ ALL_WORDS.push(
     ayahA: 'مِن <span class="ayah-highlight">نُّطۡفَةٍ</span> إِذَا تُمۡنَىٰ',
     ayahT: 'From a sperm-drop when it is emitted',
     ayahR: 'An-Najm 53:46',
-    tafsir: '',
+    tafsir: '( من نطفة إذا تمنى ) أي : تصب في الرحم ، يقال : منى الرجل وأمنى . قاله الضحاك وعطاء بن أبي رباح . وقال آخرون : تقدر ، يقال : منيت الشيء إذا قدرته .',
+    tafsirEn: '"From a drop of fluid when it is emitted": that is, poured into the womb; one says mana al-rajul and amna. Al-Dahhak and Ata ibn Abi Rabah said this. Others said: when it is measured out; one says manaytu al-shay\' when you measure it.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "مَنِيّ"
 ],
@@ -3176,7 +3236,9 @@ ALL_WORDS.push(
     ayahA: 'ٱلَّذِينَ إِذَآ أَصَٰبَتۡهُم <span class="ayah-highlight">مُّصِيبَةٞ</span> قَالُوٓاْ إِنَّا لِلَّهِ وَإِنَّآ إِلَيۡهِ رَٰجِعُونَ',
     ayahT: 'Who, when disaster strikes them, say, "Indeed we belong to Allah, and indeed to Him we will return',
     ayahR: 'Al-Baqarah 2:156',
-    tafsir: '',
+    tafsir: '{الذين إذا أصابتهم مصيبة قالوا إنا لله} عبيداً وملكاً. {وإنا إليه راجعون} في الآخرة.',
+    tafsirEn: '"Those who, when an affliction strikes them, say, \'Indeed, we belong to Allah\'": as servants and as His possession, "\'and indeed to Him we will return\'": in the Hereafter.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "بَلَاء"
 ],
