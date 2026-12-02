@@ -1,0 +1,2 @@
+# Data files keep LF so their recorded SHA-256 checksums match on every OS
+data-sources/*.json eol=lf
