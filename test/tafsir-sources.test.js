@@ -88,5 +88,15 @@ t('tafsirSource is missing or baghawi', function () {
   assert.strictEqual(bad.length, 0, bad.length + ' words');
 });
 
+t('the premium tafsir feature and the terms page name both scholars', function () {
+  var premium = fs.readFileSync(path.join(ROOT, 'js/services/premium.js'), 'utf8');
+  var line = /unlimitedTafsir:[^\n]*/.exec(premium)[0];
+  assert.ok(/Ibn Kathir/.test(line) && /al-Baghawi/.test(line), line);
+  var terms = fs.readFileSync(path.join(ROOT, 'terms-of-service.html'), 'utf8');
+  assert.ok(terms.indexOf("excerpts from Ibn Kathir's tafsir (commentary)") < 0, 'terms intro names only Ibn Kathir');
+  assert.ok(terms.indexOf("drawn from Ibn Kathir's published commentary.") < 0, 'terms IP list names only Ibn Kathir');
+  assert.ok((terms.match(/al-Baghawi/g) || []).length >= 2, 'terms name al-Baghawi in both places');
+});
+
 console.log('\nResults: ' + passed + ' passed, ' + failed + ' failed');
 if (failed) process.exit(1);

@@ -45,7 +45,7 @@
     wordRelationships: { key: 'word-relationships', label: 'Word Relationships', description: 'Explore how words connect: similar, opposite, derived forms, and more' },
 
     // API-Backed (has real per-request cost)
-    unlimitedTafsir: { key: 'unlimited-tafsir', label: 'Unlimited Tafsir', description: 'Unlimited access to Ibn Kathir commentary' },
+    unlimitedTafsir: { key: 'unlimited-tafsir', label: 'Unlimited Tafsir', description: 'Unlimited access to the commentary of Ibn Kathir and al-Baghawi' },
   };
 
   // ── Private State ──────────────────────────────────────────
