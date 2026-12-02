@@ -52,5 +52,41 @@ t('each occurrence keeps its own note and source', function () {
     (bad[0] && bad[0].verseKey));
 });
 
+console.log('\n📋 Al-Baghawi source file');
+var crypto = require('crypto');
+var BAGHAWI_FILE = path.join(ROOT, 'data-sources/baghawi-ar.json');
+// Also recorded in data-sources/README.md; a change to the file must be deliberate
+var BAGHAWI_SHA256 = '6855d0737c01742db2e4b5738849af47bc5950e74aa8a3df943ad4e077e253a5';
+function baghawiVerses() { return JSON.parse(fs.readFileSync(BAGHAWI_FILE, 'utf8')).verses; }
+
+t('the al-Baghawi file matches its recorded checksum', function () {
+  var sha = crypto.createHash('sha256').update(fs.readFileSync(BAGHAWI_FILE)).digest('hex');
+  assert.strictEqual(sha, BAGHAWI_SHA256);
+  assert.ok(fs.readFileSync(path.join(ROOT, 'data-sources/README.md'), 'utf8').indexOf(sha) >= 0, 'README records it');
+});
+
+t('the al-Baghawi file has no markup or entities', function () {
+  var verses = baghawiVerses();
+  var bad = Object.keys(verses).filter(function (k) { return /<[^>]+>|&[a-z#0-9]+;/i.test(verses[k]); });
+  assert.strictEqual(bad.length, 0, 'markup in ' + bad.slice(0, 5).join(', '));
+});
+
+t('every al-Baghawi word has a verseKey that the file covers', function () {
+  var verses = baghawiVerses();
+  var bad = RAW.filter(function (w) { return w.tafsirSource === 'baghawi' && !verses[w.verseKey]; });
+  assert.strictEqual(bad.length, 0, bad.map(function (w) { return w.arabic + ' ' + w.verseKey; }).slice(0, 5).join(', '));
+});
+
+t('the file covers every verse of a word that still needs a note', function () {
+  var verses = baghawiVerses();
+  var missing = RAW.filter(function (w) { return w.tafsir === '' && w.verseKey && !verses[w.verseKey]; });
+  assert.strictEqual(missing.length, 0, missing.map(function (w) { return w.verseKey; }).slice(0, 5).join(', '));
+});
+
+t('tafsirSource is missing or baghawi', function () {
+  var bad = RAW.filter(function (w) { return w.tafsirSource !== undefined && w.tafsirSource !== 'baghawi'; });
+  assert.strictEqual(bad.length, 0, bad.length + ' words');
+});
+
 console.log('\nResults: ' + passed + ' passed, ' + failed + ' failed');
 if (failed) process.exit(1);

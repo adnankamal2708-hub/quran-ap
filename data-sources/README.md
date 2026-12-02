@@ -58,3 +58,29 @@ mark English words added so the meaning reads well.
 its `…` marks, appears word for word in this file under the word's verse;
 that every quote has a `tafsirEn` with no Arabic in it and the same `…`
 cuts; and that words sharing a quote share its English.
+
+## baghawi-ar.json — al-Baghawi's commentary, in Arabic
+
+- **What:** for every verse of a lesson word that has no Ibn Kathir passage,
+  the full Arabic text of al-Baghawi's *Maʿālim al-Tanzīl* on that verse, as
+  `{"source": ..., "verses": {"surah:verse": text}}`. 555 verses.
+- **From:** the quran.com API v4 (`/tafsirs/94/by_ayah/{surah:verse}`,
+  resource 94, `ar-tafsir-al-baghawi`), fetched by `scripts/fetch-baghawi.js`.
+  Downloaded 2026-12-02. The Arabic original is public domain. Markup is
+  removed and entities decoded; the words are unchanged. A few verses
+  (26:147, 30:2, 41:1, 88:10, 90:13, 113:2, 114:2, 114:3) have little or no
+  text because al-Baghawi explains them together with a neighbouring verse.
+- **Used by:** words whose note comes from al-Baghawi have
+  `tafsirSource: 'baghawi'`; their `tafsir` is one passage copied from this
+  text and `tafsirEn` is Bayan's own English of it, chosen the same way as
+  the Ibn Kathir passages above. The card names al-Baghawi and links to the
+  Arabic on quran.com (there is no English there).
+- **SHA-256:** `6855d0737c01742db2e4b5738849af47bc5950e74aa8a3df943ad4e077e253a5`.
+  Re-fetching changes it; update this line and the test together.
+
+### How it is checked
+
+`test/tafsir-sources.test.js` checks the file against the SHA-256 above, that
+it has no markup or entities, and that it covers every verse of a word still
+without a note and of every al-Baghawi word. `test/lesson-examples.test.js`
+checks each al-Baghawi quote word for word against this file.

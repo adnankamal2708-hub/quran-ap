@@ -105,13 +105,14 @@ t('the 23 hadith Names are the only words not in the Quran', function () {
   assert.strictEqual(WORDS.filter(function (w) { return w.hadithName; }).length, 23);
 });
 
-console.log('\n📋 Tafsir is Ibn Kathir\'s own words');
+console.log('\n📋 Tafsir is the scholar\'s own words');
 var IBN_KATHIR = JSON.parse(fs.readFileSync(path.join(ROOT, 'data-sources/ibn-kathir-ar.json'), 'utf8')).verses;
+var BAGHAWI = JSON.parse(fs.readFileSync(path.join(ROOT, 'data-sources/baghawi-ar.json'), 'utf8')).verses;
 
-t('every tafsir quote is copied word for word from Ibn Kathir on that verse', function () {
+t('every tafsir quote is copied word for word from its source on that verse', function () {
   none(problems(function (w) {
     if (!w.tafsir) return null;
-    var source = IBN_KATHIR[w.verseKey];
+    var source = (w.tafsirSource === 'baghawi' ? BAGHAWI : IBN_KATHIR)[w.verseKey];
     if (!source) return 'no source text for the verse';
     return source.indexOf(w.tafsir.replace(/^… /, '').replace(/ …$/, '')) >= 0 ? null : 'not in the source';
   }));
@@ -149,8 +150,9 @@ t('words sharing an Arabic quote share its English', function () {
   var seen = {};
   none(problems(function (w) {
     if (!w.tafsir) return null;
-    if (seen[w.tafsir] === undefined) { seen[w.tafsir] = w.tafsirEn; return null; }
-    return seen[w.tafsir] === w.tafsirEn ? null : 'different English for the same quote';
+    var note = w.tafsirEn + '|' + (w.tafsirSource || '');
+    if (seen[w.tafsir] === undefined) { seen[w.tafsir] = note; return null; }
+    return seen[w.tafsir] === note ? null : 'different English or source for the same quote';
   }));
 });
 
