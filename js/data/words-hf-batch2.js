@@ -3323,7 +3323,9 @@ ALL_WORDS.push(
     ayahA: 'أُوْلَـٰٓئِكَ لَهُمۡ <span class="ayah-highlight">نَصِيبٞ</span> مِّمَّا كَسَبُواْۚ وَٱللَّهُ سَرِيعُ ٱلۡحِسَابِ',
     ayahT: 'Those will have a share of what they have earned, and Allah is swift in account',
     ayahR: 'Al-Baqarah 2:202',
-    tafsir: '',
+    tafsir: 'قوله تعالى ( أولئك لهم نصيب ) حظ ( مما كسبوا ) من الخير والدعاء والثواب والجزاء ( والله سريع الحساب ) يعني إذا حاسب فحسابه سريع لا يحتاج إلى عقد يد ولا وعي صدر ، ولا إلى روية ولا فكر قال الحسن : أسرع من لمح البصر …',
+    tafsirEn: 'His saying, "Those will have a share": a portion, "of what they earned" of good, supplication, reward and recompense, "and Allah is swift in reckoning": that is, when He reckons, His reckoning is swift; He needs no counting on the fingers and no keeping in mind, no deliberation and no thought. Al-Hasan said: quicker than the blink of an eye …',
+    tafsirSource: 'baghawi',
     similarWords: [
     "حَظّ"
 ],
@@ -3366,7 +3368,9 @@ ALL_WORDS.push(
     ayahA: 'وَتَفَقَّدَ <span class="ayah-highlight">ٱلطَّيۡرَ</span> فَقَالَ مَالِيَ لَآ أَرَى ٱلۡهُدۡهُدَ أَمۡ كَانَ مِنَ ٱلۡغَآئِبِينَ',
     ayahT: 'And he took attendance of the birds and said, "Why do I not see the hoopoe - or is he among the absent',
     ayahR: 'An-Naml 27:20',
-    tafsir: '',
+    tafsir: '( وتفقد الطير ) أي : طلبها وبحث عنها ، والتفقد : طلب ما فقد ، ومعنى الآية : طلب ما فقد من الطير ( فقال ما لي لا أرى الهدهد ) أي : ما للهدهد لا أراه ؟ . تقول العرب : ما لي أراك كئيبا ؟ أي : مالك ؟',
+    tafsirEn: '"And he inspected the birds": that is, he looked for them and searched for them; tafaqqud is looking for what is missing. The sense of the verse: he looked for the bird that was missing, "and said, \'Why do I not see the hoopoe?\'": that is, what is wrong with the hoopoe that I do not see it? The Arabs say, "What is it with me that I see you sad?", meaning: what is wrong with you?',
+    tafsirSource: 'baghawi',
     similarWords: [
     ""
 ],
@@ -3407,7 +3411,9 @@ ALL_WORDS.push(
     ayahA: '<span class="ayah-highlight">ذُرِّيَّةَۢ</span> بَعۡضُهَا مِنۢ بَعۡضٖۗ وَٱللَّهُ سَمِيعٌ عَلِيمٌ',
     ayahT: 'Descendants, some of them from others. And Allah is Hearing and Knowing',
     ayahR: 'Ali \'Imran 3:34',
-    tafsir: '',
+    tafsir: '( على العالمين ذرية ) اشتقاقها من ذرأ بمعنى خلق ، وقيل : من الذر لأنه استخراجهم من صلب آدم كالذر ، ويسمى الأولاد والآباء ذرية ، فالأبناء ذرية لأنه ذرأهم ، والآباء ذرية لأنه ذرأ الأبناء منهم ، قال الله تعالى : " وآية لهم أنا حملنا ذريتهم " ( 41 - يس ) أي آباءهم …',
+    tafsirEn: '"Over the worlds, offspring": the word comes from dhara\'a, to create; some said: from dharr, tiny particles, because He brought them out of the loins of Adam like tiny particles. Both children and fathers are called dhurriyya: the sons because He created them, and the fathers because He created the sons from them. Allah the Exalted said, "And a sign for them is that We carried their offspring" (Ya Sin 41), that is, their fathers …',
+    tafsirSource: 'baghawi',
     similarWords: [
     "نَسْل"
 ],
@@ -3491,7 +3497,9 @@ ALL_WORDS.push(
     ayahA: 'فَإِنۡ عَصَوۡكَ فَقُلۡ إِنِّي <span class="ayah-highlight">بَرِيٓءٞ</span> مِّمَّا تَعۡمَلُونَ',
     ayahT: 'And if they disobey you, then say, "Indeed, I am disassociated from what you are doing',
     ayahR: 'Ash-Shu\'ara 26:216',
-    tafsir: '',
+    tafsir: '( فإن عصوك فقل إني بريء مما تعملون ) من الكفر وعبادة غير الله .',
+    tafsirEn: '"Then if they disobey you, say, \'I am free of what you do\'": of disbelief and the worship of other than Allah.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "نَقِيّ"
 ],
@@ -3533,7 +3541,9 @@ ALL_WORDS.push(
     ayahA: 'وَهَلۡ أَتَىٰكَ <span class="ayah-highlight">حَدِيثُ</span> مُوسَىٰٓ',
     ayahT: 'And has the story of Moses reached you',
     ayahR: 'Taha 20:9',
-    tafsir: '',
+    tafsir: 'قوله عز وجل : ( وهل أتاك حديث موسى ) أي : قد أتاك ، استفهام بمعنى التقرير .',
+    tafsirEn: 'His saying, "And has the story of Moses reached you?" means: it has reached you. It is a question that affirms.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "قِصَّة"
 ],
@@ -3619,7 +3629,9 @@ ALL_WORDS.push(
     ayahA: 'قَالَ رَبِّ ٱنصُرۡنِي عَلَى ٱلۡقَوۡمِ <span class="ayah-highlight">ٱلۡمُفۡسِدِينَ</span>',
     ayahT: 'He said, "My Lord, support me against the corrupting people',
     ayahR: 'Al-\'Ankabut 29:30',
-    tafsir: '',
+    tafsir: '( قال ) لوط : ( رب انصرني على القوم المفسدين ) بتحقيق قولي في العذاب .',
+    tafsirEn: '"He", Lot, "said, \'My Lord, help me against the people who spread corruption\'": by making my word about the punishment come true.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "الظَّالِمِينَ"
 ],
@@ -3750,7 +3762,9 @@ ALL_WORDS.push(
     ayahA: 'لِيُحِقَّ ٱلۡحَقَّ وَيُبۡطِلَ <span class="ayah-highlight">ٱلۡبَٰطِلَ</span> وَلَوۡ كَرِهَ ٱلۡمُجۡرِمُونَ',
     ayahT: 'That He should establish the truth and abolish falsehood, even if the criminals disliked it',
     ayahR: 'Al-Anfal 8:8',
-    tafsir: '',
+    tafsir: '( ليحق الحق ) ليثبت الإسلام ، ( ويبطل الباطل ) أي : يفني الكفر ( ولو كره المجرمون ) المشركون .',
+    tafsirEn: '"That He might establish the truth": establish Islam, "and abolish falsehood": that is, wipe out disbelief, "even if the criminals disliked it": the idolaters.',
+    tafsirSource: 'baghawi',
     similarWords: [
     "كَذِب"
 ],
@@ -3835,7 +3849,9 @@ ALL_WORDS.push(
     ayahA: 'قَالَ فَمَا بَالُ <span class="ayah-highlight">ٱلۡقُرُونِ</span> ٱلۡأُولَىٰ',
     ayahT: '[Pharaoh] said, "Then what is the case of the former generations',
     ayahR: 'Taha 20:51',
-    tafsir: '',
+    tafsir: '( قال ) فرعون : ( فما بال القرون الأولى ) ومعنى " البال " : الحال ، أي : ما حال القرون الماضية والأمم الخالية ، مثل قوم نوح وعاد وثمود فيما تدعونني إليه فإنها كانت تعبد الأوثان وتنكر البعث؟ .',
+    tafsirEn: '"He", Pharaoh, "said, \'Then what about the former generations?\'": bal means state, that is: what was the state of the generations that passed and the nations of old, like the people of Noah, Ad and Thamud, regarding what you call me to, since they worshipped idols and denied the resurrection?',
+    tafsirSource: 'baghawi',
     similarWords: [
     "أُمَم"
 ],
@@ -3878,7 +3894,9 @@ ALL_WORDS.push(
     ayahA: '۞وَإِذِ ٱسۡتَسۡقَىٰ مُوسَىٰ لِقَوۡمِهِۦ فَقُلۡنَا ٱضۡرِب بِّعَصَاكَ ٱلۡحَجَرَۖ فَٱنفَجَرَتۡ مِنۡهُ ٱثۡنَتَا عَشۡرَةَ <span class="ayah-highlight">عَيۡنٗاۖ</span> قَدۡ عَلِمَ كُلُّ أُنَاسٖ مَّشۡرَبَهُمۡۖ كُلُواْ وَٱشۡرَبُواْ مِن رِّزۡقِ ٱللَّهِ وَلَا تَعۡثَوۡاْ فِي ٱلۡأَرۡضِ مُفۡسِدِينَ',
     ayahT: 'And [recall] when Moses prayed for water for his people, so We said, "Strike with your staff the stone." And there gushed forth from it twelve springs, and every people knew its watering place. "Eat and drink from the provision of Allah, and do not commit abuse on the earth, spreading corruption',
     ayahR: 'Al-Baqarah 2:60',
-    tafsir: '',
+    tafsir: '{فانفجرت} أي فضرب فانفجرت أي سالت منه. {اثنتا عشرة عيناً} على عدد الأسباط. {قد علم كل أناس مشربهم} موضع شربهم لا يدخل سبط على غيره في شربه.',
+    tafsirEn: '"Then there gushed forth": that is, he struck, and it gushed forth, that is, flowed from it, "twelve springs", by the number of the tribes. "Each people knew its drinking place": the place where they drank; no tribe went into another\'s drinking place.',
+    tafsirSource: 'baghawi',
     similarWords: [
     ""
 ],
