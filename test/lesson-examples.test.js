@@ -127,7 +127,7 @@ t('tafsir quotes are Arabic and short enough to read in the card', function () {
 });
 
 t('most words have a tafsir quote', function () {
-  assert.ok(WORDS.filter(function (w) { return w.tafsir; }).length >= 740);
+  assert.ok(WORDS.filter(function (w) { return w.tafsir; }).length >= 790);
 });
 
 t('every tafsir quote has an English translation, and only those do', function () {
