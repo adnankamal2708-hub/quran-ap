@@ -120,7 +120,7 @@ function _wordUniquenessKey(w) {
  *
  * Each canonical entry stores:
  *   - The base fields (arabic, translit, english, meaning, root, etc.)
- *   - occurrences: Array of { surahId, verseKey, ayahA, ayahT, ayahR, tafsir }
+ *   - occurrences: Array of { surahId, verseKey, ayahA, ayahT, ayahR, tafsir, tafsirEn, tafsirSource }
  *   - surahIds: Array of surah numbers where this word appears
  *   - occ: Total Quranic occurrence count (max across merged members, each of which
  *     stores the same full-Quran count)
@@ -190,7 +190,9 @@ function deduplicateVocabulary() {
           ayahA: gw.ayahA || '',
           ayahT: gw.ayahT || '',
           ayahR: gw.ayahR || '',
-          tafsir: gw.tafsir || ''
+          tafsir: gw.tafsir || '',
+          tafsirEn: gw.tafsirEn || '',
+          tafsirSource: gw.tafsirSource || ''
         });
       }
       
