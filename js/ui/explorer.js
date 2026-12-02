@@ -278,9 +278,11 @@ function showExplorerOccurrence(idx) {
   if (prevBtn) prevBtn.disabled = idx === 0;
   if (nextBtn) nextBtn.disabled = idx >= w.occurrences.length - 1;
   
-  // Hide tafsir on occurrence change
+  // Hide tafsir on occurrence change, and put its button back to "Show"
   var tafsirBox = DOM.get('explorer-tafsir-box');
   if (tafsirBox) tafsirBox.style.display = 'none';
+  var tafsirBtn = DOM.get('explorer-tafsir-btn');
+  if (tafsirBtn) tafsirBtn.innerHTML = iconText('layers', 'Show tafsir');
   
   // Store current occurrence for tafsir loading
   window.__explorerCurrentOcc = occ;
@@ -739,7 +741,7 @@ function wireExplorerEvents(w) {
         var occ = window.__explorerCurrentOcc || (_explorerWord && _explorerWord.occurrences && _explorerWord.occurrences[0]) || _explorerWord;
         tafsirText.innerHTML = tafsirHtml(occ.tafsirEn || '', occ.verseKey, occ.tafsirSource);
         tafsirBox.style.display = 'block';
-        tafsirBtn.innerHTML = iconText('layers', 'Hide Tafsir');
+        tafsirBtn.innerHTML = iconText('layers', 'Hide tafsir');
       }
     };
   }

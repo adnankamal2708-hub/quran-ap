@@ -552,6 +552,19 @@ ts('Explorer — Occurrence Navigation', function() {
     assert.ok(document.getElementById('explorer-ayah-arabic').innerHTML.length > 0);
     assert.strictEqual(document.getElementById('explorer-occ-label').textContent, '1 / 1');
   });
+
+  t('changing occurrence closes the tafsir and resets its button to Show', function() {
+    _explorerWord = TEST_WORDS[0];
+    ['explorer-ayah-arabic', 'explorer-ayah-translation', 'explorer-ayah-ref', 'explorer-occ-label',
+      'explorer-occ-prev', 'explorer-occ-next', 'explorer-tafsir-box', 'explorer-tafsir-btn'].forEach(createEl);
+    var box = document.getElementById('explorer-tafsir-box');
+    var btn = document.getElementById('explorer-tafsir-btn');
+    box.style.display = 'block';
+    btn.innerHTML = 'Hide tafsir';
+    showExplorerOccurrence(0);
+    assert.strictEqual(box.style.display, 'none');
+    assert.ok(/Show tafsir/.test(btn.innerHTML), btn.innerHTML);
+  });
 });
 
 // NOTE: The tafsir daily-limit tests are async (they await the Firestore-backed
