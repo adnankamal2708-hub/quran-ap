@@ -734,10 +734,10 @@ function wireExplorerEvents(w) {
       var isVisible = tafsirBox.style.display === 'block';
       if (isVisible) {
         tafsirBox.style.display = 'none';
-        tafsirBtn.innerHTML = iconText('layers', 'Load Ibn Kathir Tafsir');
+        tafsirBtn.innerHTML = iconText('layers', 'Show tafsir');
       } else {
         var occ = window.__explorerCurrentOcc || (_explorerWord && _explorerWord.occurrences && _explorerWord.occurrences[0]) || _explorerWord;
-        tafsirText.innerHTML = tafsirHtml(occ.tafsirEn || '', occ.verseKey);
+        tafsirText.innerHTML = tafsirHtml(occ.tafsirEn || '', occ.verseKey, occ.tafsirSource);
         tafsirBox.style.display = 'block';
         tafsirBtn.innerHTML = iconText('layers', 'Hide Tafsir');
       }

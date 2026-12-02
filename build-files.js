@@ -73,6 +73,7 @@ const DATA_CORE_FILES = [
 const UI_FILES = [
   'js/ui/dom-helpers.js',
   'js/ui/components.js',
+  'js/ui/tafsir-card.js',
   'js/ui/word-card.js',
   'js/ui/srs-labels.js',
   'js/ui/review-reveal.js',

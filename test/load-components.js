@@ -10,6 +10,9 @@ var path = require('path');
 
 module.exports = function loadComponents() {
   if (typeof global.window === 'undefined') global.window = {};
-  var code = fs.readFileSync(path.join(__dirname, '..', 'js', 'ui', 'components.js'), 'utf8');
-  (0, eval)(code); // indirect eval: declarations become globals
+  // tafsir-card.js follows components.js in the bundle (build-files.js)
+  ['components.js', 'tafsir-card.js'].forEach(function (f) {
+    var code = fs.readFileSync(path.join(__dirname, '..', 'js', 'ui', f), 'utf8');
+    (0, eval)(code); // indirect eval: declarations become globals
+  });
 };

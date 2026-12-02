@@ -155,7 +155,32 @@ t('words sharing an Arabic quote share its English', function () {
 });
 
 console.log('\n📋 Tafsir card');
-vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'js/ui/components.js'), 'utf8'));
+vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'js/ui/tafsir-card.js'), 'utf8'));
+
+t('an al-Baghawi passage names al-Baghawi and links only to his Arabic', function () {
+  var html = global.tafsirHtml('That is, …', '2:255', 'baghawi');
+  assert.ok(/Al-Baghawi, Maʿālim al-Tanzīl, on 2:255\. Translated by Bayan from the Arabic\./.test(html));
+  assert.ok(html.indexOf('https://quran.com/2:255/tafsirs/ar-tafsir-al-baghawi') >= 0);
+  assert.ok(html.indexOf('ibn-kathir') < 0);
+  assert.ok(html.indexOf('English (abridged)') < 0);
+});
+
+t('the card shows al-Baghawi\'s credit for an al-Baghawi occurrence', function () {
+  // Both cards pass the occurrence's own source to tafsirHtml
+  var card = fs.readFileSync(path.join(ROOT, 'js/ui/word-card.js'), 'utf8');
+  var explorer = fs.readFileSync(path.join(ROOT, 'js/ui/explorer.js'), 'utf8');
+  assert.ok(/tafsirHtml\(src\.tafsirEn \|\| '', [^;]*, src\.tafsirSource\)/.test(card), 'word card');
+  assert.ok(/tafsirHtml\(occ\.tafsirEn \|\| '', occ\.verseKey, occ\.tafsirSource\)/.test(explorer), 'explorer');
+});
+
+t('the tafsir buttons name no scholar', function () {
+  ['js/ui/word-card.js', 'js/ui/explorer.js', 'index.html'].forEach(function (f) {
+    var src = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    assert.ok(src.indexOf('Show tafsir (Ibn Kathir)') < 0 && src.indexOf('Load Ibn Kathir Tafsir') < 0, f);
+  });
+  var page = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.ok(page.indexOf('Ibn Kathir — Tafsir') < 0 && page.indexOf('aria-label="Ibn Kathir tafsir"') < 0, 'tafsir box heading');
+});
 
 t('a passage shows in English with its source and both quran.com links', function () {
   var html = global.tafsirHtml('That is, this will certainly happen.', '31:9');

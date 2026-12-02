@@ -823,7 +823,7 @@ function _setTafsirToggle(open) {
   var btn = document.getElementById('ayah-tafsir-btn');
   if (!btn) return;
   btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  btn.textContent = open ? 'Hide tafsir' : 'Show tafsir (Ibn Kathir)';
+  btn.textContent = open ? 'Hide tafsir' : 'Show tafsir';
 }
 
 /** Open the tafsir under the verse, or close it when it is open. */
@@ -838,7 +838,7 @@ function toggleTafsir(w) {
 }
 
 /**
- * Load and display Ibn Kathir tafsir for the current word.
+ * Load and display the tafsir note for the current word.
  * Uses the current occurrence's tafsir if available.
  */
 async function loadTafsir(w) {
@@ -857,7 +857,7 @@ async function loadTafsir(w) {
   if (_tafsirBtnEl) _tafsirBtnEl.style.display = 'none';
   // The commentary ships with the word data, so it shows at once
   var src = occ || (w.occurrences && w.occurrences[0]) || w;
-  document.getElementById('tafsir-text').innerHTML = tafsirHtml(src.tafsirEn || '', src.verseKey || w.verseKey);
+  document.getElementById('tafsir-text').innerHTML = tafsirHtml(src.tafsirEn || '', src.verseKey || w.verseKey, src.tafsirSource);
 }
 
 /**
