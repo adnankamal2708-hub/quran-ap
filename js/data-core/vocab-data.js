@@ -31,7 +31,7 @@
 //   ayahA          — Example ayah in Arabic (with <span> highlights)
 //   ayahT          — Example ayah translation
 //   ayahR          — Example ayah reference (Surah X:Y)
-//   tafsir         — Ibn Kathir tafsir excerpt
+//   tafsir         — Ibn Kathir or al-Baghawi tafsir excerpt (see tafsirSource)
 //   similarWords   — Array of arabic texts of words with similar meaning
 //   oppositeWords  — Array of arabic texts of antonyms
 //   relatedWords   — Array of arabic texts of conceptually related words
