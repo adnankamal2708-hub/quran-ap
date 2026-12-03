@@ -114,8 +114,7 @@ function renderLearnScreen() {
   var $hasVocabExpansion = window.__premium && window.__premium.hasFeature(window.__premium.FEATURES.VOCABULARY_EXPANSION);
   h += '<div class="ls-paths-grid">';
   var $surahTotal = typeof getSurahsWithVocabulary === 'function' ? getSurahsWithVocabulary().length : 0;
-  var $surahProg = typeof getSurahLessonProgress === 'function' ? getSurahLessonProgress() : null;
-  var $surahDone = $surahProg ? $surahProg.completedSurahs : 0;
+  var $surahDone = typeof getCompletedSurahCount === 'function' ? getCompletedSurahCount() : 0;
   var $rfTotal = typeof getTotalRootFamilyCount === 'function' ? getTotalRootFamilyCount() : 0;
   var $rfDone = typeof getCompletedRootFamilyCount === 'function' ? getCompletedRootFamilyCount() : 0;
   var $diffDone = typeof getCompletedDifficultyLevelCount === 'function' ? getCompletedDifficultyLevelCount() : 0;

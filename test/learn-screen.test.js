@@ -86,6 +86,26 @@ test('the lesson is looked up at click time, not when wired', function() {
   assert.deepStrictEqual(calls, ['goToFoundationLesson:4']);
 });
 
+console.log('\n📚 Learn header — Surahs path item');
+
+test('the Surahs item shows the share of surahs completed', function() {
+  global.getSurahsWithVocabulary = function() { return [1, 2, 3, 4]; };
+  global.getCompletedSurahCount = function() { return 1; };
+  // The item shows a percentage only to learners with vocabulary expansion
+  window.__premium = { FEATURES: { VOCABULARY_EXPANSION: 'vx' }, hasFeature: function() { return true; } };
+  try {
+    renderLearnScreen();
+    var html = _els['ls-collapsible-paths'].innerHTML;
+    var item = html.match(/id="ls-path-surah"[^>]*>(?:(?!<\/div>)[\s\S])*?<span class="ls-path-pct">([^<]*)<\/span><\/div>/);
+    assert.ok(item, 'the Surahs item is rendered');
+    assert.strictEqual(item[1], '25%');
+  } finally {
+    delete global.getSurahsWithVocabulary;
+    delete global.getCompletedSurahCount;
+    delete window.__premium;
+  }
+});
+
 // ═══════════════════════════════════════════════════════════════
 // SUMMARY
 // ═══════════════════════════════════════════════════════════════
