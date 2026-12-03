@@ -133,6 +133,9 @@ function renderLearnScreen() {
     h += '<div class="ls-path-item ls-path-locked" id="ls-path-surah" tabindex="0" role="button" aria-label="Learn by surah — Premium feature">' + uiIcon('lock', true) + '<span>Surahs</span> <span class="ls-path-pct" style="color:var(--gold)">Premium</span></div>';
     h += '<div class="ls-path-item ls-path-locked" id="ls-path-roots" tabindex="0" role="button" aria-label="Learn by roots — Premium feature">' + uiIcon('lock', true) + '<span>Roots</span> <span class="ls-path-pct" style="color:var(--gold)">Premium</span></div>';
   }
+  if (typeof getPatternPercent === 'function') {
+    h += '<div class="ls-path-item" id="ls-path-patterns" tabindex="0" role="button" aria-label="Word patterns">' + _lsIcon('shuffle', 14) + ' <span>Patterns</span> <span class="ls-path-pct">' + getPatternPercent() + '%</span></div>';
+  }
   h += '<div class="ls-path-item" id="ls-path-difficulty" tabindex="0" role="button" aria-label="Learn by difficulty">' + _lsIcon('target', 14) + ' <span>Difficulty</span> <span class="ls-path-pct">' + Math.round(($diffDone / 5) * 100) + '%</span></div>';
   h += '<div class="ls-path-item" id="ls-path-quiz" tabindex="0" role="button" aria-label="Take a quiz">' + _lsIcon('bolt', 14) + ' <span>Quiz</span> <span class="ls-path-pct">' + uiIcon('bolt', true) + '</span></div>';
   h += '</div>'
@@ -227,6 +230,7 @@ function wireLearnScreenEvents() {
   });
   $lwire('ls-path-surah', openSurahStudy);
   $lwire('ls-path-roots', openRootList);
+  $lwire('ls-path-patterns', function() { if (typeof showPatternList === 'function') showPatternList(); });
   $lwire('ls-path-qaida', function() {
     if (typeof joinTrack === 'function') joinTrack('qaida');
     if (typeof switchView === 'function') switchView('track', { trackId: 'qaida' });

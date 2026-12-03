@@ -85,6 +85,10 @@ function _switchViewCore(viewName, options) {
     if (typeof renderQuranMap === 'function') renderQuranMap();
     else if (window.__diag) window.__diag.warn('App', 'switchView', 'renderQuranMap() not found');
   }
+  if (viewName === 'pattern-lesson') {
+    if (typeof renderPatternLesson === 'function') renderPatternLesson();
+    else if (window.__diag) window.__diag.warn('App', 'switchView', 'renderPatternLesson() not found');
+  }
   if (viewName === 'root-lesson') {
     if (typeof renderRootLesson === 'function') renderRootLesson();
     else if (window.__diag) window.__diag.warn('App', 'switchView', 'renderRootLesson() not found');
@@ -204,6 +208,7 @@ function _updateActiveTab(viewName, navContext) {
     tracks: 'tab-learn',
     track: 'tab-learn',
     'root-lesson': 'tab-learn',
+    'pattern-lesson': 'tab-learn',
     'qaida-lesson': 'tab-learn',
     'salah-lesson': 'tab-learn',
     'my-path-check': 'tab-home',

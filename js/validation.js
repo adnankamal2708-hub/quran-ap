@@ -18,7 +18,7 @@ window.__validation = (function() {
   var VALID_ROUTES = [
     'dashboard', 'tracks', 'track', 'learn', 'quiz', 'list',
     'explorer', 'auth', 'profile', 'settings', 'test', 'root-lesson', 'qaida-lesson',
-    'salah-lesson', 'tajweed-lesson', 'daily-ayah', 'quran-map', 'my-path-check', 'my-path',
+    'salah-lesson', 'tajweed-lesson', 'daily-ayah', 'quran-map', 'my-path-check', 'my-path', 'pattern-lesson',
   ];
 
   /** Map of route → required DOM element ID */
@@ -28,6 +28,7 @@ window.__validation = (function() {
     track: 'view-track',
     test: 'view-test',
     'root-lesson': 'view-root-lesson',
+    'pattern-lesson': 'view-pattern-lesson',
     'qaida-lesson': 'view-qaida-lesson',
     'salah-lesson': 'view-salah-lesson',
     'tajweed-lesson': 'view-tajweed-lesson',

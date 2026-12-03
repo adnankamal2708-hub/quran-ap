@@ -9198,6 +9198,18 @@ body::before {
   font-size: var(--text-xl);
   color: var(--text-muted);
 }
+/* Word patterns: the pattern itself, shown large (js/ui/pattern-lesson-ui.js) */
+.pattern-mould {
+  margin: 0;
+  padding: var(--spacing-lg);
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius-card);
+  font-family: var(--arabic);
+  font-size: var(--text-3xl);
+  color: var(--gold);
+}
 .root-lesson-meaning {
   margin: 0;
   font-family: var(--serif);
@@ -9272,6 +9284,9 @@ body::before {
   font-family: var(--arabic);
   font-size: var(--text-base);
   color: var(--text);
+}
+.root-lesson-word-also .pattern-root {
+  font-size: var(--text-lg);
 }
 .root-body {
   padding: var(--spacing-lg);

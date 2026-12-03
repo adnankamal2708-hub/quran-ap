@@ -67,6 +67,7 @@ const DATA_CORE_FILES = [
   'js/data-core/app-facts.js',
   'js/data-core/saved-verses.js',
   'js/data-core/review-allowance.js',
+  'js/data-core/sarf-patterns.js',
 ];
 
 // UI modules in dependency order
@@ -85,6 +86,7 @@ const UI_FILES = [
   'js/ui/exercise-ui.js',
   'js/ui/placement-ui.js',
   'js/ui/root-lesson-ui.js',
+  'js/ui/pattern-lesson-ui.js',
   'js/ui/daily-ayah-steps.js',
   'js/ui/daily-ayah-ui.js',
   'js/ui/word-by-word-steps.js',
@@ -138,6 +140,7 @@ const UI_FILES = [
 const APP_FILES = [
   'js/i18n/strings-en.js',
   'js/i18n/strings-en-path.js',
+  'js/i18n/strings-en-patterns.js',
   'js/services/config.js',
   'js/services/auth-service.js',
   'js/services/sync-service.js',
@@ -159,6 +162,7 @@ const APP_FILES = [
   'js/salah/salah-exercises.js',
   'js/tajweed/tajweed-exercises.js',
   'js/exercises/root-lesson.js',
+  'js/exercises/pattern-lesson.js',
   'js/exercises/quiz-verse.js',
   'js/exercises/quiz-tiles.js',
 ].concat(UI_FILES).concat([

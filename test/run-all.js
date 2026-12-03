@@ -95,6 +95,7 @@ var TESTS = [
   "share-card.test.js",
   "word-forms.test.js",
   "root-lesson.test.js",
+  "pattern-lesson.test.js",
   "drill-ui.test.js",
   "qaida-data.test.js",
   "qaida-lessons.test.js",
