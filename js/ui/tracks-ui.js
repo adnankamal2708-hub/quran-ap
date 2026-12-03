@@ -98,6 +98,8 @@ function _joinedTrackCard(trackId, isMain, canLeave) {
   if (percent !== null) {
     h += '<span class="track-card-bar" aria-hidden="true"><span style="width:' + Math.min(100, percent) + '%"></span></span>';
   }
+  // Looks like a button so the card reads as tappable; only the main track's is gold
+  h += '<span class="btn btn-sm' + (isMain ? '' : ' btn-outline') + ' track-card-cta">' + _trEsc(t('tracks.continue')) + '</span>';
   h += '</button>';
   h += '<button type="button" class="track-card-more" data-action="menu" aria-haspopup="menu" aria-expanded="false"' +
     ' aria-label="' + _trEsc(t('tracks.menu', { track: name })) + '">⋯</button>';

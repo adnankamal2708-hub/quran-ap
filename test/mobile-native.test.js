@@ -114,13 +114,17 @@ test('the header fits 320px at the largest text size', function () {
   assert.ok(narrow, 'Beta is hidden at 360px and narrower (its inline display needs !important)');
 });
 
-test('the smallest text is 12px on touch screens, not 11px', function () {
-  var coarse = '';
-  var re = /@media \(pointer: coarse\)\s*\{([\s\S]*?)\n\}/g;
-  var m;
-  while ((m = re.exec(css))) coarse += m[1];
-  assert.ok(/:root\s*\{[^}]*--text-xs:\s*0\.75rem/.test(coarse), '--text-xs is 0.75rem on phones');
-  assert.ok(/--text-xs:\s*0\.6875rem/.test(css), 'laptops keep 11px');
+test('the smallest text is 13px on every screen; no touch override shrinks it', function () {
+  assert.ok(/--text-xs:\s*0\.8125rem/.test(css), '--text-xs is 13px');
+  assert.ok(!/--text-xs:\s*0\.(6875|75)rem/.test(css), 'no 11px or 12px override');
+});
+
+test('header controls are at least 44px', function () {
+  ['theme-btn', 'user-avatar-small'].forEach(function (cls) {
+    var r = rule(new RegExp('\\n\\.' + cls + '(?=\\s*\\{)')) || '';
+    assert.ok(/width:\s*44px/.test(r) && /height:\s*44px/.test(r), cls + ' is 44x44');
+  });
+  assert.ok(/min-height:\s*44px/.test(rule(/\n\.header-signin-link\s*/) || ''), 'Sign in link is 44px tall');
 });
 
 console.log('\nResults: ' + passed + ' passed, ' + failed + ' failed');

@@ -239,6 +239,15 @@ test('the "⋯" menu holds Make main track and Leave track, hidden until opened'
   assert.ok(toggle.indexOf('aria-label="Options for Word meanings"') >= 0);
 });
 
+test('the main track card shows a gold Continue inside its open button', function() {
+  renderTracks();
+  var cta = tagsWithClass(cards()[0], 'track-card-cta');
+  assert.strictEqual(cta.length, 1, cards()[0]);
+  assert.ok(/class="btn btn-sm track-card-cta"/.test(cta[0]), cta[0]);
+  assert.ok(cards()[0].indexOf('>Continue<') >= 0);
+  assert.ok(cards()[0].indexOf('track-card-cta') < cards()[0].indexOf('track-card-more'), 'inside the open button');
+});
+
 test('tapping a joined card opens its path', function() {
   renderTracks();
   clickAction('view-tracks', { 'data-action': 'open', 'data-track': 'words' });

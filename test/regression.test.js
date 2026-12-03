@@ -204,16 +204,16 @@ suite('Typography System', function() {
   });
 
   test('typography scale includes all needed font-size values', function() {
-    assert.ok(cssContains('--text-xs: 0.6875rem'), 'text-xs should be 11px (the readable floor)');
-    assert.ok(cssContains('--text-sm: 0.75rem'), 'text-sm should be 12px');
+    assert.ok(cssContains('--text-xs: 0.8125rem'), 'text-xs should be 13px (the readable floor)');
+    assert.ok(cssContains('--text-sm: 0.8125rem'), 'text-sm is raised to the 13px floor');
     assert.ok(cssContains('--text-base: 0.875rem'), 'text-base should be 14px');
     assert.ok(cssContains('--text-lg: 1.125rem'), 'text-lg should be 18px');
     assert.ok(cssContains('--text-xl: 1.5rem'), 'text-xl should be 24px');
     assert.ok(cssContains('--text-2xl: 1.875rem'), 'text-2xl should be 30px');
     assert.ok(cssContains('--text-3xl: 2.625rem'), 'text-3xl should be 42px');
     assert.ok(cssContains('--text-4xl: 3.25rem'), 'text-4xl should be 52px');
-    assert.ok(cssContains('--text-2xs: 0.6875rem'), 'text-2xs is raised to the 11px floor');
-    assert.ok(cssContains('--text-3xs: 0.6875rem'), 'text-3xs is raised to the 11px floor');
+    assert.ok(cssContains('--text-2xs: 0.8125rem'), 'text-2xs is raised to the 13px floor');
+    assert.ok(cssContains('--text-3xs: 0.8125rem'), 'text-3xs is raised to the 13px floor');
   });
 
   test('muted gold text passes WCAG AA contrast on every surface', function() {
@@ -241,7 +241,7 @@ suite('Typography System', function() {
       'text uses --gold-muted, not --gold-dim');
   });
 
-  test('no text is set below 11px', function() {
+  test('no text is set below 13px', function() {
     // About 170 rules used 7–10px (bottom-nav labels, header stats, plan
     // features). SVG ring labels are exempt: their size is in viewBox units.
     var tooSmall = [];
@@ -251,9 +251,28 @@ suite('Typography System', function() {
       if (/goal-ring-text|db-ring-text/.test(m[1])) continue;
       // Sizes are in rem: 1rem is 16px at the Normal text size
       var size = m[2].match(/font-size:\s*(\d+(?:\.\d+)?)rem/);
-      if (size && parseFloat(size[1]) * 16 < 11) tooSmall.push(m[1].trim().split('\n').pop() + ' ' + size[1] + 'rem');
+      if (size && parseFloat(size[1]) * 16 < 13) tooSmall.push(m[1].trim().split('\n').pop() + ' ' + size[1] + 'rem');
     }
-    assert.deepStrictEqual(tooSmall, [], 'rules below 11px: ' + tooSmall.slice(0, 5).join('; '));
+    assert.deepStrictEqual(tooSmall, [], 'rules below 13px: ' + tooSmall.slice(0, 5).join('; '));
+    var vars = cssContent.match(/--(?:text|heading)-[\w-]+:\s*(\d*\.?\d+)rem/g) || [];
+    vars.forEach(function(v) {
+      assert.ok(parseFloat(v.split(':')[1]) * 16 >= 13, v + ' is below 13px');
+    });
+    // Inline styles in the page and in rendered markup
+    var sources = [path.join(__dirname, '..', 'index.html')];
+    (function walk(dir) {
+      fs.readdirSync(dir).forEach(function(f) {
+        var full = path.join(dir, f);
+        if (fs.statSync(full).isDirectory()) { if (f !== 'data' && f !== 'quran') walk(full); }
+        else if (/\.js$/.test(f) && !/\.min\.js$/.test(f)) sources.push(full);
+      });
+    })(path.join(__dirname, '..', 'js'));
+    var inline = [];
+    sources.forEach(function(file) {
+      var hits = fs.readFileSync(file, 'utf8').match(/font-size:\s*(?:[0-9]|1[0-2])(?:\.\d+)?px/g) || [];
+      if (hits.length) inline.push(path.basename(file) + ' x' + hits.length);
+    });
+    assert.deepStrictEqual(inline, [], 'inline sizes below 13px');
   });
 
   test('no font-weight: 450 exists (Inter only has 300,400,500,600,700)', function() {
@@ -265,7 +284,7 @@ suite('Typography System', function() {
   });
 
   test('heading scale values are consistent', function() {
-    assert.ok(cssContains('--heading-sm: 0.6875rem'), 'heading-sm should be 11px');
+    assert.ok(cssContains('--heading-sm: 0.8125rem'), 'heading-sm is raised to the 13px floor');
     assert.ok(cssContains('--heading-base: 0.8125rem'), 'heading-base should be 13px');
     assert.ok(cssContains('--heading-lg: 1rem'), 'heading-lg should be 16px');
     assert.ok(cssContains('--heading-xl: 1.25rem'), 'heading-xl should be 20px');
@@ -821,6 +840,20 @@ suite('View Switch Scroll Protection', function() {
     assert.ok(/flex-direction:\s*column/.test(last), 'last .lesson-header-actions rule stacks its children');
     assert.ok(/\.lesson-header-actions \.continue-lesson-btn \{[^}]*text-overflow:\s*ellipsis/.test(cssContent),
       'long lesson titles end in an ellipsis');
+  });
+
+  test('Learn lesson picker is folded into a closed menu above the word', function() {
+    // Arrows, mode picker and lesson button pushed the Arabic word below
+    // the fold on phones; they now sit behind a "Change lesson" summary.
+    var html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    var menu = html.match(/<details class="lesson-header lesson-menu" id="lesson-menu">([\s\S]*?)<\/details>/);
+    assert.ok(menu, 'lesson header is a <details> closed by default');
+    assert.ok(/<summary class="lesson-menu-summary">[\s\S]*?Change lesson[\s\S]*?<\/summary>/.test(menu[1]), 'summary says Change lesson');
+    ['prev-lesson-btn', 'surah-select', 'continue-learning-btn'].forEach(function(id) {
+      assert.ok(menu[1].indexOf('id="' + id + '"') >= 0, id + ' is inside the menu');
+    });
+    assert.ok(/\.lesson-menu \.continue-lesson-btn \{[^}]*background:\s*transparent/.test(cssContent),
+      'the lesson button inside the menu is not gold');
   });
 
   test('Words filter rows are labelled and stay on one line', function() {

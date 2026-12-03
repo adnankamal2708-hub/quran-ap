@@ -397,7 +397,7 @@
           if (el && !el.hasAttribute('data-safeguard-fallback')) {
             el.setAttribute('data-safeguard-fallback', 'true');
             el.innerHTML = fallbackHTML ||
-              '<div style="text-align:center;padding:20px;color:var(--text-muted, #8a8070);font-size:12px">' +
+              '<div style="text-align:center;padding:20px;color:var(--text-muted, #8a8070);font-size:13px">' +
               (typeof uiIcon === 'function' ? uiIcon('alert-triangle') : '') + '<strong>' + name + '</strong> encountered an error. ' +
               'Other sections should still work.' +
               '</div>';
@@ -471,13 +471,13 @@
       '<div style="text-align:center;padding:24px 16px">' +
         '<div style="font-size:40px;margin-bottom:12px">' + (typeof uiIcon === 'function' ? uiIcon('book-open', true) : '') + '</div>' +
         '<h2 style="font-size:16px;color:var(--gold-light, #e8c97a);margin:0 0 6px">Bayan</h2>' +
-        '<p style="font-size:12px;color:var(--text-muted, #8a8070);line-height:1.5;margin:0 0 16px">' +
+        '<p style="font-size:13px;color:var(--text-muted, #8a8070);line-height:1.5;margin:0 0 16px">' +
           'Loading your learning experience\u2026' +
         '</p>' +
         '<button class="btn btn-sm" onclick="window.location.reload()" ' +
-          'style="min-height:36px;padding:8px 20px;font-size:12px">\u21BB Reload</button>' +
+          'style="min-height:36px;padding:8px 20px;font-size:13px">\u21BB Reload</button>' +
         (issueCount > 0
-          ? '<div style="margin-top:12px;font-size:11px;color:var(--text-muted, #8a8070);opacity:0.5">' +
+          ? '<div style="margin-top:12px;font-size:13px;color:var(--text-muted, #8a8070);opacity:0.5">' +
             issueCount + ' startup issue(s) detected. See console for details.</div>'
           : '') +
       '</div>';
@@ -531,13 +531,13 @@
   function getIssuesHTML() {
     var issues = getIssues();
     if (issues.length === 0) {
-      return '<div style="color:var(--green, #4a9e6b);font-size:11px">\u2713 No startup issues detected.</div>';
+      return '<div style="color:var(--green, #4a9e6b);font-size:13px">\u2713 No startup issues detected.</div>';
     }
-    var html = '<div style="font-size:11px;color:var(--gold-muted);margin-bottom:4px">' +
+    var html = '<div style="font-size:13px;color:var(--gold-muted);margin-bottom:4px">' +
       issues.length + ' startup issue(s):</div>';
     for (var i = 0; i < issues.length; i++) {
       var icon = issues[i].type === 'dom' ? '\uD83D\uDD32' : issues[i].type === 'css' ? '\uD83C\uDFA8' : '\uD83D\uDD24';
-      html += '<div style="font-size:11px;color:var(--text-muted, #8a8070);padding:2px 0">' +
+      html += '<div style="font-size:13px;color:var(--text-muted, #8a8070);padding:2px 0">' +
         icon + ' ' + issues[i].detail + '</div>';
     }
     return html;

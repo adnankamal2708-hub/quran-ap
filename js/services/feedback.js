@@ -181,7 +181,7 @@
         '<div style="font-size:16px;font-weight:600;color:var(--text)">' + uiIcon('message-circle') + 'Send Feedback</div>' +
         '<button id="fb-close" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:18px;padding:4px;line-height:1" aria-label="Close">' + uiIcon('x', true) + '</button>' +
       '</div>' +
-      '<div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;line-height:1.5">' +
+      '<div style="font-size:13px;color:var(--text-muted);margin-bottom:12px;line-height:1.5">' +
         'Help improve Bayan. Your feedback helps make the app better for everyone. ' +
         'For account or support issues, email ' +
         '<a href="mailto:' + SUPPORT_EMAIL + '" style="color:var(--gold);text-decoration:underline;text-underline-offset:2px">' + SUPPORT_EMAIL + '</a>.' +
@@ -193,10 +193,10 @@
         ' aria-label="Your feedback" name="feedback"></textarea>' +
       '<input id="fb-email" name="email" type="email" maxlength="320" placeholder="Email (optional — if you want a reply)"' +
         ' style="width:100%;background:var(--bg);border:1px solid var(--border);' +
-        'border-radius:var(--radius-sm);color:var(--text);font-size:12px;padding:10px;' +
+        'border-radius:var(--radius-sm);color:var(--text);font-size:13px;padding:10px;' +
         'margin-top:8px;font-family:var(--body);outline:none;box-sizing:border-box"' +
         ' aria-label="Email address" />' +
-      '<div id="fb-status" style="font-size:11px;margin-top:8px;min-height:18px;color:var(--text-muted)"></div>' +
+      '<div id="fb-status" style="font-size:13px;margin-top:8px;min-height:18px;color:var(--text-muted)"></div>' +
       '<button id="fb-submit" style="width:100%;background:var(--gold);color:var(--on-gold);' +
         'border:none;border-radius:var(--radius-btn);padding:10px;font-size:13px;' +
         'font-weight:500;cursor:pointer;margin-top:10px;font-family:var(--body)">Send Feedback</button>';

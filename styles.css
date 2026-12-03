@@ -78,22 +78,22 @@ html[data-text-size="larger"] { font-size: 130%; }
   --duration-xslow: 600ms;
   
   /* Typography scale */
-  --text-xs: 0.6875rem;
-  --text-sm: 0.75rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.8125rem;
   --text-base: 0.875rem;
   --text-lg: 1.125rem;
   --text-xl: 1.5rem;
   --text-2xl: 1.875rem;
   --text-3xl: 2.625rem;
   --text-4xl: 3.25rem;
-  --heading-sm: 0.6875rem;
+  --heading-sm: 0.8125rem;
   --heading-base: 0.8125rem;
   --heading-lg: 1rem;
   --heading-xl: 1.25rem;
   --heading-2xl: 1.75rem;
 
-  --text-2xs: 0.6875rem;
-  --text-3xs: 0.6875rem;--spacing-xs: 4px;
+  --text-2xs: 0.8125rem;
+  --text-3xs: 0.8125rem;--spacing-xs: 4px;
   --spacing-sm: 8px;
   --spacing-md: 12px;
   --spacing-lg: 16px;
@@ -1026,7 +1026,7 @@ body::before {
   margin-bottom: 4px;
 }
 .premium-locked-desc {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--text-muted);
   line-height: 1.6;
   margin-bottom: 12px;
@@ -2489,8 +2489,8 @@ body::before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   background: none;
   border: 1px solid var(--border);
@@ -2520,8 +2520,8 @@ body::before {
   justify-content: center;
   padding: 0;
   border: 0;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--gold);
   color: var(--on-gold);
@@ -2538,6 +2538,9 @@ body::before {
 
 /* The header's one account link for guests; no separate "Guest" label */
 .header-signin-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: var(--text-sm);
   color: var(--gold);
   text-decoration: underline;
@@ -8267,6 +8270,39 @@ body::before {
   transform: scale(0.97);
 }
 
+/* The lesson picker is a closed "Change lesson" menu so the Arabic word
+   comes first; Next is the screen's one gold action. */
+.lesson-menu {
+  padding: 0;
+  box-shadow: none;
+}
+
+.lesson-menu-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.lesson-menu-summary::-webkit-details-marker { display: none; }
+
+.lesson-menu[open] .lesson-menu-summary svg { transform: rotate(180deg); }
+
+.lesson-menu[open] { padding: 0 12px 10px; }
+
+.lesson-menu[open] .lesson-menu-summary { padding: 0; }
+
+.lesson-menu .continue-lesson-btn {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
 /* ── Collapsible sections polish ─────────────────────────── */
 .ls-collapsible {
   margin-bottom: 8px;
@@ -8406,9 +8442,9 @@ body::before {
   position: absolute;
 }
 
-.header-signin-link::after { inset: -17px -6px; }
+.header-signin-link::after { inset: -2px -6px; }
 .theme-btn::after,
-.user-avatar-small::after { inset: -6px; }
+.user-avatar-small::after { inset: -2px; }
 .onboarding-skip-btn::after { content: ''; position: absolute; inset: -10px -4px; }
 .guest-notice-action::after { inset: -13px -4px; }
 .guest-notice-close::after { inset: 0 -11px; }
@@ -8703,6 +8739,10 @@ body::before {
   display: block;
   height: 100%;
   background: var(--gold);
+}
+.track-card-cta {
+  margin-top: var(--spacing-sm);
+  pointer-events: none;
 }
 .track-card-more {
   position: absolute;
@@ -9643,12 +9683,12 @@ body::before {
 .quiz-empty { text-align: center; padding: 20px; color: var(--text-muted); font-size: 0.8125rem; }
 .quiz-rel-context { font-size: var(--text-xs); color: var(--text-muted); margin-top: 6px; padding: 6px 8px; background: var(--surface2); border-radius: 6px; line-height: 1.5; }
 .quiz-result-line { font-size: 0.875rem; font-weight: 500; color: var(--gold); margin-bottom: 4px; }
-.quiz-milestone { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; padding: 10px 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; font-size: 0.75rem; line-height: 1.5; }
+.quiz-milestone { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; padding: 10px 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; font-size: 0.8125rem; line-height: 1.5; }
 .quiz-milestone-icon { color: var(--text-muted); flex-shrink: 0; }
 .quiz-milestone-text { color: var(--text); flex: 1; }
 
 /* ── Pre-lesson review prompt (lesson screen) ── */
-.pre-lesson-review { display: flex; align-items: flex-start; gap: 8px; margin: 8px 12px; padding: 10px 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; font-size: 0.75rem; line-height: 1.5; }
+.pre-lesson-review { display: flex; align-items: flex-start; gap: 8px; margin: 8px 12px; padding: 10px 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; font-size: 0.8125rem; line-height: 1.5; }
 .pre-lesson-review-icon { color: var(--text-muted); flex-shrink: 0; }
 .pre-lesson-review-body { flex: 1; }
 .pre-lesson-review-msg { font-weight: 500; color: var(--text); margin-bottom: 8px; }
@@ -9919,8 +9959,6 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 button, a, label, select, [role="button"], [role="tab"] { touch-action: manipulation; }
 button, [role="button"], [role="tab"], .nav-tab { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 @media (pointer: coarse) {
-  /* 11px is hard to read on a phone held at arm's length; the smallest text becomes 12px. */
-  :root { --text-xs: 0.75rem; }
   input, textarea, select { font-size: max(16px, 1rem); }
   /* The app's own fields set smaller sizes with class rules; lift them too. */
   .search-input, .notes-input, .auth-input, .lesson-header-actions .auth-input,

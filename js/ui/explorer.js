@@ -102,7 +102,7 @@ function renderExplorerLocked(w) {
     '<div class="profile-subsection" style="border:1px solid var(--gold-dim);border-radius:var(--radius-card);padding:16px;text-align:center;margin-top:12px">' +
       '<div style="font-size:24px;margin-bottom:6px">' + uiIcon('lock', true) + '</div>' +
       '<div style="font-family:var(--serif);font-size:15px;color:var(--gold-light);margin-bottom:6px">Vocabulary Expansion</div>' +
-      '<div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:12px">' +
+      '<div style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:12px">' +
         'The Free plan includes the 300 most frequent Quranic words. This word is part of the extended vocabulary — upgrade to Premium to unlock its full word detail: meanings, occurrences, tafsir, relationships, and study tools.' +
       '</div>' +
       '<button class="btn btn-sm" type="button" onclick="if(window.__premium)window.__premium.requestUpgrade(\'vocabulary-expansion\')">' + uiIcon('star') + 'Upgrade to Premium</button>' +
@@ -300,7 +300,7 @@ function renderExplorerSurahLinks(w) {
   if (w.surahId && surahIds.indexOf(w.surahId) < 0) surahIds.push(w.surahId);
   
   if (surahIds.length === 0) {
-    container.innerHTML = '<span style="font-size:11px;color:var(--text-muted)">No surah data</span>';
+    container.innerHTML = '<span style="font-size:13px;color:var(--text-muted)">No surah data</span>';
     return;
   }
   

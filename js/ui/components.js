@@ -50,7 +50,7 @@ function createEmptyState(opts) {
     html += '<div style="font-size:48px;margin-bottom:16px;line-height:1;opacity:0.7" aria-hidden="true">' + opts.icon + '</div>';
   }
   if (opts.title) html += '<div style="font-size:16px;font-weight:600;color:var(--text);margin-bottom:8px">' + opts.title + '</div>';
-  if (opts.message) html += '<div style="font-size:12px;color:var(--text-muted);margin-bottom:16px;line-height:1.5;max-width:320px;margin-left:auto;margin-right:auto">' + opts.message + '</div>';
+  if (opts.message) html += '<div style="font-size:13px;color:var(--text-muted);margin-bottom:16px;line-height:1.5;max-width:320px;margin-left:auto;margin-right:auto">' + opts.message + '</div>';
   el.innerHTML = '';
   el.insertAdjacentHTML('beforeend', html);
   if (opts.actionLabel && opts.actionOnClick) {
@@ -287,7 +287,7 @@ function createBadge(text, variant) {
     info: 'var(--blue)',
     gold: 'var(--gold)',
   };
-  badge.style.cssText = 'display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;background:' + (colors[variant] || colors.default) + '22;color:' + (colors[variant] || colors.default) + ';line-height:1.4';
+  badge.style.cssText = 'display:inline-block;padding:2px 8px;border-radius:4px;font-size:13px;font-weight:600;background:' + (colors[variant] || colors.default) + '22;color:' + (colors[variant] || colors.default) + ';line-height:1.4';
   badge.textContent = text;
   return badge;
 }

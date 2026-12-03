@@ -85,6 +85,7 @@ var STRINGS = {
     'tracks.makeMain': 'Make main track',
     'tracks.leave': 'Leave track',
     'tracks.join': 'Join',
+    'tracks.continue': 'Continue',
     'tracks.main': 'Your course',
     'tracks.allWords': 'All words',
     'tracks.roots': 'Roots',

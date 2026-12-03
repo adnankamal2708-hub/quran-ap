@@ -679,7 +679,7 @@ function _refreshDataExportButtons() {
   if (importBtn) {
     importBtn.innerHTML = has
       ? uiIcon('download-cloud') + 'Import Learning Data'
-      : uiIcon('lock') + 'Import Learning Data <span style="color:var(--gold);font-size:11px;margin-left:4px">Premium</span>';
+      : uiIcon('lock') + 'Import Learning Data <span style="color:var(--gold);font-size:13px;margin-left:4px">Premium</span>';
   }
 }
 
@@ -874,7 +874,7 @@ function renderProfileProgress() {
     for (var si = 0; si < Math.min(3, lowestList.length); si++) {
       var sc = lowestList[si];
       var sName = typeof getSurahInfo === 'function' && getSurahInfo(sc.surahId) ? getSurahInfo(sc.surahId).name : 'Surah ' + sc.surahId;
-      h += '<div class="profile-bar-row"><span class="profile-bar-label" style="font-size:11px;min-width:70px">' + sName + '</span><div class="profile-bar-track"><div class="profile-bar-fill ' + (sc.estimatedComprehension >= 50 ? 'profile-fill-gold' : 'profile-fill-red') + '" style="width:' + Math.max(1, sc.estimatedComprehension) + '%"></div></div><span class="profile-bar-value" style="font-size:11px">' + sc.estimatedComprehension + '%</span></div>';
+      h += '<div class="profile-bar-row"><span class="profile-bar-label" style="font-size:13px;min-width:70px">' + sName + '</span><div class="profile-bar-track"><div class="profile-bar-fill ' + (sc.estimatedComprehension >= 50 ? 'profile-fill-gold' : 'profile-fill-red') + '" style="width:' + Math.max(1, sc.estimatedComprehension) + '%"></div></div><span class="profile-bar-value" style="font-size:13px">' + sc.estimatedComprehension + '%</span></div>';
     }
     if (lowestList.length > 3) {
       h += '<div class="pui-value-sm pui-muted pui-center" style="margin-top:4px">+' + (lowestList.length - 3) + ' more surahs</div>';
@@ -962,7 +962,7 @@ function renderProfileInsights() {
   var h = '';
 
   if (!analytics) {
-    h += '<div style="padding:12px;text-align:center;font-size:11px;color:var(--text-muted)">' +
+    h += '<div style="padding:12px;text-align:center;font-size:13px;color:var(--text-muted)">' +
       'Start learning to unlock insights about your progress. Study words and complete reviews to build your learning profile.' +
       '</div>';
     container.innerHTML = h;
@@ -982,7 +982,7 @@ function renderProfileInsights() {
     h += '<div class="profile-subsection" style="border:1px solid var(--gold-dim);border-radius:var(--radius-card);padding:16px;text-align:center">';
     h += '<div style="font-size:24px;margin-bottom:6px">' + uiIcon('trend', true) + '</div>';
     h += '<div style="font-family:var(--serif);font-size:15px;color:var(--gold-light);margin-bottom:6px">Advanced Insights</div>';
-    h += '<div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:12px">' +
+    h += '<div style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:12px">' +
       'Track your progress trends, view weekly and monthly summaries, and get personalized learning forecasts with Premium.' +
       '</div>';
     h += '<button class="btn btn-sm" type="button" onclick="if(window.__premium)window.__premium.requestUpgrade(\'advanced-insights\')">' + uiIcon('star') + 'Upgrade to Premium</button>';
@@ -1021,7 +1021,7 @@ function renderProfileInsights() {
       h += '<div class="profile-subsection-title">' + uiIcon('fire') + 'Strongest Roots</div>';
       for (var sri = 0; sri < Math.min(profile.strongRoots.length, 5); sri++) {
         var sr = profile.strongRoots[sri];
-        h += '<div class="profile-bar-row"><span class="profile-bar-label" style="font-size:11px">' + sr.root + '</span><span style="font-size:11px;color:var(--text-muted);flex:1">' + (sr.rootMeaning || '') + '</span><span class="profile-bar-value" style="font-size:11px;color:var(--green)">' + sr.masteryScore + '%</span></div>';
+        h += '<div class="profile-bar-row"><span class="profile-bar-label" style="font-size:13px">' + sr.root + '</span><span style="font-size:13px;color:var(--text-muted);flex:1">' + (sr.rootMeaning || '') + '</span><span class="profile-bar-value" style="font-size:13px;color:var(--green)">' + sr.masteryScore + '%</span></div>';
       }
       h += '</div>';
     }
@@ -1030,7 +1030,7 @@ function renderProfileInsights() {
       h += '<div class="profile-subsection-title">' + uiIcon('leaf') + 'Needs Practice</div>';
       for (var wri = 0; wri < Math.min(profile.weakRoots.length, 5); wri++) {
         var wr = profile.weakRoots[wri];
-        h += '<div class="profile-bar-row"><span class="profile-bar-label" style="font-size:11px">' + wr.root + '</span><span style="font-size:11px;color:var(--text-muted);flex:1">' + (wr.rootMeaning || '') + '</span><span class="profile-bar-value" style="font-size:11px;color:var(--red)">' + wr.masteryScore + '%</span></div>';
+        h += '<div class="profile-bar-row"><span class="profile-bar-label" style="font-size:13px">' + wr.root + '</span><span style="font-size:13px;color:var(--text-muted);flex:1">' + (wr.rootMeaning || '') + '</span><span class="profile-bar-value" style="font-size:13px;color:var(--red)">' + wr.masteryScore + '%</span></div>';
       }
       h += '</div>';
     }
@@ -1051,7 +1051,7 @@ function renderProfileInsights() {
     if (periods && periods.consistency !== undefined) {
       h += '<div class="profile-subsection">';
       h += '<div class="profile-subsection-title">' + uiIcon('target') + 'Consistency</div>';
-      h += '<div class="profile-bar-row"><span class="profile-bar-label" style="font-size:11px">Active days</span><div class="profile-bar-track"><div class="profile-bar-fill" style="width:' + periods.consistency + '%;background:var(--gold)"></div></div><span class="profile-bar-value" style="font-size:11px">' + periods.consistency + '%</span></div>';
+      h += '<div class="profile-bar-row"><span class="profile-bar-label" style="font-size:13px">Active days</span><div class="profile-bar-track"><div class="profile-bar-fill" style="width:' + periods.consistency + '%;background:var(--gold)"></div></div><span class="profile-bar-value" style="font-size:13px">' + periods.consistency + '%</span></div>';
       h += '</div>';
     }
 
@@ -1330,11 +1330,11 @@ function _showProfileFallback() {
     '<div class="profile-skeleton-card" style="text-align:center;padding:40px 20px">' +
       '<div style="font-size:48px;margin-bottom:12px;opacity:0.6">' + uiIcon('book-open', true) + '</div>' +
       '<div style="font-size:16px;color:var(--gold-light,#e8c97a);margin-bottom:8px;font-weight:500">Bayan Profile</div>' +
-      '<p style="font-size:12px;color:var(--text-muted,#8a8070);line-height:1.5;margin:0 auto 16px;max-width:280px">' +
+      '<p style="font-size:13px;color:var(--text-muted,#8a8070);line-height:1.5;margin:0 auto 16px;max-width:280px">' +
         'Your profile was temporarily unavailable. Tap retry to try again.' +
       '</p>' +
       '<button class="btn" onclick="if(window.__profileUI&&window.__profileUI.renderFullProfile)window.__profileUI.renderFullProfile()" ' +
-        'style="padding:8px 20px;font-size:12px;min-height:36px;cursor:pointer">↻ Retry</button>' +
+        'style="padding:8px 20px;font-size:13px;min-height:36px;cursor:pointer">↻ Retry</button>' +
     '</div>';
   // Keep the skeleton visible (active class) so the fallback shows
   skel.classList.add('active');

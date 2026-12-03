@@ -20,6 +20,14 @@ const { test, expect } = require('@playwright/test');
 
 // ── Helper: Clear localStorage and reload ──────────────────────
 
+// The mode picker sits in the closed "Change lesson" menu; open it like a learner would
+async function pickLessonMode(page, mode) {
+  if (!(await page.locator('#lesson-menu').evaluate(function(el) { return el.open; }))) {
+    await page.locator('#lesson-menu .lesson-menu-summary').click();
+  }
+  await page.locator('#surah-select').selectOption(mode);
+}
+
 async function resetApp(page) {
   await page.evaluate(() => {
     localStorage.clear();
@@ -247,7 +255,7 @@ test.describe('Foundation Lesson Flow', () => {
     await openWordCard(page);
 
     // Switch to foundation mode
-    await page.locator('#surah-select').selectOption('foundation');
+    await pickLessonMode(page, 'foundation');
     await page.waitForTimeout(500);
 
     // Should see foundation lesson info (thematic title shown after educational overhaul)
@@ -261,7 +269,7 @@ test.describe('Foundation Lesson Flow', () => {
 
   test('word card displays correctly', async ({ page }) => {
     await openWordCard(page);
-    await page.locator('#surah-select').selectOption('foundation');
+    await pickLessonMode(page, 'foundation');
     await page.waitForTimeout(500);
 
     // Verify word card elements. Note: #root-box (root analysis) is gated
@@ -279,7 +287,7 @@ test.describe('Foundation Lesson Flow', () => {
 
   test('navigate between words with prev/next', async ({ page }) => {
     await openWordCard(page);
-    await page.locator('#surah-select').selectOption('foundation');
+    await pickLessonMode(page, 'foundation');
     await page.waitForTimeout(500);
 
     // Get first word text
@@ -304,7 +312,7 @@ test.describe('SRS Rating', () => {
     await page.goto('/');
     await skipOnboarding(page);
     await openWordCard(page);
-    await page.locator('#surah-select').selectOption('foundation');
+    await pickLessonMode(page, 'foundation');
     await page.waitForTimeout(500);
   });
 
@@ -352,7 +360,7 @@ test.describe('Quiz Flow', () => {
   test('quiz view shows questions after navigating from lesson', async ({ page }) => {
     // Start with foundation lesson, then go to quiz
     await openWordCard(page);
-    await page.locator('#surah-select').selectOption('foundation');
+    await pickLessonMode(page, 'foundation');
     await page.waitForTimeout(500);
 
     // Navigate to quiz (reached via switchView — no nav tab for quiz)
@@ -372,7 +380,7 @@ test.describe('Quiz Flow', () => {
 
   test('answering quiz moves to next question', async ({ page }) => {
     await openWordCard(page);
-    await page.locator('#surah-select').selectOption('foundation');
+    await pickLessonMode(page, 'foundation');
     await page.waitForTimeout(500);
 
     await page.evaluate(() => { if (typeof switchView === 'function') switchView('quiz'); });
@@ -397,7 +405,7 @@ test.describe('Quiz Flow', () => {
 
   test('quiz completes with score display', async ({ page }) => {
     await openWordCard(page);
-    await page.locator('#surah-select').selectOption('foundation');
+    await pickLessonMode(page, 'foundation');
     await page.waitForTimeout(500);
 
     await page.evaluate(() => { if (typeof switchView === 'function') switchView('quiz'); });
@@ -1008,7 +1016,7 @@ test.describe('SRS Rating - Edge Cases', () => {
     await page.goto('/');
     await skipOnboarding(page);
     await openWordCard(page);
-    await page.locator('#surah-select').selectOption('foundation');
+    await pickLessonMode(page, 'foundation');
     await page.waitForTimeout(500);
   });
 
@@ -1087,7 +1095,7 @@ test.describe('Quiz Completion - Edge Cases', () => {
     await page.goto('/');
     await skipOnboarding(page);
     await openWordCard(page);
-    await page.locator('#surah-select').selectOption('foundation');
+    await pickLessonMode(page, 'foundation');
     await page.waitForTimeout(500);
     await page.evaluate(() => { if (typeof switchView === 'function') switchView('quiz'); });
     await page.waitForTimeout(500);
@@ -1427,7 +1435,7 @@ test.describe('Quick Flashcard Mode', () => {
     await page.goto('/');
     await skipOnboarding(page);
     await openWordCard(page);
-    await page.locator('#surah-select').selectOption('foundation');
+    await pickLessonMode(page, 'foundation');
     await page.waitForTimeout(500);
   });
 

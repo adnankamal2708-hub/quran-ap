@@ -29,7 +29,7 @@ function _mpSub(text) {
 
 function _mpInviteMarkup() {
   return _mpCard('leaf', t('path.card.invite'), _mpSub(t('path.card.inviteSub')),
-    _mpCardButton('start', t('path.card.start'), '', true) + _mpCardButton('not-now', t('path.card.notNow')));
+    _mpCardButton('start', t('path.card.start')) + _mpCardButton('not-now', t('path.card.notNow')));
 }
 
 function _mpCheckInMarkup(active) {

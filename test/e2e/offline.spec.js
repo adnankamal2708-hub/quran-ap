@@ -20,6 +20,14 @@ const { test, expect } = require('@playwright/test');
 // Mirrors full-user-flow.spec.js: wait generously for the ~3s onboarding
 // timer, click skip, VERIFY it is actually hidden before proceeding, then
 // dismiss the auto-shown plan picker for free users.
+// The mode picker sits in the closed "Change lesson" menu; open it like a learner would
+async function pickLessonMode(page, mode) {
+  if (!(await page.locator('#lesson-menu').evaluate(function(el) { return el.open; }))) {
+    await page.locator('#lesson-menu .lesson-menu-summary').click();
+  }
+  await page.locator('#surah-select').selectOption(mode);
+}
+
 async function skipOnboarding(page) {
   try {
     await page.waitForSelector('#onboarding-overlay', { timeout: 10000, state: 'visible' });
@@ -81,7 +89,7 @@ test.describe('Offline Use — PWA', () => {
     await page.locator('#view-tracks .track-card-open[data-track="words"]').click();
     await page.locator('#view-track .track-lesson[data-kind="foundation"][data-ref="0"]').click();
     await page.waitForTimeout(500);
-    await page.locator('#surah-select').selectOption('foundation');
+    await pickLessonMode(page, 'foundation');
     await page.waitForTimeout(500);
     await expect(page.locator('#word-card')).toBeVisible({ timeout: 10000 });
     const arabic = (await page.locator('#arabic-word').textContent()).trim();

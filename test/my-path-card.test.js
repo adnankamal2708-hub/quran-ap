@@ -83,6 +83,11 @@ test('invitation before the self-check', function () {
   assert.deepStrictEqual(_views, ['my-path-check']);
 });
 
+test('the invitation Start is a secondary button, leaving Home one gold action', function () {
+  var html = render();
+  assert.ok(/class="btn btn-sm btn-outline" data-action="start"/.test(html), html);
+});
+
 test('not now hides it for good', function () {
   render();
   click('not-now');
