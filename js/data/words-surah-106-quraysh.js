@@ -101,7 +101,7 @@ ALL_WORDS.push(
     ayahT: 'Their accustomed security [in] the caravan of winter and summer',
     ayahR: 'Quraysh 106:2',
     tafsir: 'قوله تعالى : ( إيلافهم ) بدل من الإيلاف الأول ( رحلة الشتاء والصيف ) " رحلة " نصب على المصدر ، أي ارتحالهم رحلة الشتاء والصيف . روى عكرمة ، وسعيد بن جبير عن ابن عباس رضي الله عنهما قال : كانوا يشتون بمكة ويصيفون بالطائف ، فأمرهم الله تعالى أن يقيموا بالحرم ويعبدوا رب هذا البيت .',
-    tafsirEn: 'His saying, "Their familiarity": a substitute for the first "familiarity", "with the journey of winter and summer": "journey" is in the accusative as a verbal noun, that is, their travelling the journey of winter and summer. Ikrima and Said ibn Jubayr narrated from Ibn Abbas: they used to spend the winter in Mecca and the summer in al-Taif, so Allah commanded them to stay in the Sanctuary and worship the Lord of this House.',
+    tafsirEn: 'His saying, "Their familiarity": a substitute for the first "familiarity", "with the journey of winter and summer": "journey" is in the accusative as a verbal noun, that is, their travelling the journey of winter and summer. Ikrima and Said ibn Jubayr narrated from Ibn Abbas: they used to spend the winter in Makkah and the summer in al-Taif, so Allah commanded them to stay in the Sanctuary and worship the Lord of this House.',
     tafsirSource: 'baghawi',
     similarWords: ['سَفَر الشِّتَاء', 'قَافِلَة الشِّتَاء', 'رِحْلَة الشَّمَال'],
     oppositeWords: ['رِحْلَة الصَّيْف', 'سَفَر الصَّيْف', 'رِحْلَة الْجَنُوب'],

@@ -230,7 +230,7 @@ ALL_WORDS.push(
     ayahT: 'And when Our verses are recited to them as clear evidences, those who disbelieve say to those who believe, "Which of [our] two parties is best in position and best in association',
     ayahR: 'Maryam 19:73',
     tafsir: 'قوله عز وجل : ( وإذا تتلى عليهم آياتنا بينات ) واضحات ( قال الذين كفروا ) يعني : النضر بن الحارث وذويه من قريش ( للذين آمنوا ) يعني فقراء أصحاب النبي صلى الله عليه وسلم …',
-    tafsirEn: 'His saying, "And when Our verses are recited to them, clear": plain, "those who disbelieve say" means al-Nadr ibn al-Harith and his kin from Quraysh, "to those who believe" means the poor among the companions of the Prophet, peace and blessings be upon him …',
+    tafsirEn: 'His saying, "And when Our verses are recited to them, clear": plain, "those who disbelieve say" means al-Nadr ibn al-Harith and his kin from Quraysh, "to those who believe" means the poor among the companions of the Prophet (peace be upon him) …',
     tafsirSource: 'baghawi',
     similarWords: ['آيَات', 'دَلَائِل', 'حُجَج'],
     oppositeWords: ['مُتَشَابِهَات'],

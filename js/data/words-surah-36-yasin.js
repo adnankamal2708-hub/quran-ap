@@ -33,7 +33,7 @@ ALL_WORDS.push(
     ayahT: 'Ya, Seen',
     ayahR: 'Ya-Sin 36:1',
     tafsir: 'واختلفوا في تأويل ( يس ) حسب اختلافهم في حروف التهجي ، قال ابن عباس - رضي الله عنهما - : هو قسم ، ويروى عنه أن معناه : يا إنسان بلغة طيء ، يعني : محمدا - صلى الله عليه وسلم - وهو قول الحسن ، وسعيد بن جبير ، وجماعة . وقال أبو العالية : يا رجل . وقال أبو بكر الوراق : يا سيد البشر .',
-    tafsirEn: 'They differed over the meaning of "Ya Sin" as they differ over the separate letters. Ibn Abbas said it is an oath, and it is reported from him that it means "O man" in the dialect of Tayyi, meaning Muhammad, peace and blessings be upon him. This is the view of al-Hasan, Said ibn Jubayr and a group. Abu al-Aliyah said: O man. Abu Bakr al-Warraq said: O master of mankind.',
+    tafsirEn: 'They differed over the meaning of "Ya Sin" as they differ over the separate letters. Ibn Abbas said it is an oath, and it is reported from him that it means "O man" in the dialect of Tayyi, meaning Muhammad (peace be upon him). This is the view of al-Hasan, Said ibn Jubayr and a group. Abu al-Aliyah said: O man. Abu Bakr al-Warraq said: O master of mankind.',
     tafsirSource: 'baghawi',
     similarWords: ['طه', 'حم', 'الم'],
     oppositeWords: [],

@@ -33,7 +33,7 @@ ALL_WORDS.push(
     ayahT: 'Blessed is He who sent down the Criterion upon His Servant that he may be to the worlds a warner',
     ayahR: 'Al-Furqan 25:1',
     tafsir:'وقوله : ( ليكون للعالمين نذيرا ) أي : إنما خصه بهذا الكتاب العظيم المبين المفصل المحكم الذي : ( لا يأتيه الباطل من بين يديه ولا من خلفه تنزيل من حكيم حميد ) [ فصلت : 42 ] ، الذي جعله فرقانا عظيما - إنما خصه به ليخصه بالرسالة إلى من يستظل بالخضراء ، ويستقل على الغبراء ، كما قال - صلوات الله وسلامه عليه - " بعثت إلى الأحمر والأسود " .',
-    tafsirEn:'His saying, "so that he may be a warner to the worlds" means: He singled him out for this great, clear, detailed and precise Book, which "falsehood cannot approach from before it or from behind it; a revelation from One Wise and Praiseworthy" [Fussilat 41:42], and which He made a great Criterion. He singled him out for it only so as to single him out for a message to everyone who shades under the sky and walks on the earth, as he (peace and blessings be upon him) said: "I was sent to the red and the black."',
+    tafsirEn:'His saying, "so that he may be a warner to the worlds" means: He singled him out for this great, clear, detailed and precise Book, which "falsehood cannot approach from before it or from behind it; a revelation from One Wise and Praiseworthy" [Fussilat 41:42], and which He made a great Criterion. He singled him out for it only so as to single him out for a message to everyone who shades under the sky and walks on the earth, as he (peace be upon him) said: "I was sent to the red and the black."',
     similarWords: ['الْقُرْآن', 'الْكِتَاب', 'الذِّكْر'],
     oppositeWords: ['الْبَاطِل'],
     relatedWords: ['اللَّهُ', 'قُرْآن', 'نَذِير'],

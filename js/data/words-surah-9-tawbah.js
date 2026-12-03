@@ -171,7 +171,7 @@ ALL_WORDS.push(
     ayahT: 'And the first forerunners [in the faith] among the Muhajireen and the Ansar and those who followed them with good conduct - Allah is pleased with them and they are pleased with Him, and He has prepared for them gardens beneath which rivers flow, wherein they will abide forever. That is the great attainment',
     ayahR: 'At-Tawbah 9:100',
     tafsir: '( والأنصار ) أي : ومن الأنصار ، وهم الذين نصروا رسول الله صلى الله عليه وسلم على أعدائه من أهل المدينة وآووا أصحابه',
-    tafsirEn: '"And the Helpers": that is, and among the Helpers, who are the people of Medina who supported the Messenger of Allah (peace be upon him) against his enemies and gave shelter to his companions.',
+    tafsirEn: '"And the Helpers": that is, and among the Helpers, who are the people of Madinah who supported the Messenger of Allah (peace be upon him) against his enemies and gave shelter to his companions.',
     tafsirSource: 'baghawi',
     similarWords: ['أَنْصَار', 'أَعْوَان', 'أَتْبَاع'],
     oppositeWords: ['أَعْدَاء', 'مُخَالِفُون'],

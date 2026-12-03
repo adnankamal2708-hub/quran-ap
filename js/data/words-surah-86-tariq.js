@@ -242,7 +242,7 @@ ALL_WORDS.push(
     ayahT: 'Indeed, they are planning a plan',
     ayahR: 'At-Tariq 86:15',
     tafsir: 'ثم أخبر عن مشركي مكة فقال: "إنهم يكيدون كيداً" ، يخافون النبي صلى الله عليه وسلم ويظهرون ما هم على خلافه.',
-    tafsirEn: 'Then He told of the idolaters of Mecca, saying: "Indeed, they are plotting a plot": they fear the Prophet (peace be upon him) and show the opposite of what they are on.',
+    tafsirEn: 'Then He told of the idolaters of Makkah, saying: "Indeed, they are plotting a plot": they fear the Prophet (peace be upon him) and show the opposite of what they are on.',
     tafsirSource: 'baghawi',
     similarWords: ['مَكْر', 'مُؤَامَرَة', 'دَسِيسَة'],
     oppositeWords: ['صِدْق', 'إِخْلَاص', 'أَمَانَة'],

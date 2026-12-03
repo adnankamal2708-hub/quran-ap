@@ -101,7 +101,7 @@ ALL_WORDS.push(
     ayahT: 'Permission [to fight] has been given to those who are being fought, because they were wronged. And indeed, Allah is competent to give them victory',
     ayahR: 'Al-Hajj 22:39',
     tafsir: 'قال المفسرون : كان مشركو أهل مكة يؤذون أصحاب رسول الله صلى الله عليه وسلم فلا يزالون محزونين من بين مضروب ومشجوج ، ويشكون ذلك إلى رسول الله صلى الله عليه وسلم ، فيقول لهم : اصبروا فإني لم أؤمر بالقتال ، حتى هاجر رسول الله صلى الله عليه وسلم ، فأنزل الله عز وجل هذه الآية وهي أول آية أذن الله فيها بالقتال …',
-    tafsirEn: 'The commentators said: the idolaters of Mecca used to harm the companions of the Messenger of Allah (peace be upon him), and they were always grieving, some beaten and some with head wounds. They complained of that to the Messenger of Allah (peace be upon him), and he would say to them, "Be patient, for I have not been commanded to fight", until the Messenger of Allah (peace be upon him) emigrated. Then Allah, Mighty and Majestic, sent down this verse, the first verse in which Allah gave permission to fight …',
+    tafsirEn: 'The commentators said: the idolaters of Makkah used to harm the companions of the Messenger of Allah (peace be upon him), and they were always grieving, some beaten and some with head wounds. They complained of that to the Messenger of Allah (peace be upon him), and he would say to them, "Be patient, for I have not been commanded to fight", until the Messenger of Allah (peace be upon him) emigrated. Then Allah, Mighty and Majestic, sent down this verse, the first verse in which Allah gave permission to fight …',
     tafsirSource: 'baghawi',
     similarWords: [],
     oppositeWords: [],

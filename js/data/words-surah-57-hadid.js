@@ -235,7 +235,7 @@ ALL_WORDS.push(
     ayahT: 'Believe in Allah and His Messenger and spend out of that in which He has made you successors. For those who have believed among you and spent, there will be a great reward',
     ayahR: 'Al-Hadid 57:7',
     tafsir: '( آمنوا بالله ورسوله ) يخاطب كفار مكة ( وأنفقوا مما جعلكم مستخلفين فيه ) مملكين فيه : يعني : المال الذي كان بيد غيرهم فأهلكهم وأعطاه قريشا فكانوا في ذلك المال خلفاء عمن مضوا . ( فالذين آمنوا منكم وأنفقوا لهم أجر كبير ) .',
-    tafsirEn: '"Believe in Allah and His Messenger": He is addressing the disbelievers of Mecca, "and spend from that in which He has made you successors": made you owners of it, meaning the wealth that was in the hands of others; He destroyed them and gave it to Quraysh, so in that wealth they were successors of those who had passed. "So those of you who believe and spend will have a great reward."',
+    tafsirEn: '"Believe in Allah and His Messenger": He is addressing the disbelievers of Makkah, "and spend from that in which He has made you successors": made you owners of it, meaning the wealth that was in the hands of others; He destroyed them and gave it to Quraysh, so in that wealth they were successors of those who had passed. "So those of you who believe and spend will have a great reward."',
     tafsirSource: 'baghawi',
     similarWords: ['خُلَفَاء', 'وُكَلَاء', 'أُمَنَاء'],
     oppositeWords: ['مَالِكِينَ', 'مُسْتَبِدِّينَ'],
