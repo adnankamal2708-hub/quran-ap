@@ -50,6 +50,15 @@ async function run() {
     assert.strictEqual(window.__quranLoader.isSurahLoaded(5), true);
   });
 
+  await test('the monolithic fallback requests the file the build writes', function () {
+    var root = path.join(__dirname, '..');
+    var loaderSrc = fs.readFileSync(path.join(root, 'js', 'quran', 'quran-loader.js'), 'utf8')
+      .match(/function loadMonolithicBundle[\s\S]*?script\.src = '\.\/([^']+)'/)[1];
+    var built = fs.readFileSync(path.join(root, 'build.js'), 'utf8')
+      .match(/writeFile\('([^']*quran\.bundle\.min\.js)'/)[1];
+    assert.strictEqual(loaderSrc, built);
+  });
+
   console.log('\nResults: ' + passed + ' passed, ' + failed + ' failed, ' + (passed + failed) + ' total');
   process.exit(failed ? 1 : 0);
 }

@@ -92,7 +92,7 @@ function loadMonolithicBundle() {
       return;
     }
     var script = document.createElement('script');
-    script.src = './js/quran/quran.bundle.min.js';
+    script.src = './js/quran.bundle.min.js';
     script.async = true;
     script.onload = function () {
       resolve(true);
