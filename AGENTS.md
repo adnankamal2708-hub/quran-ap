@@ -6,15 +6,7 @@
 
 This project helps users understand the Quran by teaching Quranic Arabic vocabulary in a structured, motivating, and scientifically effective way.
 
-The app should always prioritize:
-
-- Simplicity
-- Accuracy
-- Educational value
-- Beautiful UX
-- Maintainability
-- Performance
-- Offline-first design
+Accuracy of Quran content comes first, and the app must keep working offline.
 
 ---
 
@@ -54,29 +46,6 @@ The application currently contains or will contain:
 - Analytics
 
 Future additions should integrate cleanly into this architecture.
-
----
-
-# Architectural Principles
-
-Prefer:
-
-- modular code
-- reusable functions
-- small files
-- low coupling
-- high cohesion
-
-Avoid:
-
-- duplicated logic
-- large functions
-- global mutable state
-- hidden side effects
-
-Never duplicate existing functionality.
-
-Always reuse existing modules whenever possible.
 
 ---
 
@@ -150,19 +119,9 @@ Always preserve PWA functionality.
 
 # UI
 
-Maintain the current design language.
-
-Mobile-first.
-
-Responsive.
-
-Accessible.
-
-Fast.
-
-Avoid unnecessary animations.
-
-Keep interfaces clean and distraction-free.
+Keep the current design language. Most users are on phones, so design for
+mobile first, keep screens accessible and distraction-free, and add motion
+only where it helps the user follow what changed.
 
 ---
 
@@ -178,24 +137,6 @@ Minimize:
 Prefer caching where appropriate.
 
 Lazy-load large resources.
-
----
-
-# Code Style
-
-Prefer:
-
-- descriptive names
-- early returns
-- pure functions
-- async/await
-- reusable utilities
-
-Avoid:
-
-- deeply nested logic
-- magic numbers
-- duplicated constants
 
 ---
 
@@ -275,13 +216,9 @@ Large refactors should be split into smaller commits.
 
 # Before Writing Code
 
-Always:
-
-1. Read the affected files.
-2. Understand existing architecture.
-3. Explain the plan.
-4. Minimize changes.
-5. Preserve backwards compatibility.
+Read the files you change before editing them, and keep existing data and
+saved progress working (backwards compatible). For changes beyond a small
+fix, say the plan first.
 
 ---
 
@@ -289,7 +226,7 @@ Always:
 
 After every change:
 
-- check syntax
+- run `npm test` and `npm run build`
 - verify existing functionality
 - identify edge cases
 - recommend manual tests
@@ -317,19 +254,3 @@ Update documentation.
 Keep comments concise.
 
 Document complex algorithms.
-
----
-
-# General Rule
-
-When multiple solutions exist:
-
-Choose the solution that is:
-
-- simpler
-- more maintainable
-- easier to extend
-- easier to test
-- less likely to introduce bugs
-
-Optimize for the long-term health of the project rather than the shortest implementation.
