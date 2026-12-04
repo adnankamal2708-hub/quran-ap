@@ -260,7 +260,7 @@ function renderWordList(loadMore) {
     var badge = '';
     if (entry && entry.stage >= 3) {
       badge = $badge('brain');
-    } else if (entry && entry.stage >= 2) {
+    } else if (isKnownSrsEntry(entry)) {
       badge = $badge('leaf');
     } else if (entry && entry.stage >= 1 && Date.now() >= entry.dueDate) {
       badge = entry.isLeech ? $badge('alert-triangle') : $badge('repeat');

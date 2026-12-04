@@ -72,7 +72,7 @@ function buildLearnerProfile() {
       map[val].total++;
       if (entry) {
         map[val].stageSum += entry.stage || 0;
-        if (entry.stage >= 2) map[val].mastered++;
+        if (isKnownSrsEntry(entry)) map[val].mastered++;
         if (entry.dueDate && now >= entry.dueDate) map[val].dueCount++;
         if (entry.isLeech) map[val].leechCount++;
         map[val].lapsesSum += entry.lapses || 0;
@@ -87,7 +87,7 @@ function buildLearnerProfile() {
     if (entry) {
       studiedCount++;
       totalReviews += entry.totalReviews || 0;
-      if (entry.stage >= 2) masteredCount++;
+      if (isKnownSrsEntry(entry)) masteredCount++;
       if (entry.dueDate && now >= entry.dueDate) dueCount++;
       if (entry.isLeech) leechCount++;
       if (entry.ratedAt && entry.ratedAt >= weekAgo) recentReviewCount++;
@@ -859,4 +859,4 @@ function getLearningInsights() {
     criticallyOverdue: profile.criticallyOverdue,
   };
 }
-
+

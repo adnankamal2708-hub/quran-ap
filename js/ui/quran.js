@@ -45,7 +45,7 @@ function _quranGetMasteryColor(wordId) {
   var entry = _quranSRSData[wordId];
   if (!entry) return 'unknown';
   if (entry.stage >= 3) return 'mastered';
-  if (entry.stage >= 2) return 'known';
+  if (isKnownSrsEntry(entry)) return 'known';
   if (entry.stage >= 1) return 'learning';
   return 'seen';
 }

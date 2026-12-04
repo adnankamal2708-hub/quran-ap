@@ -13,6 +13,7 @@
 // ═══════════════════════════════════════════════════════════════
 
 const assert = require('assert');
+(0, eval)(require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'data-core', 'mastery.js'), 'utf8')); // isKnownSrsEntry
 
 // ── Mock localStorage ──
 let _storage = {};

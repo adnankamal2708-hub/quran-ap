@@ -76,7 +76,7 @@ function updateSnapshotEntry(entry) {
     var entry2 = srsData[allWords[i].id];
     if (entry2) {
       studiedCount++;
-      if (entry2.stage >= 2) masteredCount++;
+      if (isKnownSrsEntry(entry2)) masteredCount++;
       if (entry2.ratedAt && entry2.ratedAt >= todayStart) reviewsToday++;
       if (entry2.interval > 0 && typeof estimateRetention === 'function') {
         totalRetention += estimateRetention(entry2);
@@ -496,7 +496,7 @@ function getMostImproved() {
     }
     
     // Recently matured (was new/learning recently, now mastered)
-    if (entry.stage >= 2 && entry.ratedAt && entry.ratedAt > Date.now() - 30 * 24 * 60 * 60 * 1000) {
+    if (isKnownSrsEntry(entry) && entry.ratedAt && entry.ratedAt > Date.now() - 30 * 24 * 60 * 60 * 1000) {
       improvementScore += 5;
     }
     
@@ -551,7 +551,7 @@ function getDifficultSemanticGroups() {
     
     var entry = srsData[w.id];
     if (entry) {
-      if (entry.stage >= 2) groups[cat].mastered++;
+      if (isKnownSrsEntry(entry)) groups[cat].mastered++;
       if (entry.interval > 0 && typeof estimateRetention === 'function') {
         groups[cat].retentionSum += estimateRetention(entry);
         groups[cat].retentionCount++;
@@ -572,7 +572,7 @@ function getDifficultSemanticGroups() {
     
     var e2 = srsData[w2.id];
     if (e2) {
-      if (e2.stage >= 2) diffGroups[d].mastered++;
+      if (isKnownSrsEntry(e2)) diffGroups[d].mastered++;
       if (e2.interval > 0 && typeof estimateRetention === 'function') {
         diffGroups[d].retentionSum += estimateRetention(e2);
         diffGroups[d].retentionCount++;
@@ -649,7 +649,7 @@ function getAverageLessonAccuracy() {
     if (entry) {
       lessons[lessonId].reviewedWords++;
       if (entry.averageRating) lessons[lessonId].ratingSum += entry.averageRating;
-      if (entry.stage >= 2) lessons[lessonId].masteredCount++;
+      if (isKnownSrsEntry(entry)) lessons[lessonId].masteredCount++;
     }
   }
   

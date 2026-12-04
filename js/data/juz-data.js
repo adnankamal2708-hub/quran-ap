@@ -149,7 +149,7 @@ function getJuzComprehension(juzId, srsData) {
         // Mastered
         knownWeight += weight;
         masteredCount++;
-      } else if (entry.stage >= 2) {
+      } else if (isKnownSrsEntry(entry)) {
         // Well known
         knownWeight += weight;
       } else if (entry.stage >= 1) {

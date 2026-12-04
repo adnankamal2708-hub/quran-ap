@@ -322,7 +322,7 @@ function gatherLearningContext() {
         ctx.foundationWordsTotal++;
         var entry = srsData[fWords[fwi].id];
         if (entry) {
-          if (entry.stage >= 2) ctx.foundationWordsMastered++;
+          if (isKnownSrsEntry(entry)) ctx.foundationWordsMastered++;
           if (entry.interval > 0 && typeof estimateRetention === 'function') {
             retSum += estimateRetention(entry);
             retCount++;
@@ -767,7 +767,7 @@ function getFoundationRetentionStatus() {
     for (var wi = 0; wi < fWords.length; wi++) {
       var entry = ctx.srsData[fWords[wi].id];
       if (entry) {
-        if (entry.stage >= 2) lessonMastered++;
+        if (isKnownSrsEntry(entry)) lessonMastered++;
         if (entry.interval > 0 && typeof estimateRetention === 'function') {
           lessonRetSum += estimateRetention(entry);
           lessonRetCount++;

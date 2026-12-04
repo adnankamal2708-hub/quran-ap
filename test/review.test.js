@@ -198,6 +198,7 @@ global.getFoundationLessonCount = function() { return 10; };
 
 var fs = require('fs');
 var path = require('path');
+(0, eval)(require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'data-core', 'mastery.js'), 'utf8')); // isKnownSrsEntry
 var reviewCode = fs.readFileSync(path.join(__dirname, '..', 'js', 'ui', 'review.js'), 'utf8');
 
 // Provide required globals referenced by review.js

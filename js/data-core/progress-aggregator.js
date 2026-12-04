@@ -35,7 +35,7 @@ function getLearningPathProgress() {
   var dueCount = 0;
   for (var i = 0; i < allWords.length; i++) {
     var entry = srsData[allWords[i].id];
-    if (entry && entry.stage >= 2) masteredCount++;
+    if (isKnownSrsEntry(entry)) masteredCount++;
     if (entry && entry.dueDate && Date.now() >= entry.dueDate) dueCount++;
   }
   
@@ -173,7 +173,7 @@ function getPathRecommendation() {
     var masteredInLesson = 0;
     lessonWordIds.forEach(function(wid) {
       var entry = srsData[wid];
-      if (entry && entry.stage >= 2) masteredInLesson++;
+      if (isKnownSrsEntry(entry)) masteredInLesson++;
     });
     
     var completionHint = '';
@@ -287,4 +287,4 @@ function invalidateLearnerProfile() {
 /**
  * Build a comprehensive learner profile from SRS data, quiz history, and review patterns.
  * Returns a rich object with all metrics needed for adaptive decisions.
- */
+ */

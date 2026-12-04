@@ -4,6 +4,7 @@
 
 const fs = require('fs');
 const path = require('path');
+(0, eval)(require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'data-core', 'mastery.js'), 'utf8')); // isKnownSrsEntry
 
 // ── Load the smart learning engine ─────────────────────────────
 const SLE_PATH = path.join(__dirname, '..', 'js', 'smart-learning-engine.js');

@@ -12,7 +12,6 @@
 // ═══════════════════════════════════════════════════════════════
 
 var WBW_DONE_KEY = 'quran_wbw_done';
-var WBW_KNOWN_STAGE = 2; // mastered, as % of the Quran counts it
 
 /** "ر-ب-ب" → "ر ب ب"; '' when it is not one Arabic root ("—", "و/ي"). */
 function _wbwRoot(root) {
@@ -83,7 +82,7 @@ function wordByWordGoTo(run, i) {
 
 /** Lesson word ids the learner knows: mastered in the SRS. */
 function wordByWordIsKnown(srs, id) {
-  return !!(srs && srs[id] && srs[id].stage >= WBW_KNOWN_STAGE);
+  return !!srs && isKnownSrsEntry(srs[id]);
 }
 
 /** { "s:a": true } for ayahs understood on this device; {} on bad data. */

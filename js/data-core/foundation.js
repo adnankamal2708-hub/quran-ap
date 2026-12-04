@@ -675,7 +675,7 @@ function getMasteredWordIds() {
   var mastered = {};
   Object.keys(srsData).forEach(function(id) {
     var entry = srsData[id];
-    if (entry && entry.stage >= 2) {
+    if (isKnownSrsEntry(entry)) {
       mastered[id] = true;
     }
   });

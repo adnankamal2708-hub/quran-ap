@@ -19,6 +19,7 @@ const ROOT = __dirname;
 // Core data engine modules — first, because they define ALL_WORDS,
 // CANONICAL_WORDS, etc. that the word files push into.
 const DATA_CORE_FILES = [
+  'js/data-core/mastery.js',
   'js/data-core/vocab-data.js',
   'js/data-core/surah-org.js',
   'js/data-core/word-forms.js',

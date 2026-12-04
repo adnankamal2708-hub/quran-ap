@@ -760,7 +760,7 @@ function getSRSStats() {
     if (entry.stage === 1) stats.learning++;
     else if (entry.stage === 2) stats.young++;
     else if (entry.stage >= 3) stats.mature++;
-    if (entry.stage >= 2) stats.mastered++;
+    if (isKnownSrsEntry(entry)) stats.mastered++;
 
     if (entry.isLeech) stats.leechCount++;
     if (now >= entry.dueDate) {

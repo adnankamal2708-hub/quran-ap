@@ -13,6 +13,7 @@
 var assert = require('assert');
 var fs = require('fs');
 var path = require('path');
+(0, eval)(require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'data-core', 'mastery.js'), 'utf8')); // isKnownSrsEntry
 
 var store = {};
 global.window = globalThis;

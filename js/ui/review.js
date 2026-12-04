@@ -41,7 +41,7 @@ function startReview() {
   var srsData = loadSRS();
   for (var ri = 0; ri < reviewQueue.length; ri++) {
     var entry = srsData[reviewQueue[ri].id];
-    if (entry && entry.stage >= 2) _reviewOriginalMastered++;
+    if (isKnownSrsEntry(entry)) _reviewOriginalMastered++;
   }
   reviewMode = true;
   currentWord = 0;
@@ -57,7 +57,7 @@ function endReview() {
   var newRootsSet = {};
   for (var ri = 0; ri < reviewQueue.length; ri++) {
     var entry = srsData[reviewQueue[ri].id];
-    if (entry && entry.stage >= 2) {
+    if (isKnownSrsEntry(entry)) {
       newMastered++;
     }
     // Track new root families encountered
@@ -146,7 +146,7 @@ function startMixedReview() {
   var srsData = typeof loadSRS === 'function' ? loadSRS() : {};
   for (var ri = 0; ri < reviewQueue.length; ri++) {
     var entry = srsData[reviewQueue[ri].id];
-    if (entry && entry.stage >= 2) _reviewOriginalMastered++;
+    if (isKnownSrsEntry(entry)) _reviewOriginalMastered++;
   }
   
   reviewMode = true;

@@ -780,7 +780,7 @@ function getLessonReadiness(lessonIndex) {
     var prevMasteredCount = 0;
     for (var pi = 0; pi < prevLessonWords.length; pi++) {
       var entry = srsData[prevLessonWords[pi].id];
-      if (entry && entry.stage >= 2) prevMasteredCount++;
+      if (isKnownSrsEntry(entry)) prevMasteredCount++;
     }
     var masteryPct = prevLessonWords.length > 0
       ? Math.round((prevMasteredCount / prevLessonWords.length) * 100) : 100;
@@ -848,7 +848,7 @@ function buildSessionStats(reviewWords, originalMasteredCount) {
   for (var ri = 0; ri < reviewWords.length; ri++) {
     var entry = srsData[reviewWords[ri].id];
     if (entry) {
-      if (entry.stage >= 2) newMastered++;
+      if (isKnownSrsEntry(entry)) newMastered++;
       if (entry.lastRating !== undefined) {
         totalRatings++;
         ratingSum += entry.lastRating;
