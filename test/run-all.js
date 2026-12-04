@@ -83,6 +83,7 @@ var TESTS = [
   "account-progress.test.js",
   "sync-pending.test.js",
   "progress-keys.test.js",
+  "routes.test.js",
   "streak.test.js",
   "i18n.test.js",
   "word-meanings-track.test.js",

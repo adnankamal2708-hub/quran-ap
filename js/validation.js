@@ -17,8 +17,9 @@ window.__validation = (function() {
   /** Valid view names that switchView can navigate to */
   var VALID_ROUTES = [
     'dashboard', 'tracks', 'track', 'learn', 'quiz', 'list',
-    'explorer', 'auth', 'profile', 'settings', 'test', 'root-lesson', 'qaida-lesson',
+    'explorer', 'auth', 'profile', 'test', 'root-lesson', 'qaida-lesson',
     'salah-lesson', 'tajweed-lesson', 'daily-ayah', 'quran-map', 'my-path-check', 'my-path', 'pattern-lesson',
+    'quran', 'review-center', 'word-by-word',
   ];
 
   /** Map of route → required DOM element ID */
@@ -38,6 +39,9 @@ window.__validation = (function() {
     'my-path': 'view-my-path',
     learn: 'view-learn',
     quiz: 'view-quiz',
+    quran: 'view-quran',
+    'review-center': 'view-review-center',
+    'word-by-word': 'view-word-by-word',
     list: 'view-list',
     explorer: 'view-explorer',
     auth: 'view-auth',
