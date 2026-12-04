@@ -6,8 +6,8 @@
 // words built on it (root, literal sense, meaning), the practice (drawn by
 // the shared exercise UI) and the finish. The lesson comes from
 // js/exercises/pattern-lesson.js; the last question's word gets its SRS
-// entry rated, as the root lessons do. Finished patterns are kept on this
-// device only (PATTERN_PROGRESS_KEY), not synced. It reuses the root
+// entry rated, as the root lessons do. Finished patterns are kept in
+// PATTERN_PROGRESS_KEY, synced for premium learners. It reuses the root
 // lesson's layout classes. Clicks are delegated: buttons carry data-action.
 // ═══════════════════════════════════════════════════════════════
 

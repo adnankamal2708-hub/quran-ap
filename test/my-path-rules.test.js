@@ -192,7 +192,11 @@ test('store round-trip', function () {
   assert.strictEqual(loadMyPath(), null);
   var s = myPathBuild(answers({ five: 'most' }), TODAY);
   saveMyPath(s);
-  assert.deepStrictEqual(loadMyPath(), s);
+  var loaded = loadMyPath();
+  assert.strictEqual(typeof loaded.savedAt, 'number', 'saving stamps savedAt for sync');
+  delete loaded.savedAt;
+  assert.deepStrictEqual(loaded, s);
+  assert.strictEqual(s.savedAt, undefined, 'the caller state is not changed');
   clearMyPath();
   assert.strictEqual(loadMyPath(), null);
 });

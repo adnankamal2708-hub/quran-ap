@@ -1,7 +1,8 @@
 /**
- * path-store.js — My path state on this device only (never synced).
- * One localStorage key; every read and write is wrapped in try/catch so a
- * blocked or full storage never breaks the app.
+ * path-store.js — My path state. One localStorage key, synced for premium
+ * learners (sync-service.js: the most recently saved path wins, by savedAt).
+ * Every read and write is wrapped in try/catch so a blocked or full storage
+ * never breaks the app.
  */
 
 var MY_PATH_KEY = 'quran_my_path';
@@ -18,7 +19,7 @@ function _myPathRead() {
 
 function _myPathWrite(value) {
   try {
-    localStorage.setItem(MY_PATH_KEY, JSON.stringify(value));
+    localStorage.setItem(MY_PATH_KEY, JSON.stringify(Object.assign({}, value, { savedAt: Date.now() })));
   } catch (e) { /* storage unavailable: the path lives for this visit only */ }
 }
 

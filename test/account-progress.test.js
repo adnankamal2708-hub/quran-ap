@@ -73,7 +73,7 @@ function seedAccount() {
   set('quran_srs_data', { cw_1: { stage: 2, totalReviews: 3 } });
   set('quran_streak', { count: 4, lastDate: '2026-10-30' });
   set('quran_tracks', { version: 1, main: 'words', tracks: { words: { joined: true, level: 1, percentHigh: 5.1 } } });
-  set('bayan_guided_reading', { completed: [1] });
+  set('bayan_guided_reading', { completedSurahs: [1] });
   set('quran_quran_last', { surahId: 2, ayah: 5 });
   set('quran_daily_ayah', { date: '2026-11-16', ref: '112:1', done: ['112:1'], readCount: 12 });
   // Device settings — not anyone's progress.

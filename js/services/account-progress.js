@@ -30,11 +30,11 @@ var ACCOUNT_PROGRESS_LOCAL_KEYS = [
   'quran_onboarding_goal',
   'quran_onboarding_level',
   'quran_tafsir_usage',
-  'bayan_guided_reading',
   'bayan_learning_momentum',
   'bayan_dismissed_cards',
   'bayan_grad_seen',
   'quran_daily_ayah',
+  'quran_milestones_confirmed',
 ];
 
 function accountProgressKeys() {

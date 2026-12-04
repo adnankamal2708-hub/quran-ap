@@ -109,6 +109,10 @@ var SYNC_KEY_MAP = {
   tajweedProgress: 'quran_tajweed_progress',
   savedVerses: 'quran_saved_verses',
   syncMeta: 'quran_sync_meta',
+  patternProgress: 'quran_pattern_progress',
+  wbwDone: 'quran_wbw_done',
+  guidedReading: 'bayan_guided_reading',
+  myPath: 'quran_my_path',
 };
 
 // ── Per-item change times (favorites / notes) ─────────────────
@@ -674,6 +678,26 @@ function mergeData(localData, cloudData) {
       : (localData.tajweedProgress || cloudData.tajweedProgress);
   }
 
+  // Finished word patterns and word-by-word verses: the union of both devices
+  if (localData.patternProgress || cloudData.patternProgress) {
+    merged.patternProgress = _unionArray(localData.patternProgress, cloudData.patternProgress);
+  }
+  if (localData.wbwDone || cloudData.wbwDone) {
+    merged.wbwDone = _unionArray(localData.wbwDone, cloudData.wbwDone);
+  }
+  if (localData.guidedReading || cloudData.guidedReading) {
+    merged.guidedReading = _mergeCompletion(localData.guidedReading, cloudData.guidedReading, 'completedSurahs');
+  }
+
+  // My path: the path saved most recently wins whole (saveMyPath stamps
+  // savedAt); its answers, steps and check-ins only make sense together
+  if (localData.myPath || cloudData.myPath) {
+    var localPath = localData.myPath;
+    var cloudPath = cloudData.myPath;
+    merged.myPath = (!cloudPath || (localPath && (localPath.savedAt || 0) >= (cloudPath.savedAt || 0)))
+      ? localPath : cloudPath;
+  }
+
   return merged;
 }
 
@@ -725,6 +749,7 @@ async function fullSync(userId) {
 
     // 5. Upload merged data to cloud
     var uploadOk = await uploadToCloud(userId);
+    _setPendingSync(uploadOk);
 
     _syncing = false;
     return uploadOk;
@@ -757,17 +782,22 @@ function queueSync(userId) {
     // Don't sync if already syncing
     if (_syncing) return;
 
+    // uploadToCloud reports failure by returning false, not by throwing
     uploadToCloud(userId)
-      .then(function (ok) {
-        if (ok) {
-          try { localStorage.removeItem(PENDING_SYNC_KEY); } catch (e) { /* ignore */ }
-        }
-      })
+      .then(_setPendingSync)
       .catch(function (e) {
         console.warn('[sync] Debounced sync failed:', e.message);
-        try { localStorage.setItem(PENDING_SYNC_KEY, 'true'); } catch (e) { /* ignore */ }
+        _setPendingSync(false);
       });
   }, SYNC_DEBOUNCE_MS);
+}
+
+/** Clear the pending mark after a successful upload, set it after a failed one. */
+function _setPendingSync(uploaded) {
+  try {
+    if (uploaded) localStorage.removeItem(PENDING_SYNC_KEY);
+    else localStorage.setItem(PENDING_SYNC_KEY, 'true');
+  } catch (e) { /* storage blocked: the next sign-in sync still runs */ }
 }
 
 /**

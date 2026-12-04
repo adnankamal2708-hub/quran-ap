@@ -516,7 +516,7 @@ suite('Sync — no progress loss across devices', function() {
     // Guards against adding a key to SYNC_KEY_MAP without merging it,
     // which silently drops the cloud copy during fullSync.
     var cloud = {};
-    Object.keys(SYNC_KEY_MAP).forEach(function(k) { cloud[k] = k === 'analyticsHistory' || k === 'analyticsSessions' ? [] : {}; });
+    Object.keys(SYNC_KEY_MAP).forEach(function(k) { cloud[k] = ['analyticsHistory', 'analyticsSessions', 'patternProgress', 'wbwDone'].indexOf(k) >= 0 ? [] : {}; });
     var merged = mergeData({ srsData: {} }, cloud);
     Object.keys(SYNC_KEY_MAP).forEach(function(k) {
       assert.ok(merged[k] !== undefined && merged[k] !== null, k + ' should be kept');
@@ -701,6 +701,34 @@ suite('Sync — deletions and streak', function() {
 
   test('saved verses are part of the synced data', function() {
     assert.strictEqual(SYNC_KEY_MAP.savedVerses, 'quran_saved_verses');
+  });
+
+  test('word patterns, word by word, guided reading and My path are synced', function() {
+    assert.strictEqual(SYNC_KEY_MAP.patternProgress, 'quran_pattern_progress');
+    assert.strictEqual(SYNC_KEY_MAP.wbwDone, 'quran_wbw_done');
+    assert.strictEqual(SYNC_KEY_MAP.guidedReading, 'bayan_guided_reading');
+    assert.strictEqual(SYNC_KEY_MAP.myPath, 'quran_my_path');
+  });
+
+  test('finished patterns and word-by-word verses from two devices are combined', function() {
+    var merged = mergeData(
+      { patternProgress: ['faail'], wbwDone: ['1:1', '2:3'] },
+      { patternProgress: ['mafool', 'faail'], wbwDone: ['2:3', '112:1'] });
+    assert.deepStrictEqual(merged.patternProgress.slice().sort(), ['faail', 'mafool']);
+    assert.deepStrictEqual(merged.wbwDone.slice().sort(), ['112:1', '1:1', '2:3']);
+  });
+
+  test('guided reading keeps every surah finished on either device', function() {
+    var merged = mergeData({ guidedReading: { completedSurahs: [1, 112] } }, { guidedReading: { completedSurahs: [114, 1] } });
+    assert.deepStrictEqual(merged.guidedReading.completedSurahs.slice().sort(function(a, b) { return a - b; }), [1, 112, 114]);
+  });
+
+  test('My path: the more recently saved path wins whole', function() {
+    var older = { version: 1, takenAt: '2026-11-01', savedAt: 100, done: { a: true } };
+    var newer = { version: 1, takenAt: '2026-11-01', savedAt: 200, done: { a: true, b: true } };
+    assert.deepStrictEqual(mergeData({ myPath: older }, { myPath: newer }).myPath, newer);
+    assert.deepStrictEqual(mergeData({ myPath: newer }, { myPath: older }).myPath, newer);
+    assert.deepStrictEqual(mergeData({ myPath: older }, {}).myPath, older);
   });
 
   test('a removal wins over a copy from an older app version (no timestamp)', function() {
