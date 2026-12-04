@@ -85,6 +85,7 @@ var TESTS = [
   "progress-keys.test.js",
   "routes.test.js",
   "mastery.test.js",
+  "adaptive-exports.test.js",
   "streak.test.js",
   "i18n.test.js",
   "word-meanings-track.test.js",

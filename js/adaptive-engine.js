@@ -1089,7 +1089,9 @@ function getAdaptiveDashboardData() {
 // EXPORT
 // ═══════════════════════════════════════════════════════════════
 
-window.__adaptive = {
+// Added to, not replaced: quiz-history.js already put the learner-profile
+// functions here (invalidateProfile, getProfile, …) in the data bundle
+window.__adaptive = Object.assign(window.__adaptive || {}, {
   getDailyPlan: getDailyPlan,
   getAdaptiveWordLimit: getAdaptiveWordLimit,
   applyAdaptiveWordLimit: applyAdaptiveWordLimit,
@@ -1104,4 +1106,4 @@ window.__adaptive = {
   getUserGoal: getUserGoal,
   setUserGoal: setUserGoal,
   getDashboardData: getAdaptiveDashboardData,
-};
+});
