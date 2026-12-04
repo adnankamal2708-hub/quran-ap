@@ -76,6 +76,10 @@ function setView(viewName) {
   var topBar = DOM.get('top-bar');
   if (topBar) topBar.classList.toggle('top-bar-compact', LESSON_VIEWS.indexOf(viewName) < 0);
 
+  // Screen-level CSS keys off this: which sign-in entry shows, and keeping
+  // banners off the top of a lesson.
+  document.documentElement.dataset.view = viewName;
+
   var content = DOM.get('content');
   if (content) content.scrollTop = 0;
 }

@@ -86,6 +86,8 @@ var TESTS = [
   "routes.test.js",
   "mastery.test.js",
   "adaptive-exports.test.js",
+  "startup-motion.test.js",
+  "screen-layout.test.js",
   "streak.test.js",
   "i18n.test.js",
   "word-meanings-track.test.js",

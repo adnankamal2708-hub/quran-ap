@@ -212,12 +212,12 @@ function showPreLessonReviewPrompt(checkResult) {
     '<button id="pre-review-continue" class="btn btn-sm btn-outline" type="button">Continue anyway</button>' +
     '</div></div>';
   
-  var reviewBanner = document.getElementById('review-banner');
+  var wordCard = document.getElementById('word-card');
   var learnView = document.getElementById('view-learn');
   if (learnView) {
-    // Right after the review banner, inside whatever wraps it
-    if (reviewBanner && reviewBanner.parentNode) {
-      reviewBanner.parentNode.insertBefore(banner, reviewBanner.nextSibling);
+    // Just above the word, where the choice is seen before starting
+    if (wordCard && wordCard.parentNode) {
+      wordCard.parentNode.insertBefore(banner, wordCard);
     } else {
       learnView.insertBefore(banner, learnView.firstChild);
     }

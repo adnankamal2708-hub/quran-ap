@@ -1707,6 +1707,19 @@ body::before {
 .guest-notice[hidden] {
   display: none;
 }
+/* One way to sign in per screen. The sign-in screen is its own entry; a
+   lesson keeps the word on top, so the notice waits for the other tabs;
+   and where the notice offers Sign up, the header link steps aside.
+   !important beats the inline display auth-ui.js sets on the link. */
+html[data-view="auth"] #header-signin-link,
+html[data-view="auth"] #guest-notice,
+html[data-view="learn"] #guest-notice,
+html[data-view="quiz"] #guest-notice {
+  display: none !important;
+}
+html:not([data-view="learn"]):not([data-view="quiz"]):has(#guest-notice:not([hidden])) #header-signin-link {
+  display: none !important;
+}
 .guest-notice-icon {
   color: var(--gold-muted);
   flex-shrink: 0;
@@ -2059,15 +2072,10 @@ body::before {
 .quran-ayah:nth-child(10) { animation-delay: 0.29s; }
 
 /* ── Enhanced Entrance Animations ────────────────────────── */
+/* Opacity only: a slide would carry the card over the Prev/Next row */
 @keyframes cardEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes staggerFadeIn {
@@ -2087,13 +2095,12 @@ body::before {
 }
 
 .view-entrance {
-  animation: fadeInUp 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: fadeInUp 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
   will-change: opacity, transform;
 }
 
 .card-entrance {
-  animation: cardEntrance 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  will-change: opacity, transform;
+  animation: cardEntrance 0.15s ease-out forwards;
 }
 
 
@@ -4451,80 +4458,6 @@ body::before {
   .splash-screen.splash-hidden .splash-content { transform: none !important; }
 }
 
-/* ── Dashboard Morph Entrance ───────────────────────────── */
-/* When the splash morphs away, the app gently fades in with upward slide */
-.app-morph-entering {
-  animation: appEntrance 0.65s cubic-bezier(0.35, 0, 0.15, 1) forwards;
-}
-
-@keyframes appEntrance {
-  0% {
-    opacity: 0.96;
-    transform: translateY(10px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Staggered child entrances within the dashboard */
-.app-morph-entering .top-bar {
-  animation: morphSlideDown 0.45s cubic-bezier(0.4, 0, 0.2, 1) 0s both;
-}
-
-.app-morph-entering .dashboard-grid {
-  animation: morphFadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both;
-}
-
-.app-morph-entering .bottom-nav {
-  animation: morphSlideUp 0.45s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
-}
-
-@keyframes morphFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes morphSlideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes morphSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .app-morph-entering { animation: none !important; opacity: 1; transform: none; }
-  .app-morph-entering .top-bar,
-  .app-morph-entering .dashboard-grid,
-  .app-morph-entering .bottom-nav {
-    animation: none !important;
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* ── Skip Link ─────────────────────────────────────────────── */
 /* ── Skip Link (first focusable element for accessibility) ── */
 .skip-link {
@@ -5470,11 +5403,7 @@ body::before {
   .stagger-item,
   .view-entrance,
   .ayah-box.visible,
-  .review-banner.visible,
-  .app-morph-entering,
-  .app-morph-entering .top-bar,
-  .app-morph-entering .dashboard-grid,
-  .app-morph-entering .bottom-nav {
+  .review-banner.visible {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -8687,6 +8616,7 @@ body::before {
   padding: var(--spacing-lg);
 }
 .track-card.is-open .track-card-join {
+  align-self: stretch;
   margin-top: var(--spacing-xs);
   min-height: 48px;
 }
@@ -9755,6 +9685,8 @@ body::before {
 .qaida-gain.is-none { font-family: var(--body); font-size: var(--text-base); line-height: 1.6; color: var(--text-muted); }
 .qaida-finish { padding-top: var(--spacing-md); }
 .qaida-finish-actions { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); }
+/* Card buttons share the row, like the full-width buttons around them */
+.qaida-finish-actions .btn { flex: 1 1 8rem; }
 .qaida-continue, .qaida-next, .qaida-finish-actions .btn { min-height: 48px; white-space: normal; }
 .qaida-continue, .qaida-next { width: 100%; }
 

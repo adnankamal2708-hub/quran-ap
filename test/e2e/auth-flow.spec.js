@@ -132,8 +132,21 @@ test.describe('Authentication Flow', () => {
     await expect(page.locator('#auth-forgot-success')).toContainText(/reset|sent/i);
   });
 
+  test('one way to sign in at a time: the notice, else the header link', async ({ page }) => {
+    await expect(page.locator('#guest-notice-signup')).toBeVisible();
+    await expect(page.locator('#header-signin-link')).toBeHidden();
+    await page.locator('#guest-notice-close').click();
+    await expect(page.locator('#header-signin-link')).toBeVisible();
+    // The sign-in screen itself shows only its form
+    await page.locator('#header-signin-link').click();
+    await expect(page.locator('#auth-login')).toBeVisible();
+    await expect(page.locator('#header-signin-link')).toBeHidden();
+    await expect(page.locator('#guest-notice')).toBeHidden();
+  });
+
   test('header "Sign in" link opens login view', async ({ page }) => {
-    // The header sign-in link should be visible for guests
+    // Once the guest notice is dismissed, the header link is the way in
+    await page.locator('#guest-notice-close').click();
     const signinLink = page.locator('#header-signin-link');
     await expect(signinLink).toBeVisible();
     await signinLink.click();
@@ -144,6 +157,7 @@ test.describe('Authentication Flow', () => {
   });
 
   test('Google sign-in option is visible via the header sign-in link', async ({ page }) => {
+    await page.locator('#guest-notice-close').click();
     await page.locator('#header-signin-link').click();
     await expect(page.locator('#auth-login')).toBeVisible();
     await expect(page.locator('#auth-google-login')).toBeVisible();
@@ -156,7 +170,8 @@ test.describe('Authentication Flow', () => {
   });
 
   test('header "Sign in" link is hidden for signed-in users', async ({ page }) => {
-    // For a guest, the link should be visible
+    // For a guest (notice dismissed), the link should be visible
+    await page.locator('#guest-notice-close').click();
     const signinLink = page.locator('#header-signin-link');
     await expect(signinLink).toBeVisible();
     // No separate "Guest" label: the Sign in link says it

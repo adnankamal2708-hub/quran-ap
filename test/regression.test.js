@@ -801,6 +801,7 @@ suite('View Switch Scroll Protection', function() {
     var ctx = {
       window: {},
       document: {
+        documentElement: { dataset: {} },
         getElementById: function(id) { return els[id] || null; },
         querySelector: function() { return null; },
         querySelectorAll: function() { return []; },

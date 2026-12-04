@@ -1685,27 +1685,13 @@ function init() {
       window.__DEV__ && console.log('[startup] [15] Hiding splash screen (after ' + delay + 'ms delay)');
       try {
         splash.classList.add('splash-hidden');
-        var appEl = document.querySelector('.app');
-        if (appEl) appEl.classList.add('app-morph-entering');
         setTimeout(function() {
           window.__DEV__ && console.log('[startup] [16] Removing splash DOM element');
           try {
             if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-            if (appEl) appEl.classList.remove('app-morph-entering');
             window.__DEV__ && console.log('[startup] [17] Splash removed — app should be interactive now');
           } catch (e) { /* ignore */ }
         }, 800);
-        
-        // Safety timeout: ensure app-morph-entering is ALWAYS removed
-        // even if the splash removal above fails silently.
-        setTimeout(function() {
-          try {
-            if (appEl && appEl.classList.contains('app-morph-entering')) {
-              appEl.classList.remove('app-morph-entering');
-              window.__DEV__ && console.log('[startup] [safety] Cleaned up stray app-morph-entering class');
-            }
-          } catch (e) { /* ignore */ }
-        }, 5000);
       } catch (e) { /* ignore */ }
     }, delay);
   }

@@ -568,12 +568,6 @@ getResults: function () { return _safeguardResults; },
           </div>
         </details>
 
-        <div class="review-banner" id="review-banner" role="alert" aria-live="polite">
-          <span aria-hidden="true" style="font-size:18px;display:flex;align-items:center"><svg viewBox="0 0 24 24" width="18" height="18" stroke="var(--gold)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
-          <p id="review-banner-text">You have words due for review</p>
-          <button class="btn btn-sm" id="review-start-btn" type="button">Review</button>
-        </div>
-
         <article class="word-card fade-in" id="word-card" aria-label="Current word">
           <div class="word-num" id="word-num" aria-live="polite">Word 1 of 20</div>
           <div class="arabic-word" id="arabic-word" lang="ar" dir="rtl">اللَّهُ</div>
@@ -612,6 +606,12 @@ getResults: function () { return _safeguardResults; },
           <button class="qa-btn" type="button" id="qa-root-family"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:3px"><path d="M11 20A7 7 0 0 1 9.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10z"/></svg> Root system</button>
           <button class="qa-btn" type="button" id="qa-bookmark"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:3px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Bookmark</button>
           <button class="qa-btn" type="button" id="qa-quick-mode" title="Toggle quick flashcard mode (hides details)"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:3px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> <span class="sr-only">Toggle quick flashcard mode</span><span aria-hidden="true">Quick</span></button>
+        </div>
+
+        <div class="review-banner" id="review-banner" role="alert" aria-live="polite">
+          <span aria-hidden="true" style="font-size:18px;display:flex;align-items:center"><svg viewBox="0 0 24 24" width="18" height="18" stroke="var(--gold)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
+          <p id="review-banner-text">You have words due for review</p>
+          <button class="btn btn-sm" id="review-start-btn" type="button">Review</button>
         </div>
 
         </div>
