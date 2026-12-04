@@ -62,8 +62,9 @@ Keep the code readable for a beginner.
 - js/data/ holds only vocabulary word data. Never put code there: the
   build loads every file in it as word data.
 - Clean up one folder at a time, in its own commits, without changing what
-  the app does. Split an oversized file when you work on it, not all at
-  once. Add each new file to build-files.js and keep the tests passing.
+  the app does. Split an oversized file only when the task needs it or the
+  user asks, and do the split in its own commit (behaviour unchanged, tests
+  passing) before the feature change. Add each new file to build-files.js.
 
 ---
 
